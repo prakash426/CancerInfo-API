@@ -1,0 +1,113 @@
+{
+ "date": "2026-11-23",
+ "path": "/v1/coverage",
+ "http_status": 200,
+ "total_cancers": 25,
+ "total_content_records": 264,
+ "total_source_documents": 29,
+ "total_sources": 10,
+ "baseline": "25/264/29/10",
+ "matches_baseline": true,
+ "per_cancer": [
+  {
+   "slug": "breast-cancer",
+   "records": 4
+  },
+  {
+   "slug": "colorectal-cancer",
+   "records": 3
+  },
+  {
+   "slug": "lung-cancer",
+   "records": 2
+  },
+  {
+   "slug": "prostate-cancer",
+   "records": 2
+  },
+  {
+   "slug": "pancreatic-cancer",
+   "records": 2
+  },
+  {
+   "slug": "cervical-cancer",
+   "records": 0
+  },
+  {
+   "slug": "melanoma-of-skin",
+   "records": 0
+  },
+  {
+   "slug": "non-melanoma-skin-cancer",
+   "records": 0
+  },
+  {
+   "slug": "stomach-cancer",
+   "records": 0
+  },
+  {
+   "slug": "thyroid-cancer",
+   "records": 0
+  },
+  {
+   "slug": "liver-cancer",
+   "records": 0
+  },
+  {
+   "slug": "bladder-cancer",
+   "records": 0
+  },
+  {
+   "slug": "non-hodgkin-lymphoma",
+   "records": 0
+  },
+  {
+   "slug": "leukaemia",
+   "records": 0
+  },
+  {
+   "slug": "oesophageal-cancer",
+   "records": 0
+  },
+  {
+   "slug": "lip-oral-cavity-cancer",
+   "records": 0
+  },
+  {
+   "slug": "kidney-cancer",
+   "records": 0
+  },
+  {
+   "slug": "uterine-corpus-cancer",
+   "records": 0
+  },
+  {
+   "slug": "ovarian-cancer",
+   "records": 251
+  },
+  {
+   "slug": "brain-cns-cancer",
+   "records": 0
+  },
+  {
+   "slug": "hodgkin-lymphoma",
+   "records": 0
+  },
+  {
+   "slug": "salivary-gland-cancer",
+   "records": 0
+  },
+  {
+   "slug": "penile-cancer",
+   "records": 0
+  },
+  {
+   "slug": "mesothelioma",
+   "records": 0
+  },
+  {
+   "slug": "vaginal-cancer",
+   "records": 0
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# Cryosurgery to Treat Cancer
+# Cancers treated with cryosurgery
+
+Cryosurgery can be used to treat the following types of cancer:
+
+- liver cancer that is confined to the liver
+# Side effects from cryosurgery
+
+Cryosurgery can cause [side effects](/publications/dictionaries/cancer-terms/def/46580), although they are likely to be less severe than those from other local treatments, such as [surgery](/publications/dictionaries/cancer-terms/def/45570) or [radiation therapy](/publications/dictionaries/cancer-terms/def/44971). The side effects that you might have depend mostly on the part of your body that is treated. For instance:
+
+- Cryosurgery to treat tumors in the liver may cause damage to the bile ducts and major [blood vessels](/publications/dictionaries/cancer-terms/def/45020), which can lead to heavy bleeding or [infection](/publications/dictionaries/cancer-terms/def/45364).

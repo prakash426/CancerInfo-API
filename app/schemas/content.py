@@ -12,7 +12,17 @@ class JurisdictionOut(BaseModel):
     region: Optional[str] = None
 
 
-class ProvenanceSourceOut(BaseModel):
+class ReviewedExcerptMetadata(BaseModel):
+    scope_labels: List[str] = Field(default_factory=list)
+    exact_limits: List[str] = Field(default_factory=list)
+    presentation: Optional[str] = None
+    source_title: Optional[str] = None
+    source_verified_at: Optional[str] = None
+    review_due_at: Optional[str] = None
+    update_policy: Optional[str] = None
+
+
+class ProvenanceSourceOut(ReviewedExcerptMetadata):
     source_id: str
     organization: str
     source_name: str
@@ -94,7 +104,7 @@ class CancerCategoryDataOut(BaseModel):
     records: List[ContentRecordOut] = Field(default_factory=list)
 
 
-class VersionSourceNoticeOut(BaseModel):
+class VersionSourceNoticeOut(ReviewedExcerptMetadata):
     source_id: str
     url: str
     document_title: Optional[str] = None

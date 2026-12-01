@@ -1,0 +1,330 @@
+{
+ "date": "2026-11-22",
+ "head": "be3984d011abf2bc0531422ed53c48747cc84bac",
+ "status_before": "M app/api/v1/endpoints/cancers.py, search.py, publication.py; M app/schemas/content.py; M rapidapi-openapi.json; ?? L012-review/ + batch-01 implementation files (protected, pre-existing)",
+ "status_after": " M app/api/v1/endpoints/cancers.py\n M app/api/v1/endpoints/search.py\n M app/repositories/publication.py\n M app/schemas/content.py\n M rapidapi/rapidapi-openapi.json\n?? L012-review/\n?? app/core/reviewed_nci.py\n?? app/ingestion/reviewed_nci.py\n?? docs/L012_NCI_BATCH01.md\n?? policies/nci-l012-batch-01.json\n?? scripts/import_reviewed_nci.py\n?? tests/test_reviewed_nci.py\n",
+ "remaining_work_originals": {
+  "count": 57,
+  "changed": []
+ },
+ "tracked_working_tree": {
+  "count": 172,
+  "changed": []
+ },
+ "frozen_database": {
+  "file": "cancerinfo.db",
+  "before": "dcb36cde3c09ab62637a3a49bed0a1c3aa82f476641c253ed4d4d21982dab06d",
+  "after": "dcb36cde3c09ab62637a3a49bed0a1c3aa82f476641c253ed4d4d21982dab06d",
+  "bytes": 10825728
+ },
+ "new_reconciliation_files": {
+  "L012-review/remaining-work/reconciliation/CORRECTIONS.md": {
+   "sha256": "42f15e1f33e09cdbfbdbdaa33e20979865869f5233b0dc608eaa4ea463f5b9cd",
+   "bytes": 3169
+  },
+  "L012-review/remaining-work/reconciliation/ELIGIBLE-TEXT-MANIFEST.json": {
+   "sha256": "390136a6b86de96ddbda16f5cd19a318515062d90486aad09725d445cd195891",
+   "bytes": 35219
+  },
+  "L012-review/remaining-work/reconciliation/LEDGER.json": {
+   "sha256": "9257bf5203ac0b64ae5fa0e939603f5983288898d6f77dc8dddf8d23a64a7526",
+   "bytes": 186437
+  },
+  "L012-review/remaining-work/reconciliation/RESULTS.md": {
+   "sha256": "4e5d3808b0924426faaa253ee00b726f1d8736de2092c7b082ed207844859961",
+   "bytes": 4575
+  },
+  "L012-review/remaining-work/reconciliation/RIGHTS-APPROVAL-PACKET.json": {
+   "sha256": "6ece8ce369267e31222e71c884f7ea260d5dee82d45d052f4a04227e24f632d5",
+   "bytes": 67083
+  },
+  "L012-review/remaining-work/reconciliation/RIGHTS-APPROVAL-PACKET.md": {
+   "sha256": "89cbae77cbba1e772940718aa7135a04c8c73e8ce8648c9622b2b1559f893a9e",
+   "bytes": 8383
+  },
+  "L012-review/remaining-work/reconciliation/companion-evidence/COMP-GEN-CHEMO-01-chemo-side-effects.txt": {
+   "sha256": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "bytes": 997
+  },
+  "L012-review/remaining-work/reconciliation/companion-evidence/COMP-GEN-RADIO-01-radiation-side-effects.txt": {
+   "sha256": "bf84b98bebca46baa31e0d323afc30281bc6740f43c6f522c90854ef4cc5ed4c",
+   "bytes": 8972
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/COMP-GEN-CHEMO-01-eligible.txt": {
+   "sha256": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "bytes": 904
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/COMP-GEN-CHEMO-01-eligible.txt.transform.log": {
+   "sha256": "e79421329d012c25e0031ba2582fd9f3b727c553012277154c0d778cc333b197",
+   "bytes": 851
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/COMP-GEN-RADIO-01-eligible.txt": {
+   "sha256": "57f59fcad90ae2049ab9a5b760ce1723f1abc31bd028c6649a2e8d1b7b1db2f2",
+   "bytes": 6508
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/COMP-GEN-RADIO-01-eligible.txt.transform.log": {
+   "sha256": "fc72d5d13c3af8fe2e07f305d0b3ec5c254befde8c5afa39f632040b8e4ddd56",
+   "bytes": 858
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-001-C01-eligible.txt": {
+   "sha256": "02227dd94dcdc99702ba959e68837f6bc08e50cec86f0ae3dba7ec3ee6c31876",
+   "bytes": 831
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-001-C01-eligible.txt.transform.log": {
+   "sha256": "c3ccb011ba2d58a9893f935d19153440d341b1a4e4e319b1eb754c26e357e454",
+   "bytes": 828
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-001-C02-eligible.txt": {
+   "sha256": "cc74388967662ac35b556e5b63040b1c08ab44dba484b3f9650cc363b004d2fb",
+   "bytes": 608
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-001-C02-eligible.txt.transform.log": {
+   "sha256": "547258e9aa3f62ff3f7e4211fbf7c5d4ed6ee3285c199378baa3f91143dc5b52",
+   "bytes": 814
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-006-C01-eligible.txt": {
+   "sha256": "a3398785a39621a2ce45f951d05f0609cf6345adcea6640e20e24bbceab80ba7",
+   "bytes": 3389
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-006-C01-eligible.txt.transform.log": {
+   "sha256": "e870d26a95e49fe552b7d963f8828c8604f4330ab1c0fca7227d201a1c0475ed",
+   "bytes": 829
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-007-C01-eligible.txt": {
+   "sha256": "ca13cd5514e44758c84a382018683c32d3660021f00ac1d61a2c172b73333f0d",
+   "bytes": 1281
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-007-C01-eligible.txt.transform.log": {
+   "sha256": "f8da82f86514b8d1c5ea4424799dd2979923975c59faa52641b7a3ad8b3ba71f",
+   "bytes": 823
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-014-C01-eligible.txt": {
+   "sha256": "df708659da07303f178be299b2fe5bbadd2926deffb690ac6d540e93466ad866",
+   "bytes": 532
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/RET-014-C01-eligible.txt.transform.log": {
+   "sha256": "93700c03665760bfec1e9716a98e0f8fcfbe2068430b04cf71b0a25fe1719158",
+   "bytes": 818
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-002-C01-eligible.txt": {
+   "sha256": "7436bac8121bc086f924ef56d85ebed72e9a51a7e5eb22dcebf4a3f8c2d64cc2",
+   "bytes": 11493
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-002-C01-eligible.txt.transform.log": {
+   "sha256": "0dd95dc8a304e7d5a31603e0cbfe43ff614015983fcbb64095cef885a012671b",
+   "bytes": 827
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-002-C02-eligible.txt": {
+   "sha256": "ba2dac3c762ff01a192e0f04bab4cf2086f6b5c82447fcf3b82948705c3f579f",
+   "bytes": 12746
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-002-C02-eligible.txt.transform.log": {
+   "sha256": "5329296e1e6022de1ac625baeabf08d280a0ba4b4595ca1a7c77b60759a3eee8",
+   "bytes": 828
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-004-C01-eligible.txt": {
+   "sha256": "a63172a8925a77bd7e54abf80e6b6678ea49f2ddec4c242c7703cc2a062e7d5c",
+   "bytes": 1224
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-004-C01-eligible.txt.transform.log": {
+   "sha256": "2c0273f0c7e66528c2dc4b5c692a5b1e24d7e1f5f98331275f713c5072eebe51",
+   "bytes": 814
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-004-C02-eligible.txt": {
+   "sha256": "efe463a73d7587b4b102632a6d300d56e8daed89892668775883249006a69612",
+   "bytes": 809
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-004-C02-eligible.txt.transform.log": {
+   "sha256": "7de0f3aa44015c9d2fdc54cd3263df04bd01239e9f62bda0435eb205d899d8e4",
+   "bytes": 820
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-004-C03-eligible.txt": {
+   "sha256": "ef08e5083ebea4c84fc42c206745f2aa31bfed5944a9016753fc602803cb8c34",
+   "bytes": 972
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-004-C03-eligible.txt.transform.log": {
+   "sha256": "e784b7818f593df72f1afdb9786b6a3723bcfee07dc940a8d97323950356f971",
+   "bytes": 821
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-007-C01-eligible.txt": {
+   "sha256": "3a653f584671ab5ca3155187d0e16a9f8dd3012e1cb7ee54234f3ebcdf18cd14",
+   "bytes": 6539
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-007-C01-eligible.txt.transform.log": {
+   "sha256": "2ee492d5c83b086631bbc5d8394b74c8a6df5079f2388d65587f000efbb787df",
+   "bytes": 826
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-009-C01-eligible.txt": {
+   "sha256": "f9fbe300a42361be95f7955459f618a2aea7e057b2ac112963074aab42bf97d8",
+   "bytes": 9943
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-009-C01-eligible.txt.transform.log": {
+   "sha256": "593166523b7b28d012b022fb9c940baecbc37ac46211b0508542f16832b7921e",
+   "bytes": 826
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-009-C02-eligible.txt": {
+   "sha256": "fccc5fd9a7c719501113bac19e04f61231e08650e008339f14d842e6f3240252",
+   "bytes": 6879
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-009-C02-eligible.txt.transform.log": {
+   "sha256": "9214742ab124d68c6d8b44a44c606326117ee9289bd1278e21c6b01953aefb0d",
+   "bytes": 824
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-010-C01-eligible.txt": {
+   "sha256": "8071c6553b79e5c190eee1fba97f2cd5ab70bc51dfcbe75eee54c34576027a20",
+   "bytes": 2072
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-010-C01-eligible.txt.transform.log": {
+   "sha256": "eeaf8464c41dbaae6093f194136476d01a3730d4d40752a21631b8a99197c18d",
+   "bytes": 825
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-011-C01-eligible.txt": {
+   "sha256": "f2fb527cfee36419013b3ef779f412ac2b5e8775d6eaafe2ccfe761162d73232",
+   "bytes": 9543
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-011-C01-eligible.txt.transform.log": {
+   "sha256": "69fc358e97310e43b8fe7e3bde27053a5d37f4b7384bfedcdab08706e8570c77",
+   "bytes": 828
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-011-C02-eligible.txt": {
+   "sha256": "3c04d86e19995563bee9fe0465cd3eba8b91e6564d92d07fad8c3da0d51d2231",
+   "bytes": 3360
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-011-C02-eligible.txt.transform.log": {
+   "sha256": "fda8d86f86aa3e8189b24a6e3be0bb6e8aef4d2ea16e3c35c005a809a646e1c1",
+   "bytes": 824
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-012-C01-eligible.txt": {
+   "sha256": "91550082df6636f65ea73c237ffd4d2ad9aebf4366c10ac5e470a05b3b30ff4b",
+   "bytes": 3824
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-012-C01-eligible.txt.transform.log": {
+   "sha256": "072138d3a069a8e5e8b3ffe0776ec5fb25dc8faadf8f66e9d48fa44128fbab3a",
+   "bytes": 1306
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-013-C01-eligible.txt": {
+   "sha256": "9cc74a35c2403acb46f9e73a5317cde124988ba2241527306b326cd7ec46832b",
+   "bytes": 2772
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-013-C01-eligible.txt.transform.log": {
+   "sha256": "a7fead8eed9ccc7b24296cf8cf7fd6f800e7f50e035e3efedd4ab7d9623f08b4",
+   "bytes": 831
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-013-C02-eligible.txt": {
+   "sha256": "bffea4d1190800ffa123bf39734f0899426b57fda182ef06af95f78affd928a4",
+   "bytes": 3882
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-013-C02-eligible.txt.transform.log": {
+   "sha256": "a3c972de2140722d4ed1f2268a3639b12ed018359be78bf30e3153993353a4fd",
+   "bytes": 822
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-014-C01-eligible.txt": {
+   "sha256": "820350e13d22cfb7e03799aae18b6f04b69a19a1a043cee06fb6da6911da75ec",
+   "bytes": 1365
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-014-C01-eligible.txt.transform.log": {
+   "sha256": "ce83efef53fd0a7a1b00518ca1d7410dd59422d395112848d5a255e96a8fd56e",
+   "bytes": 821
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-015-C01-eligible.txt": {
+   "sha256": "6c7ca514932539a7cff71cd0e58a47293dfda33ab1fece210665ee2e5c886e04",
+   "bytes": 1050
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-015-C01-eligible.txt.transform.log": {
+   "sha256": "ae27515ad9cea341978ae76e1e4b44aec7798c23541609fb577d7bdf65e31d76",
+   "bytes": 820
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-018-C01-eligible.txt": {
+   "sha256": "02577bc3e7c39d5ad06603a660d23d85b49440a3ea3571b075e8d51ea4651e56",
+   "bytes": 3081
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-018-C01-eligible.txt.transform.log": {
+   "sha256": "4d2305502a2085e5c3009ef7f2f0fe28173552741a59cd793a69ad194d28e5dd",
+   "bytes": 1128
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-018-C02-eligible.txt": {
+   "sha256": "cb90adaaca815fe45a6fc483a4355df9e7d2860c2dad3e25637a38407186f075",
+   "bytes": 2484
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-018-C02-eligible.txt.transform.log": {
+   "sha256": "a85da3ad7b91ee644195b9668a3de7e78ad37a1694301befe0d7c2a364fc75ee",
+   "bytes": 833
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-018-C03-eligible.txt": {
+   "sha256": "f9ec4d1da3895a571009ab356e06e810388c7799103be8703b7d13f7e67229a3",
+   "bytes": 675
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-018-C03-eligible.txt.transform.log": {
+   "sha256": "b0745dbf07abcb64c8c834d6b2c49c29264c2c9af9eea487386c098f2a7b8547",
+   "bytes": 828
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-019-C01-eligible.txt": {
+   "sha256": "f424c29a344174fd8b2d14316b1813d5c160d2963fdc563787db445bb0057059",
+   "bytes": 9708
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-019-C01-eligible.txt.transform.log": {
+   "sha256": "16ec95d03872b774bf0a096953e41b6ad46fdfb2ebc47a47c82b2735225b0f78",
+   "bytes": 828
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-021-C01-eligible.txt": {
+   "sha256": "40637739948b43dff8fa5fbefe558aaf16e370293d82ed35a36910a69e3fb115",
+   "bytes": 9520
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-021-C01-eligible.txt.transform.log": {
+   "sha256": "f776999a5c8d24d1a9c28814da2f1f8f5a7cb49be5f6d232360a77a4b0a85b09",
+   "bytes": 828
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-021-C02-eligible.txt": {
+   "sha256": "342624b2aa08b9235d62e03eef2eab0c7eec64c652f86d87962ead066fdaed1b",
+   "bytes": 2334
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-021-C02-eligible.txt.transform.log": {
+   "sha256": "9350cc7536e419188fa7d59b67ca373c8c66f1efb1b8c9fc4ca4903ec63b1652",
+   "bytes": 845
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-023-C01-eligible.txt": {
+   "sha256": "a7cc509f1152fb9c1fdfba0a9a9b4417626486ada82485e514e9fb06fa37b515",
+   "bytes": 2671
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-023-C01-eligible.txt.transform.log": {
+   "sha256": "eac87787ae69862f874d8d4366eb3071ab105bea396ba98309fddc74160ba5cd",
+   "bytes": 823
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-023-C02-eligible.txt": {
+   "sha256": "8fe48b6152f5beb1e9fe44d7c036267458f53e22976f566b1990d815b2adc6f1",
+   "bytes": 633
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-023-C02-eligible.txt.transform.log": {
+   "sha256": "1cdfc1b36b6476e007a209edcb71840e3ebfed3a9dbce26840dd2c3b5e1079b3",
+   "bytes": 815
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-023-C03-eligible.txt": {
+   "sha256": "d60fd24e36a0a52ed7f1fc9185e8e17610199836af8d0a71f9849336810dcd7d",
+   "bytes": 1082
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-023-C03-eligible.txt.transform.log": {
+   "sha256": "73b18095d5b808dd92c515a3179e1b1d3ab8c07775dfb0709dddd6905029c930",
+   "bytes": 826
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-024-C01-eligible.txt": {
+   "sha256": "44c440b81381bfdcd6f7079501b38ec33a99d40b7029d4e282a7bb36bd69725b",
+   "bytes": 4687
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-024-C01-eligible.txt.transform.log": {
+   "sha256": "1fa19773879287aa6d69f4dfae383890abb179875f47935db7d5fa258de8bffe",
+   "bytes": 1074
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-024-C02-eligible.txt": {
+   "sha256": "bff55391c67a5f1678fcb143902e9699072f4db9a88337f2361f35c290245293",
+   "bytes": 2679
+  },
+  "L012-review/remaining-work/reconciliation/eligible-texts/SUP-024-C02-eligible.txt.transform.log": {
+   "sha256": "cb808462e2ed80fa511db4960317311ecaca481bce00d8d7de4dce5b3822341a",
+   "bytes": 823
+  },
+  "../RESULTS.md (consolidated summary, was missing)": {
+   "sha256": "773cddc0ae999de886520485814b14002f6bbc8601844990436a44fd4d6ab8bb",
+   "bytes": 2032
+  }
+ }
+}

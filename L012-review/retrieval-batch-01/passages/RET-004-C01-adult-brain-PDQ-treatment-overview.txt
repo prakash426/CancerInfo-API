@@ -1,0 +1,90 @@
+## Treatment Option Overview
+
+### Key Points
+
+*   There are different types of treatment for patients with adult brain and spinal cord tumors.
+*   The following types of treatment are used:
+    *   Active surveillance
+    *   Surgery
+    *   Radiation therapy
+    *   Chemotherapy
+    *   Targeted therapy
+*   Supportive care is given to lessen the problems caused by the disease or its treatment.
+*   New types of treatment are being tested in clinical trials.
+    *   Proton beam radiation therapy
+    *   Immunotherapy
+*   Treatment for adult central nervous system tumors may cause side effects.
+*   Patients may want to think about taking part in a clinical trial.
+*   Patients can enter clinical trials before, during, or after starting their cancer treatment.
+*   Follow-up tests may be needed.
+
+### There are different types of treatment for patients with adult brain and spinal cord tumors.
+
+Different types of treatment are available for patients with adult [brain](/Common/PopUps/popDefinition.aspx?id=387264&version=patient&language=English&dictionary=Cancer.gov) and [spinal cord](/Common/PopUps/popDefinition.aspx?id=340937&version=patient&language=English&dictionary=Cancer.gov) tumors. Some treatments are [standard](/Common/PopUps/popDefinition.aspx?id=44930&version=patient&language=English&dictionary=Cancer.gov) (the currently used treatment), and some are being tested in [clinical trials](/Common/PopUps/popDefinition.aspx?id=45961&version=patient&language=English&dictionary=Cancer.gov). A treatment clinical trial is a [research study](/Common/PopUps/popDefinition.aspx?id=651211&version=patient&language=English&dictionary=Cancer.gov) meant to help improve current treatments or obtain information on new treatments for patients with cancer. When clinical trials show that a new treatment is better than the standard treatment, the new treatment may become the standard treatment. Patients may want to think about taking part in a clinical trial. Some clinical trials are open only to patients who have not started treatment.
+
+### The following types of treatment are used:
+
+#### Active surveillance
+
+[Active surveillance](/Common/PopUps/popDefinition.aspx?id=616060&version=patient&language=English&dictionary=Cancer.gov) is closely watching a patient’s condition but not giving any treatment unless there are changes in test results that show the condition is getting worse. Active surveillance may be used to avoid or delay the need for treatments such as [radiation therapy](/Common/PopUps/popDefinition.aspx?id=44971&version=patient&language=English&dictionary=Cancer.gov) or surgery, which can cause [side effects](/Common/PopUps/popDefinition.aspx?id=46580&version=patient&language=English&dictionary=Cancer.gov) or other problems. During active surveillance, certain exams and tests are done on a regular schedule. Active surveillance may be used for very slow-growing tumors that do not cause [symptoms](/Common/PopUps/popDefinition.aspx?id=45022&version=patient&language=English&dictionary=Cancer.gov).
+
+#### Surgery
+
+Surgery may be used to diagnose and treat adult brain and spinal cord tumors. Removing tumor tissue helps decrease pressure of the tumor on nearby parts of the brain. See the [General Information](/types/brain/patient/adult-brain-treatment-pdq#_203) section of this summary.
+
+After the doctor removes all the cancer that can be seen at the time of the surgery, some patients may be given [chemotherapy](/Common/PopUps/popDefinition.aspx?id=45214&version=patient&language=English&dictionary=Cancer.gov) or radiation therapy after surgery to kill any cancer cells that are left. Treatment given after the surgery, to lower the risk that the cancer will come back, is called [adjuvant therapy](/Common/PopUps/popDefinition.aspx?id=45587&version=patient&language=English&dictionary=Cancer.gov).
+
+#### Radiation therapy
+
+Radiation therapy is a cancer treatment that uses high-energy [x-rays](/Common/PopUps/popDefinition.aspx?id=45944&version=patient&language=English&dictionary=Cancer.gov) or other types of [radiation](/Common/PopUps/popDefinition.aspx?id=45072&version=patient&language=English&dictionary=Cancer.gov) to kill cancer cells or keep them from growing. [External radiation therapy](/Common/PopUps/popDefinition.aspx?id=46686&version=patient&language=English&dictionary=Cancer.gov) uses a machine outside the body to send radiation toward the area of the body with cancer.
+
+[Enlarge](https://nci-media.cancer.gov/pdq/media/images/732668.jpg)![External-beam radiation therapy of the brain; drawing shows a patient lying on a table under a machine that is used to aim high-energy radiation. An inset shows a mesh mask that helps keep the patient's head from moving during treatment. The mask has pieces of white tape with small ink marks on it. The ink marks are used to line up the radiation machine in the same position before each treatment.](https://nci-media.cancer.gov/pdq/media/images/732668-750.jpg "External-beam radiation therapy of the brain; drawing shows a patient lying on a table under a machine that is used to aim high-energy radiation. An inset shows a mesh mask that helps keep the patient's head from moving during treatment. The mask has pieces of white tape with small ink marks on it. The ink marks are used to line up the radiation machine in the same position before each treatment.")
+
+External-beam radiation therapy of the brain. A machine is used to aim high-energy radiation. The machine can rotate around the patient, delivering radiation from many different angles. A mesh mask helps keep the patient’s head from moving during treatment. Small ink marks are put on the mask. The ink marks are used to line up the radiation machine in the same position before each treatment.
+
+Certain ways of giving external radiation therapy can help keep radiation from damaging nearby healthy tissue. These types of radiation therapy include the following:
+
+*   [Conformal radiation therapy](/Common/PopUps/popDefinition.aspx?id=270731&version=patient&language=English&dictionary=Cancer.gov): Conformal radiation therapy uses a computer to make a [3-dimensional](/Common/PopUps/popDefinition.aspx?id=45582&version=patient&language=English&dictionary=Cancer.gov) (3-D) picture of the tumor and shapes the radiation beams to fit the tumor.
+*   [Intensity-modulated radiation therapy](/Common/PopUps/popDefinition.aspx?id=335073&version=patient&language=English&dictionary=Cancer.gov) (IMRT): IMRT is a type of 3-dimensional (3-D) radiation therapy that uses a computer to make pictures of the size and shape of the tumor. Thin beams of radiation of different intensities (strengths) are aimed at the tumor from many angles.
+*   [Stereotactic radiosurgery](/Common/PopUps/popDefinition.aspx?id=46701&version=patient&language=English&dictionary=Cancer.gov): Stereotactic radiosurgery uses a rigid head frame that is attached to the [skull](/Common/PopUps/popDefinition.aspx?id=763008&version=patient&language=English&dictionary=Cancer.gov) to keep the head still during the radiation treatment. A machine aims a single large [dose](/Common/PopUps/popDefinition.aspx?id=44664&version=patient&language=English&dictionary=Cancer.gov) of radiation directly at the tumor. This procedure does not involve surgery. It is also called stereotaxic radiosurgery, radiosurgery, and radiation surgery.
+
+#### Chemotherapy
+
+Chemotherapy is a cancer treatment that uses drugs to stop the growth of cancer cells, either by killing the cells or by stopping them from dividing. When chemotherapy is taken by mouth or [injected](/Common/PopUps/popDefinition.aspx?id=44678&version=patient&language=English&dictionary=Cancer.gov) into a vein or muscle, the drugs enter the bloodstream and can reach cancer cells throughout the body ([systemic chemotherapy](/Common/PopUps/popDefinition.aspx?id=301626&version=patient&language=English&dictionary=Cancer.gov)). Although most cannot, some chemotherapy drugs can cross the [blood-brain barrier](/Common/PopUps/popDefinition.aspx?id=46504&version=patient&language=English&dictionary=Cancer.gov) and reach tumor cells in the brain. Chemotherapy that is placed directly into the [cerebrospinal fluid](/Common/PopUps/popDefinition.aspx?id=46483&version=patient&language=English&dictionary=Cancer.gov) is called [intrathecal chemotherapy](/Common/PopUps/popDefinition.aspx?id=46681&version=patient&language=English&dictionary=Cancer.gov). When chemotherapy is inserted in an organ, such as the brain, or a body [cavity](/Common/PopUps/popDefinition.aspx?id=463703&version=patient&language=English&dictionary=Cancer.gov), the drugs mainly affect cancer cells in those areas ([regional chemotherapy](/Common/PopUps/popDefinition.aspx?id=46559&version=patient&language=English&dictionary=Cancer.gov)). 
+
+To treat brain tumors, a [wafer](/Common/PopUps/popDefinition.aspx?id=306512&version=patient&language=English&dictionary=Cancer.gov) that dissolves may be used to deliver a chemotherapy drug directly to the brain tumor site after the tumor has been removed by surgery. The way the chemotherapy is given depends on the type and [grade](/Common/PopUps/popDefinition.aspx?id=774694&version=patient&language=English&dictionary=Cancer.gov) of tumor and where it is in the brain.
+
+Chemotherapy drugs used to treat adults with brain tumors include:
+
+*   [Belzutifan](https://www.cancer.gov/about-cancer/treatment/drugs/belzutifan "https://www.cancer.gov/about-cancer/treatment/drugs/belzutifan")
+*   [Carmustine](https://www.cancer.gov/about-cancer/treatment/drugs/carmustine "https://www.cancer.gov/about-cancer/treatment/drugs/carmustine")
+*   [Carmustine Implant](https://www.cancer.gov/about-cancer/treatment/drugs/carmustineimplant "https://www.cancer.gov/about-cancer/treatment/drugs/carmustineimplant")
+*   [Eflornithine](https://www.cancer.gov/about-cancer/treatment/drugs/eflornithine-hydrochloride "https://www.cancer.gov/about-cancer/treatment/drugs/eflornithine-hydrochloride")
+*   [Lomustine](https://www.cancer.gov/about-cancer/treatment/drugs/lomustine "https://www.cancer.gov/about-cancer/treatment/drugs/lomustine")
+*   [Temozolomide](https://www.cancer.gov/about-cancer/treatment/drugs/temozolomide "https://www.cancer.gov/about-cancer/treatment/drugs/temozolomide")
+
+#### Targeted therapy
+
+[Targeted therapy](/Common/PopUps/popDefinition.aspx?id=270742&version=patient&language=English&dictionary=Cancer.gov) is a type of treatment that uses drugs or other substances to identify and attack specific cancer cells. 
+
+*   [Monoclonal antibody](/Common/PopUps/popDefinition.aspx?id=46066&version=patient&language=English&dictionary=Cancer.gov) [therapy](/Common/PopUps/popDefinition.aspx?id=44737&version=patient&language=English&dictionary=Cancer.gov): Monoclonal antibodies are [immune system](/Common/PopUps/popDefinition.aspx?id=46356&version=patient&language=English&dictionary=Cancer.gov) [proteins](/Common/PopUps/popDefinition.aspx?id=46092&version=patient&language=English&dictionary=Cancer.gov) made in the laboratory to treat many diseases, including cancer. As a cancer treatment, these [antibodies](/Common/PopUps/popDefinition.aspx?id=44918&version=patient&language=English&dictionary=Cancer.gov) can attach to a specific target on cancer cells or other cells that may help cancer cells grow. The antibodies are able to then kill the cancer cells, block their growth, or keep them from spreading. Monoclonal antibodies are given by [infusion](/Common/PopUps/popDefinition.aspx?id=45738&version=patient&language=English&dictionary=Cancer.gov). They may be used alone or to carry drugs, [toxins](/Common/PopUps/popDefinition.aspx?id=46622&version=patient&language=English&dictionary=Cancer.gov), or [radioactive](/Common/PopUps/popDefinition.aspx?id=46550&version=patient&language=English&dictionary=Cancer.gov) material directly to cancer cells.
+
+    [Bevacizumab](https://www.cancer.gov/about-cancer/treatment/drugs/bevacizumab "https://www.cancer.gov/about-cancer/treatment/drugs/bevacizumab") is a monoclonal antibody that binds to a protein called [vascular endothelial growth factor](/Common/PopUps/popDefinition.aspx?id=44222&version=patient&language=English&dictionary=Cancer.gov) (VEGF) and may prevent the growth of new [blood vessels](/Common/PopUps/popDefinition.aspx?id=45020&version=patient&language=English&dictionary=Cancer.gov) that tumors need to grow. Bevacizumab is used in the treatment of [recurrent](/Common/PopUps/popDefinition.aspx?id=45862&version=patient&language=English&dictionary=Cancer.gov) [glioblastoma](/Common/PopUps/popDefinition.aspx?id=45698&version=patient&language=English&dictionary=Cancer.gov).
+
+    How do monoclonal antibodies work to treat cancer? This video shows how monoclonal antibodies, such as [trastuzumab](https://www.cancer.gov/about-cancer/treatment/drugs/trastuzumab "https://www.cancer.gov/about-cancer/treatment/drugs/trastuzumab"), [pembrolizumab](https://www.cancer.gov/about-cancer/treatment/drugs/pembrolizumab "https://www.cancer.gov/about-cancer/treatment/drugs/pembrolizumab"), and [rituximab](https://www.cancer.gov/about-cancer/treatment/drugs/rituximab "https://www.cancer.gov/about-cancer/treatment/drugs/rituximab"), block molecules cancer cells need to grow, flag cancer cells for destruction by the body’s immune system, or deliver harmful substances to cancer cells.
+
+Other types of targeted therapies are being studied for adult brain tumors, including [tyrosine kinase inhibitors](/Common/PopUps/popDefinition.aspx?id=44833&version=patient&language=English&dictionary=Cancer.gov) and new VEGF inhibitors.
+
+Targeted therapy drugs used to treat adults with brain tumors include:
+
+*   [Bevacizumab](https://www.cancer.gov/about-cancer/treatment/drugs/bevacizumab "https://www.cancer.gov/about-cancer/treatment/drugs/bevacizumab")
+*   [Dabrafenib](https://www.cancer.gov/about-cancer/treatment/drugs/dabrafenib "https://www.cancer.gov/about-cancer/treatment/drugs/dabrafenib")
+*   [Dordaviprone](https://www.cancer.gov/about-cancer/treatment/drugs/dordaviprone-hydrochloride "https://www.cancer.gov/about-cancer/treatment/drugs/dordaviprone-hydrochloride")
+*   [Everolimus](https://www.cancer.gov/about-cancer/treatment/drugs/everolimus "https://www.cancer.gov/about-cancer/treatment/drugs/everolimus")
+*   [Naxitamab-gqgk](https://www.cancer.gov/about-cancer/treatment/drugs/naxitamab-gqgk "https://www.cancer.gov/about-cancer/treatment/drugs/naxitamab-gqgk")
+*   [Tovorafenib](https://www.cancer.gov/about-cancer/treatment/drugs/tovorafenib "https://www.cancer.gov/about-cancer/treatment/drugs/tovorafenib")
+*   [Trametinib](https://www.cancer.gov/about-cancer/treatment/drugs/trametinib "https://www.cancer.gov/about-cancer/treatment/drugs/trametinib")
+
+### Supportive care is given to lessen the problems caused by the disease or its treatment.
+
+This therapy controls problems or [side effects](/Common/PopUps/popDefinition.aspx?id=46580&version=patient&language=English&dictionary=Cancer.gov) caused by the disease or its treatment and improves [quality of life](/Common/PopUps/popDefinition.aspx?id=45417&version=patient&language=English&dictionary=Cancer.gov). For brain tumors, supportive care includes drugs to control [seizures](/Common/PopUps/popDefinition.aspx?id=45484&version=patient&language=English&dictionary=Cancer.gov) and fluid buildup or swelling in the brain. 

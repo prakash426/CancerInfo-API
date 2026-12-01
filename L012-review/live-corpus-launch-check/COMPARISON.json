@@ -1,0 +1,8 @@
+{
+  "neon_direct_manifest_parity": "NOT_VERIFIED: no configured direct connection. Public API agreement does not prove full private corpus/schema parity.",
+  "public_coverage_exact_match": true,
+  "coverage_top_level_differences": [],
+  "sample_exact_record_match": true,
+  "sample_source_identity_match": true,
+  "frozen_database_unchanged": true
+}

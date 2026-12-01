@@ -1,0 +1,26 @@
+## Treatment of Squamous Cell Carcinoma of the Skin
+
+Treatment of [squamous cell carcinoma](/Common/PopUps/popDefinition.aspx?id=46595&version=patient&language=English&dictionary=Cancer.gov) that is [localized](/Common/PopUps/popDefinition.aspx?id=45754&version=patient&language=English&dictionary=Cancer.gov) may include the following:
+
+  * Simple [excision](/Common/PopUps/popDefinition.aspx?id=269459&version=patient&language=English&dictionary=Cancer.gov).
+  * [Mohs micrographic surgery](/Common/PopUps/popDefinition.aspx?id=256570&version=patient&language=English&dictionary=Cancer.gov).
+  * [Radiation therapy](/Common/PopUps/popDefinition.aspx?id=44971&version=patient&language=English&dictionary=Cancer.gov).
+  * [Curettage](/Common/PopUps/popDefinition.aspx?id=46459&version=patient&language=English&dictionary=Cancer.gov) and [electrodesiccation](/Common/PopUps/popDefinition.aspx?id=46434&version=patient&language=English&dictionary=Cancer.gov).
+  * [Cryosurgery](/Common/PopUps/popDefinition.aspx?id=45407&version=patient&language=English&dictionary=Cancer.gov).
+  * [Photodynamic therapy](/Common/PopUps/popDefinition.aspx?id=45238&version=patient&language=English&dictionary=Cancer.gov), for [squamous cell carcinoma in situ](/Common/PopUps/popDefinition.aspx?id=794892&version=patient&language=English&dictionary=Cancer.gov) (stage 0).
+
+
+Treatment of squamous cell carcinoma that is [metastatic](/Common/PopUps/popDefinition.aspx?id=44058&version=patient&language=English&dictionary=Cancer.gov) or cannot be treated with [local therapy](/Common/PopUps/popDefinition.aspx?id=45755&version=patient&language=English&dictionary=Cancer.gov) may include the following:
+
+  * [Immunotherapy](/Common/PopUps/popDefinition.aspx?id=45729&version=patient&language=English&dictionary=Cancer.gov) with [cemiplimab](/Common/PopUps/popDefinition.aspx?id=795107&version=patient&language=English&dictionary=Cancer.gov), [cosibelimab](https://www.cancer.gov/about-cancer/treatment/drugs/cosibelimab-ipdl "https://www.cancer.gov/about-cancer/treatment/drugs/cosibelimab-ipdl"), or [pembrolizumab](/Common/PopUps/popDefinition.aspx?id=764538&version=patient&language=English&dictionary=Cancer.gov).
+  * A [clinical trial](/Common/PopUps/popDefinition.aspx?id=45961&version=patient&language=English&dictionary=Cancer.gov) of [immune checkpoint inhibitor](/Common/PopUps/popDefinition.aspx?id=772606&version=patient&language=English&dictionary=Cancer.gov) therapy.
+
+
+Treatment of [recurrent](/Common/PopUps/popDefinition.aspx?id=45862&version=patient&language=English&dictionary=Cancer.gov) squamous cell carcinoma that is not metastatic may include the following:
+
+  * Simple excision.
+  * Mohs micrographic surgery.
+  * Radiation therapy.
+
+
+Use our [clinical trial search](https://www.cancer.gov/research/participate/clinical-trials-search "https://www.cancer.gov/research/participate/clinical-trials-search") to find NCI-supported cancer clinical trials that are accepting patients. You can search for trials based on the type of cancer, the age of the patient, and where the trials are being done. [General information](https://www.cancer.gov/research/participate/clinical-trials "https://www.cancer.gov/research/participate/clinical-trials") about clinical trials is also available.

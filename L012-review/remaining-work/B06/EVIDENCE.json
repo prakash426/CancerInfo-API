@@ -1,0 +1,698 @@
+{
+ "batch": "B06",
+ "date": "2026-11-22",
+ "retrieval_timestamp_utc": "2026-11-22T06:48:36Z",
+ "scope_note": "G-FX-CORE core side effects only: RET-002, RET-005, RET-008, RET-010, RET-013, RET-016, RET-018, RET-020, RET-022, RET-024, RET-026, RET-028, RET-030, RET-034, RET-037, RET-038, RET-039, RET-041, RET-043. One bounded pass over named routes plus already-approved source alternatives (NCI patient/PDQ, MedlinePlus own summaries, NHS, Te Aho). Substantive adult disease-matched standard throughout: modality-labeled effects with acute/late distinction where the source draws it; childhood-only, pointer-only, screening-scope, and general-context material cannot close cells. Outcomes are candidate review results, not corpus promotion or publication approval.",
+ "candidates": [],
+ "lead_dispositions": [
+  {
+   "request_id": "SHARED",
+   "url": "https://www.cancer.gov/about-cancer/treatment/side-effects",
+   "disposition": "fetched (HTTP 200); general link directory (anemia, ascites, bleeding, ... with prevention/management pointers). General context only; not matched to any offered disease therapy, so cannot close any disease-specific G-FX cell. Shared across RET-002/008/016/018/038 plus pointer target of every NCI disease page/PDQ; not double-counted."
+  },
+  {
+   "request_id": "SHARED",
+   "url": "https://www.cancer.gov/about-cancer/treatment/types/chemotherapy",
+   "disposition": "fetched (HTTP 200) as approved-alternative documentation; substantive general chemo effects text (mechanism, fatigue, mouth sores, nausea, hair loss) but general across all cancers, not disease-matched. Cannot close any G-FX cell; no general-companion rule exists for side effects. Shared pattern note for all 19 requests; not double-counted."
+  },
+  {
+   "request_id": "SHARED",
+   "url": "https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/side-effects",
+   "disposition": "fetched (HTTP 200) as approved-alternative documentation; substantive general radiation effects text (fatigue plus body-area chart) but general across all cancers, not disease-matched. Cannot close any G-FX cell. Shared pattern note for all 19 requests; not double-counted."
+  },
+  {
+   "request_id": "RET-002",
+   "url": "https://www.cancer.gov/types/bladder/treatment",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: September 12, 2024."
+  },
+  {
+   "request_id": "RET-002",
+   "url": "https://www.nhs.uk/conditions/bladder-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 15 April 2025."
+  },
+  {
+   "request_id": "RET-002",
+   "url": "https://medlineplus.gov/bladdercancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-002",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/bladder-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-002",
+   "url": "https://www.cancer.gov/types/bladder/childhood",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: October 14, 2026. Supportive-care paragraph (seizure/fluid drugs) is G-SUP-adjacent, not side-effect explanation."
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://www.nhs.uk/conditions/brain-tumours/treatment/",
+   "disposition": "fetched (HTTP 404); guessed subpage does not exist. Superseded by the correct route below."
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://www.nhs.uk/conditions/brain-tumours/",
+   "disposition": "fetched (HTTP 200); hub page linking benign/malignant subpages (last reviewed 12 June 2023). No side-effect content; route continued."
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://www.nhs.uk/conditions/malignant-brain-tumour/",
+   "disposition": "fetched (HTTP 200); malignant hub page, no side-effect content; route continued to its treatment subpage."
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://www.nhs.uk/conditions/malignant-brain-tumour/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 9 April 2025."
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://medlineplus.gov/braintumors.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/brain-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://www.cancer.gov/types/brain/patient/child-cns-atrt-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://www.cancer.gov/types/brain/patient/childhood-ependymoma",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-005",
+   "url": "https://www.cancer.gov/types/brain/patient/childhood-glioma-astrocytoma",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-008",
+   "url": "https://www.cancer.gov/types/cervical/treatment",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: April 3, 2025. Fertility-preservation pointer and follow-up late-effects monitoring note reviewed: referral/monitoring language, not a side-effect explanation; too thin and unlabelled by modality."
+  },
+  {
+   "request_id": "RET-008",
+   "url": "https://www.nhs.uk/conditions/cervical-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 4 September 2024."
+  },
+  {
+   "request_id": "RET-008",
+   "url": "https://medlineplus.gov/cervicalcancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-008",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/cervical-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions).  Sole \"effect\" hit is vaccine effectiveness (prevention scope), not treatment effects."
+  },
+  {
+   "request_id": "RET-008",
+   "url": "https://www.cancer.gov/types/cervical/childhood-cervical-vaginal-cancer",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-010",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: May 16, 2025."
+  },
+  {
+   "request_id": "RET-010",
+   "url": "https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: May 16, 2025."
+  },
+  {
+   "request_id": "RET-010",
+   "url": "https://www.nhs.uk/conditions/bowel-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 4 September 2026."
+  },
+  {
+   "request_id": "RET-010",
+   "url": "https://medlineplus.gov/colorectalcancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-010",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/bowel-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-010",
+   "url": "https://www.cancer.gov/types/colorectal/patient/child-colorectal-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-013",
+   "url": "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: May 12, 2025. RCC scope preserved."
+  },
+  {
+   "request_id": "RET-013",
+   "url": "https://www.nhs.uk/conditions/kidney-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 5 October 2026."
+  },
+  {
+   "request_id": "RET-013",
+   "url": "https://medlineplus.gov/kidneycancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-013",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/kidney-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-013",
+   "url": "https://www.cancer.gov/types/kidney/patient/wilms-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-013",
+   "url": "https://www.cancer.gov/types/kidney/patient/childhood-kidney-cancer",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-016",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/lip-mouth-treatment-pdq",
+   "disposition": "fetched (HTTP 200); no side-effects section at all: treatment-planning paragraph, specialist-referral paragraph, and modality-link pointers only. Page Updated: May 16, 2025. Pharynx/salivary exclusions preserved."
+  },
+  {
+   "request_id": "RET-016",
+   "url": "https://www.nhs.uk/conditions/mouth-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 10 November 2026."
+  },
+  {
+   "request_id": "RET-016",
+   "url": "https://medlineplus.gov/oralcancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-016",
+   "url": "TEAHO-HEAD-NECK-PROBE",
+   "disposition": "not fetched: no Te Aho head-and-neck/mouth page exists (mouth-cancer slug probed, HTTP 404)."
+  },
+  {
+   "request_id": "RET-018",
+   "url": "https://www.cancer.gov/types/liver/patient/adult-liver-treatment-pdq",
+   "disposition": "requested PDQ URL redirects (HTTP 200) to https://www.cancer.gov/types/liver/what-is-liver-cancer/treatment; fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: May 8, 2025. HCC/bile-duct scope kept distinct."
+  },
+  {
+   "request_id": "RET-018",
+   "url": "https://www.nhs.uk/conditions/liver-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 2 November 2026."
+  },
+  {
+   "request_id": "RET-018",
+   "url": "https://medlineplus.gov/livercancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-018",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/liver-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-020",
+   "url": "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: October 15, 2026."
+  },
+  {
+   "request_id": "RET-020",
+   "url": "https://www.cancer.gov/types/lung/patient/small-cell-lung-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: October 15, 2026."
+  },
+  {
+   "request_id": "RET-020",
+   "url": "https://www.nhs.uk/conditions/lung-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 20 August 2026."
+  },
+  {
+   "request_id": "RET-020",
+   "url": "https://medlineplus.gov/lungcancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. Sole \"side effect\" hit is an external American Lung Association link (non-own content, excluded)."
+  },
+  {
+   "request_id": "RET-020",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/lung-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-020",
+   "url": "https://www.cancer.gov/types/lung/patient/child-pleuropulmonary-blastoma-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-020",
+   "url": "https://www.cancer.gov/types/lung/patient/child-tracheobronchial-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-022",
+   "url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: May 16, 2025. Cutaneous scope preserved."
+  },
+  {
+   "request_id": "RET-022",
+   "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 15 July 2026."
+  },
+  {
+   "request_id": "RET-022",
+   "url": "https://medlineplus.gov/melanoma.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-022",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/melanoma-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-022",
+   "url": "https://www.cancer.gov/types/skin/patient/child-melanoma-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-024",
+   "url": "https://www.cancer.gov/types/mesothelioma/treatment",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: May 16, 2025. Multi-site scope kept honest."
+  },
+  {
+   "request_id": "RET-024",
+   "url": "https://www.nhs.uk/conditions/mesothelioma/treatment/",
+   "disposition": "fetched (HTTP 404); guessed subpage does not exist. Superseded by the correct route below."
+  },
+  {
+   "request_id": "RET-024",
+   "url": "https://www.nhs.uk/conditions/mesothelioma/",
+   "disposition": "fetched (HTTP 200); hub page linking the treatment subpage. No side-effect content; route continued."
+  },
+  {
+   "request_id": "RET-024",
+   "url": "https://www.nhs.uk/conditions/mesothelioma/treatment-for-mesothelioma/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 26 March 2026."
+  },
+  {
+   "request_id": "RET-024",
+   "url": "https://medlineplus.gov/mesothelioma.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-024",
+   "url": "TEAHO-MESO-PROBE",
+   "disposition": "not fetched: no Te Aho mesothelioma page exists (slug probed, HTTP 404)."
+  },
+  {
+   "request_id": "RET-024",
+   "url": "https://www.cancer.gov/types/mesothelioma/childhood",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-026",
+   "url": "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: May 1, 2025."
+  },
+  {
+   "request_id": "RET-026",
+   "url": "https://www.nhs.uk/conditions/non-melanoma-skin-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 16 September 2026."
+  },
+  {
+   "request_id": "RET-026",
+   "url": "https://medlineplus.gov/skincancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-026",
+   "url": "TEAHO-NMSC-PROBE",
+   "disposition": "not fetched: no Te Aho skin-cancer page exists (slug probed, HTTP 404)."
+  },
+  {
+   "request_id": "RET-028",
+   "url": "https://www.cancer.gov/types/esophageal/treatment",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Narrowing/feeding-tube sentence reviewed (\"esophagus may be narrowed by the tumor or as a side effect of treatment\"): single mention, no modality label, no effects list; too thin against the C18-R08 brief-list precedent. SCC/adenocarcinoma labeling preserved."
+  },
+  {
+   "request_id": "RET-028",
+   "url": "https://www.nhs.uk/conditions/oesophageal-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 29 June 2023."
+  },
+  {
+   "request_id": "RET-028",
+   "url": "https://medlineplus.gov/esophagealcancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-028",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/oesophageal-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). Surgery/radio/chemo named without effects."
+  },
+  {
+   "request_id": "RET-028",
+   "url": "https://www.cancer.gov/types/esophageal/screening",
+   "disposition": "not fetched: screening-scope lead refused as wrong topic per the 200-item review; treatment side-effect text still required."
+  },
+  {
+   "request_id": "RET-028",
+   "url": "https://www.cancer.gov/types/esophageal/childhood",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-030",
+   "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-epithelial-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: November 22, 2024."
+  },
+  {
+   "request_id": "RET-030",
+   "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-germ-cell-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: March 31, 2025."
+  },
+  {
+   "request_id": "RET-030",
+   "url": "https://www.nhs.uk/conditions/ovarian-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 17 November 2025. Two-sentence fertility note reviewed (periods/fertility may be affected; preservation options via team): no modality label, no specific effects, charity pointers out of scope; too thin. Source typo noted (\"you are not be able\"). Epithelial boundary preserved."
+  },
+  {
+   "request_id": "RET-030",
+   "url": "https://medlineplus.gov/ovariancancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-030",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/ovarian-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-030",
+   "url": "https://www.cancer.gov/types/ovarian/patient/child-ovarian-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-034",
+   "url": "https://www.cancer.gov/types/penile/treatment",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: May 16, 2025. Epithelial scope preserved."
+  },
+  {
+   "request_id": "RET-034",
+   "url": "https://www.nhs.uk/conditions/penile-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); zero side-effect mentions. Surgery-appearance paragraph reviewed (look/size/shape, pee/sex worries referred to team): consequence note without named effects or modality labels; too thin. Page last reviewed: 9 April 2024."
+  },
+  {
+   "request_id": "RET-034",
+   "url": "MEDLINEPLUS-PENILE-PROBE",
+   "disposition": "not fetched: no MedlinePlus penile-cancer topic exists (slug probed, HTTP 404)."
+  },
+  {
+   "request_id": "RET-034",
+   "url": "TEAHO-PENILE-PROBE",
+   "disposition": "not fetched: no Te Aho penile page exists (slug probed, HTTP 404)."
+  },
+  {
+   "request_id": "RET-037",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/salivary-gland-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: March 14, 2025. Major-gland scope preserved."
+  },
+  {
+   "request_id": "RET-037",
+   "url": "https://medlineplus.gov/salivaryglandcancer.html",
+   "disposition": "fetched (HTTP 200); one-sentence own summary (\"Treatment can include surgery, radiation therapy, and/or chemotherapy\"). Zero side-effect content; remainder is external links."
+  },
+  {
+   "request_id": "RET-037",
+   "url": "NHS-SALIVARY-PROBE",
+   "disposition": "not fetched: no NHS salivary-gland-cancer page exists (slug probed, HTTP 404)."
+  },
+  {
+   "request_id": "RET-037",
+   "url": "TEAHO-SALIVARY-PROBE",
+   "disposition": "not fetched: no Te Aho salivary page exists (slug probed, HTTP 404)."
+  },
+  {
+   "request_id": "RET-037",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/child/salivary-gland-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-038",
+   "url": "https://www.cancer.gov/types/stomach/patient/stomach-treatment-pdq",
+   "disposition": "requested PDQ URL redirects (HTTP 200) to https://www.cancer.gov/types/stomach/treatment; fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: April 10, 2025."
+  },
+  {
+   "request_id": "RET-038",
+   "url": "https://www.nhs.uk/conditions/stomach-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Page last reviewed: 20 August 2026."
+  },
+  {
+   "request_id": "RET-038",
+   "url": "https://medlineplus.gov/stomachcancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. Sole \"side effect\" hit is an external American Cancer Society link (non-own content, excluded)."
+  },
+  {
+   "request_id": "RET-038",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/stomach-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-038",
+   "url": "https://www.cancer.gov/types/stomach/childhood",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-039",
+   "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: February 12, 2025. Subtype boundaries kept (no cross-subtype generalization)."
+  },
+  {
+   "request_id": "RET-039",
+   "url": "https://www.nhs.uk/conditions/thyroid-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. Radioiodine/targeted-medicine descriptions name no effects. Page last reviewed: 14 October 2026."
+  },
+  {
+   "request_id": "RET-039",
+   "url": "https://medlineplus.gov/thyroidcancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-039",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/thyroid-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-039",
+   "url": "https://www.cancer.gov/types/thyroid/patient/child-thyroid-treatment-pdq",
+   "disposition": "not fetched: childhood-scope lead excluded by the adult/general boundary; cannot serve this cell."
+  },
+  {
+   "request_id": "RET-041",
+   "url": "https://www.cancer.gov/types/uterine/endometrial/treatment",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: November 13, 2020."
+  },
+  {
+   "request_id": "RET-041",
+   "url": "https://www.cancer.gov/types/uterine/sarcoma/treatment",
+   "disposition": "fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: March 14, 2025. Endometrial/sarcoma distinction preserved."
+  },
+  {
+   "request_id": "RET-041",
+   "url": "https://www.nhs.uk/conditions/womb-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. \"Care after your treatment\" is follow-up signposting, no effects. Page last reviewed: 29 October 2024."
+  },
+  {
+   "request_id": "RET-041",
+   "url": "https://medlineplus.gov/uterinecancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-041",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/uterine-cancer",
+   "disposition": "fetched (HTTP 200); Te Aho disease page names treatment modalities without any side-effect explanation (zero side-effect mentions). "
+  },
+  {
+   "request_id": "RET-041",
+   "url": "https://www.cancer.gov/types/uterine/endometrial/screening",
+   "disposition": "not fetched: screening-scope lead refused as wrong topic per the 200-item review; treatment side-effect text still required."
+  },
+  {
+   "request_id": "RET-043",
+   "url": "https://www.cancer.gov/types/vaginal/patient/vaginal-treatment-pdq",
+   "disposition": "requested PDQ URL redirects (HTTP 200) to https://www.cancer.gov/types/vaginal/treatment; fetched (HTTP 200); side-effect content is pointer-only: the page carries the standard \"Treatment for X may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page\" boilerplate (PDQ and NCI treatment-page variants) plus modality-link pointers (chemo/radio/immuno/targeted side-effect pages). No disease-specific effects named, no modality-labeled effects, no acute/late distinction. Reviewed in full context via processed-text conversion; links retained. Page Updated: April 5, 2023. Primary-vaginal scope preserved."
+  },
+  {
+   "request_id": "RET-043",
+   "url": "https://www.nhs.uk/conditions/vaginal-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); same NHS treatment template: specialist-team signposting (\"explain the treatments, benefits and side effects ... help you manage\"), modality descriptions naming no effects, no Side Effects/Risks section, charity \"Find out more\" links out of scope. \"Care after your treatment\" is follow-up signposting, no effects. Page last reviewed: 07 November 2023."
+  },
+  {
+   "request_id": "RET-043",
+   "url": "https://medlineplus.gov/vaginalcancer.html",
+   "disposition": "fetched (HTTP 200); MedlinePlus own summary has no side-effect content (zero \"side effect\" mentions in own text); treatment subsection is a modality list. "
+  },
+  {
+   "request_id": "RET-043",
+   "url": "TEAHO-VAGINAL-PROBE",
+   "disposition": "not fetched: no Te Aho vaginal page exists (slug probed, HTTP 404)."
+  }
+ ],
+ "outcomes": [
+  {
+   "request_id": "RET-002",
+   "review_id": "C01-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NCI treatment page pointer-only; NHS template signposting; MedlinePlus and Te Aho carry no side-effect content; childhood lead excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-005",
+   "review_id": "C02-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Adult brain PDQ pointer boilerplate; NHS route resolved through correct malignant-treatment page (template signposting); MedlinePlus and Te Aho none; 3 childhood leads excluded. Malignant-primary scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-008",
+   "review_id": "C04-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NCI cervical page pointer-only (fertility pointer and late-effects monitoring note too thin); NHS template; MedlinePlus and Te Aho none; childhood lead excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-010",
+   "review_id": "C05-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Colon and rectal PDQs pointer boilerplate; NHS bowel template; MedlinePlus and Te Aho none; childhood lead excluded. Anal entity kept distinct. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-013",
+   "review_id": "C07-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Renal-cell PDQ pointer boilerplate; NHS template; MedlinePlus and Te Aho none; Wilms/childhood leads excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-016",
+   "review_id": "C09-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Lip-oral PDQ has no side-effects section (planning mention only); NHS mouth template; MedlinePlus none; no Te Aho page. Pharynx/salivary exclusions preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-018",
+   "review_id": "C10-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NCI liver treatment page (PDQ URL redirect) pointer-only; NHS template; MedlinePlus and Te Aho none. HCC/bile-duct scope kept distinct. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-020",
+   "review_id": "C11-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NSCLC and SCLC PDQs pointer boilerplate; NHS lung template; MedlinePlus none (external link only); Te Aho none; 2 childhood leads excluded. NSCLC/SCLC distinction preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-022",
+   "review_id": "C12-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Melanoma PDQ pointer boilerplate; NHS template; MedlinePlus and Te Aho none; childhood lead excluded. Cutaneous scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-024",
+   "review_id": "C13-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NCI meso page pointer-only; NHS route resolved through correct treatment-for-mesothelioma page (template); MedlinePlus none; no Te Aho page; childhood lead excluded. Multi-site scope kept honest. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-026",
+   "review_id": "C15-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Skin PDQ pointer boilerplate; NHS NMSC template; MedlinePlus none; no Te Aho page. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-028",
+   "review_id": "C16-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NCI oesophageal SE section pointer-only (single narrowing mention too thin); NHS template; MedlinePlus none; Te Aho modality naming only; screening lead refused as wrong topic; childhood excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-030",
+   "review_id": "C17-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Epithelial and germ-cell PDQs pointer boilerplate; NHS ovarian template (fertility note too thin); MedlinePlus and Te Aho none; childhood excluded. Epithelial boundary preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-034",
+   "review_id": "C19-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NCI penile page pointer-only; NHS penile page has zero side-effect mentions (surgery-appearance note too thin); no MedlinePlus or Te Aho routes. Epithelial scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-037",
+   "review_id": "C21-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Adult salivary PDQ pointer boilerplate; MedlinePlus one-sentence summary; no NHS or Te Aho routes; childhood lead excluded. Major-gland scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-038",
+   "review_id": "C22-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NCI stomach treatment page (PDQ URL redirect) pointer-only; NHS template; MedlinePlus none (external link only); Te Aho none; childhood excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-039",
+   "review_id": "C23-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Thyroid PDQ pointer boilerplate; NHS template (radioiodine description names no effects); MedlinePlus and Te Aho none; childhood excluded. Subtype boundaries kept. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-041",
+   "review_id": "C24-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "Endometrial and sarcoma NCI pages pointer boilerplate; NHS womb template (aftercare is follow-up signposting); MedlinePlus and Te Aho none; screening lead refused as wrong topic. Endometrial/sarcoma distinction preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-043",
+   "review_id": "C25-R08",
+   "verdict": "Insufficient",
+   "candidates": [],
+   "note": "NCI vaginal treatment page (PDQ URL redirect) pointer-only; NHS vaginal template (aftercare is follow-up signposting); MedlinePlus none; no Te Aho page. Primary-vaginal scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  }
+ ],
+ "rights_summary": "No candidates saved, so no rights decision attaches to any passage. Rights status for the batch: no evidence to clear. NCI footer reuse notices observed on fetched pages (reuse per NCI guidance, credit NCI, link original title; syndication notes); NHS pages carry review dates under Crown copyright; MedlinePlus summaries carry NIH attribution; Te Aho pages read in context. No permission inferred for any text; exact-use and publication permission remain separate gates. No WHO material touched.",
+ "preserved": [
+  "128 original accepted reviews with all limits",
+  "29 confirmed replacements with exact limits",
+  "8 archive checks",
+  "5 primary switches",
+  "All companions/limits including C03-R08, C06-R08, C08-R08, C14-R08, C18-R08, C20-R08 side-effect acceptances",
+  "Batch-01 owner-approved candidates (RET-003, RET-004, RET-031, RET-032); not reopened",
+  "Both publication holds (C07-R05, C22-R03)",
+  "The C18-R05 pairing",
+  "The 5 satisfied SUPs (001/005/006/008/017)",
+  "Planning files, original reports, retained corpus evidence, code, permissions, deployments, task statuses",
+  "No other batch IDs processed"
+ ],
+ "corrections": [
+  "Two guessed NHS subpage URLs 404d (brain-tumours/treatment, mesothelioma/treatment) and were replaced with the correct NHS routes (malignant-brain-tumour/treatment, mesothelioma/treatment-for-mesothelioma) before dispositioning; the 404s are recorded as superseded lead entries.",
+  "Three requested PDQ URLs redirect to NCI treatment pages (liver, stomach, vaginal); the redirect targets were reviewed as the live route and recorded with both URLs.",
+  "PyPI was unreachable so no third-party HTML library was used; conversion was done with a stdlib-only HTML-to-text script (links retained). No saved passages exist, so no post-hash edits were possible."
+ ]
+}

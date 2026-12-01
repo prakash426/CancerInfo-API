@@ -1,7 +1,6 @@
 """
 Cancer Australia Source Adapter
 """
-from datetime import datetime
 from typing import Any, Dict, List, Optional
 from bs4 import BeautifulSoup
 from app.core.constants import TrustTier
@@ -109,7 +108,9 @@ class CancerAustraliaAdapter(BaseSourceAdapter):
                 )
             )
 
-        updated_at = meta.get("updated_at") or datetime.utcnow()
+        # Unknown publisher dates stay null; retrieval time must never
+        # stand in for a publisher date.
+        updated_at = meta.get("updated_at")
 
         return NormalizedDocument(
             source_id=self.source_id,

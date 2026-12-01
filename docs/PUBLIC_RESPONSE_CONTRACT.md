@@ -42,9 +42,9 @@ Ordinary application responses carry request ID, response time, rate limits, dis
 
 The current runtime OpenAPI contains 18 paths: 15 public and 3 administrative. Framework documentation, root and probe aliases are separate routes excluded from that inventory. The newer fact ID lookup retains the `SearchResultItem` shape for saved citations, returns `data` and `meta` without pagination, omits unknown or withdrawn IDs with HTTP 200, and accepts up to 50 comma separated IDs. See [fact ID lookup](FACT_ID_LOOKUP.md).
 
-- Administrative: `POST /v1/admin/verify`
-- Administrative: `POST /v1/admin/ingest`
-- Administrative: `POST /v1/admin/seed`
+- Administrative: `GET /v1/admin/verify`
+- Administrative: `POST /v1/admin/ingest` (disabled in production until the corrected ingestion implementation is separately accepted)
+- Administrative: `POST /v1/admin/seed` (disabled in production)
 - Public: `GET /v1/cancers`
 - Public: `GET /v1/cancers/{cancer}`
 - Public: `GET /v1/cancers/{cancer}/sections`

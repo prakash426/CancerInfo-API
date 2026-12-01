@@ -45,7 +45,19 @@ async def trigger_source_ingestion(
     """
     Triggers an automated ingestion cycle for a specified registered source.
     Requires administrative authorization header.
+    Disabled in production environments until the corrected ingestion
+    implementation is separately accepted; production corpus changes stay
+    frozen and require a controlled, approved operation.
     """
+    if settings.is_production:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=(
+                "Automated ingestion via administrative HTTP endpoint is strictly disabled in production. "
+                "Use a separately approved, controlled operation instead."
+            ),
+        )
+
     valid_sources = list_registered_source_ids()
     if request.source_id not in valid_sources:
         raise HTTPException(

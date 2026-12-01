@@ -1,0 +1,20 @@
+{
+  "corpus_unchanged_sha256": "dcb36cde3c09ab62637a3a49bed0a1c3aa82f476641c253ed4d4d21982dab06d",
+  "documents_total": 83,
+  "document_use_classification": {
+    "commercial_and_noncommercial": 29,
+    "noncommercial_only": 48,
+    "withheld_review_required": 6
+  },
+  "eligible_documents_with_missing_use_decisions": [],
+  "who_wrong_use_classification": [],
+  "who_documents": 48,
+  "who_active_records": 60,
+  "who_allowed_type": "STRUCTURED_EXTRACTION only; no blanket full-source/summary permission",
+  "live_probe_record": {
+    "id": "cf65f391-ca88-4003-ad19-fcbb34e2964d",
+    "slug": "breast-cancer",
+    "category": "statistics"
+  },
+  "existing_review_required_stays_withheld": 6
+}

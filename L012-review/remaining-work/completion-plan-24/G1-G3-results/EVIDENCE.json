@@ -1,0 +1,1500 @@
+{
+ "date": "2026-11-22",
+ "cells": [
+  {
+   "review_id": "C01-R07",
+   "request_id": "RET-001",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult bladder symptom or treatment effect support, coping steps, or functional needs (for example catheter, urostomy, or bladder changes) beyond team referral. Required labels: adult, bladder scope, source country, living with cancer equivalence only if coping sourced. Still open if the text only names teams, charities, trials, or referral.",
+   "examined": [
+    {
+     "candidate_id": "P-1a19eceb3ae82a3a58c9-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "b4efd27e2299712f7785ef0d68e96231a3906e1f0f5faf1f1960ac6d85a0c8c6",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/bladder-cancer/help-and-support/",
+     "heading_locator": "Help and support for bladder cancer > Where to find help and support for bladder cancer > Action Bladder Cancer UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:02:58.724722+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Action Bladder Cancer UK contacts/links); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-1a19eceb3ae82a3a58c9-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "9e97e890bb927801e48f1551dc16baf873068503d4711ac7b1d6d728c98fdcbc",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/bladder-cancer/help-and-support/",
+     "heading_locator": "Help and support for bladder cancer > Where to find help and support for bladder cancer > Fight Bladder Cancer",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:02:58.724722+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Fight Bladder Cancer contacts/links); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-1a19eceb3ae82a3a58c9-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "03ac4dbcd4bdf55bb8c5bafdc387d90e5dc2bcc3885b84598e3451b902441081",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/bladder-cancer/help-and-support/",
+     "heading_locator": "Help and support for bladder cancer > Where to find help and support for bladder cancer > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:02:58.724722+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan contacts/links); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "bladder scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "OPEN: general symptom-management coverage beyond coping/cost/adjustment",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C06-R07",
+   "request_id": "RET-011",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult Hodgkin symptom or treatment effect support or coping needs. Still open if signposting or trial pointer alone.",
+   "examined": [
+    {
+     "candidate_id": "P-7b9c33ea454bfc0f225c-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "4a86bafd536f0fcdf275a80bd968bf8968a9769625933d9bb073b4eba3105a54",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for Hodgkin lymphoma > Where to find help and support > Blood Cancer UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:09.940878+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Blood Cancer UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-7b9c33ea454bfc0f225c-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "36794ccd29d09edb70249db7931dcb9403db60f1885a439e3fdc848411f2f784",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for Hodgkin lymphoma > Where to find help and support > Lymphoma Action",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:09.940878+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Lymphoma Action); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-7b9c33ea454bfc0f225c-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "ea60d9330b1dacb17ad8c10a052843f0882de8d7fa526d779b231dcf8b9b28d9",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for Hodgkin lymphoma > Where to find help and support > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:09.940878+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-7b9c33ea454bfc0f225c-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "f90782183aecfd05da0e2383b924ccdb7e97e374b52ea8b1edb2640ba46a0067",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for Hodgkin lymphoma > Where to find help and support > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:09.940878+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "Hodgkin scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C08-R07",
+   "request_id": "RET-014",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult leukaemia support within stated subtype boundaries (ALL, AML, CLL, CML), without blended claims. Still open if signposting or childhood only.",
+   "examined": [
+    {
+     "candidate_id": "P-9ab1f2317b837fc428ca-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "8f4cfb6aad6b39cef6074962654356c8ecdf1b9d0a3b6254e997b31af278a114",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/acute-lymphoblastic-leukaemia/help-and-support/",
+     "heading_locator": "Help and support for acute lymphoblastic leukaemia > Where to find help and support > Blood Cancer UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:02:58.087468+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Blood Cancer UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-9ab1f2317b837fc428ca-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "d55e0255a1475032bd710176ca287a6ad96eb233493afd6d766e0431b4346ab7",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/acute-lymphoblastic-leukaemia/help-and-support/",
+     "heading_locator": "Help and support for acute lymphoblastic leukaemia > Where to find help and support > Leukaemia Care",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:02:58.087468+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Leukaemia Care); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-9ab1f2317b837fc428ca-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "4a1049f1794c17ab9ecefb266a83249d67dbd47f1bd858fc04005855caa28535",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/acute-lymphoblastic-leukaemia/help-and-support/",
+     "heading_locator": "Help and support for acute lymphoblastic leukaemia > Where to find help and support > Children's Cancer and Leukaemia Group",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:02:58.087468+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block, children-focused (CCLG); excluded by audience and navigation form",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-9ab1f2317b837fc428ca-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "68f4e781c67ab1903834618098e18e1ed876b1fbc057c0500ed44c78cb97c11a",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/acute-lymphoblastic-leukaemia/help-and-support/",
+     "heading_locator": "Help and support for acute lymphoblastic leukaemia > Where to find help and support > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:02:58.087468+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "subtype per passage",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "OPEN: broader leukaemia support beyond AML induction setting",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C10-R07",
+   "request_id": "RET-017",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult liver symptom or treatment effect support or coping needs, HCC and bile duct context kept distinct. Still open if signposting alone.",
+   "examined": [
+    {
+     "candidate_id": "P-e84e926f0102184e7d0e-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "0f86f354115b1ec0f9dac38bb6ccb240b303582cab381e3df99f76240a9b862b",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/liver-cancer/help-and-support/",
+     "heading_locator": "Help and support for liver cancer > Liver Cancer UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:13.135896+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Liver Cancer UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-e84e926f0102184e7d0e-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "68f4e781c67ab1903834618098e18e1ed876b1fbc057c0500ed44c78cb97c11a",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/liver-cancer/help-and-support/",
+     "heading_locator": "Help and support for liver cancer > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:13.135896+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-e84e926f0102184e7d0e-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "91f611cf8af35f0bd95dc4027f9802031e25f9fe4dee1fd8ca5ab4a47d78d7bd",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/liver-cancer/help-and-support/",
+     "heading_locator": "Help and support for liver cancer > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:13.135896+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-e84e926f0102184e7d0e-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "d533fbdfad82198475111e2f021e5c307a353297d3bde67877d5d1d9bebe171d",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/liver-cancer/help-and-support/",
+     "heading_locator": "Help and support for liver cancer > Maggie's",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:13.135896+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Maggie's); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-e84e926f0102184e7d0e-6",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "f92781c7eca526653b21588a7ed99c47c546fdc63c13f5f6eba586e41fe67bcd",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/liver-cancer/help-and-support/",
+     "heading_locator": "Help and support for liver cancer > Marie Curie",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:13.135896+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Marie Curie); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "liver scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C12-R07",
+   "request_id": "RET-021",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult melanoma symptom or treatment effect support or coping needs, cutaneous scope. Still open if signposting alone.",
+   "examined": [
+    {
+     "candidate_id": "P-51fb2062889a9e2f21ab-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "4333a75213018462b2c2d310eab055a9e2632e4eea0c18cf7aeffbb25359e6df",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/help-and-support/",
+     "heading_locator": "Help and support for melanoma skin cancer > Where to find help and support > Melanoma Focus",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:04:38.682493+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Melanoma Focus); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-51fb2062889a9e2f21ab-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "dd07fd5bb952b1dca8660f2cf89575d50dee5adaf86e93c70ce074c400e2d910",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/help-and-support/",
+     "heading_locator": "Help and support for melanoma skin cancer > Where to find help and support > Melanoma UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:04:38.682493+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Melanoma UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-51fb2062889a9e2f21ab-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "91f611cf8af35f0bd95dc4027f9802031e25f9fe4dee1fd8ca5ab4a47d78d7bd",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/help-and-support/",
+     "heading_locator": "Help and support for melanoma skin cancer > Where to find help and support > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:04:38.682493+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-51fb2062889a9e2f21ab-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "5b4e0fd43518ceb801b5207adba5cf2f53116572c357deee46523f5a4233fb92",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/help-and-support/",
+     "heading_locator": "Help and support for melanoma skin cancer > Where to find help and support > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:04:38.682493+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-51fb2062889a9e2f21ab-6",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "9aa6dccd449289dc5f4e97d9d284b27320806a780ea429502c55479019f8f670",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/help-and-support/",
+     "heading_locator": "Help and support for melanoma skin cancer > Where to find help and support > Marie Curie",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:04:38.682493+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Marie Curie); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "cutaneous melanoma",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C13-R07",
+   "request_id": "RET-023",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult mesothelioma symptom or treatment effect support or coping needs, multi site scope kept honest. Still open if signposting alone.",
+   "examined": [
+    {
+     "candidate_id": "P-01976481dc06725dab40-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "45bde1ee729eda042bff62524898049a933f870b44580ccb29def224cf95eb06",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/mesothelioma/help-and-support-for-mesothelioma/",
+     "heading_locator": "Help and support for mesothelioma > Where to find help and support > Mesothelioma UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:16.110286+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Mesothelioma UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-01976481dc06725dab40-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "91f611cf8af35f0bd95dc4027f9802031e25f9fe4dee1fd8ca5ab4a47d78d7bd",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/mesothelioma/help-and-support-for-mesothelioma/",
+     "heading_locator": "Help and support for mesothelioma > Where to find help and support > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:16.110286+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-01976481dc06725dab40-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "97a5468499c3ecd2225521bcc128a8d72f33140d05b1e8314105f595bbc738d5",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/mesothelioma/help-and-support-for-mesothelioma/",
+     "heading_locator": "Help and support for mesothelioma > Where to find help and support > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:16.110286+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-01976481dc06725dab40-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "8ac8fb91a205c3f269e64a56102a54e0d67f3b11299e457169bdcfd3a9ed25d0",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/mesothelioma/help-and-support-for-mesothelioma/",
+     "heading_locator": "Help and support for mesothelioma > Where to find help and support > Marie Curie",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:16.110286+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Marie Curie); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "mesothelioma scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C14-R07",
+   "request_id": "RET-025",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult NHL symptom or treatment effect support or coping needs. Still open if signposting alone.",
+   "examined": [
+    {
+     "candidate_id": "P-33ab0f8ce17793fd183b-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "7111e577358313c997b3c2b1060a663ec51ee87099cc1806b0ac64a9e7ff7c71",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for non-Hodgkin lymphoma > Where to find help and support for non-Hodgkin lymphoma > Blood Cancer UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:17.654841+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Blood Cancer UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-33ab0f8ce17793fd183b-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "e46b9be6cec03fab8a981c2c22aef222ce08db164eea9a72498e448e92d77d34",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for non-Hodgkin lymphoma > Where to find help and support for non-Hodgkin lymphoma > Lymphoma Action",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:17.654841+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Lymphoma Action); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-33ab0f8ce17793fd183b-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "40cf16c696d3804eb944963152ffa2d8853ba3ae7558a00e5bd9760015ce92a9",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for non-Hodgkin lymphoma > Where to find help and support for non-Hodgkin lymphoma > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:17.654841+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-33ab0f8ce17793fd183b-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "e9578b5ed6d62c18a837c3eb9aa8fb7bd42090f995799974a077898aceaa1842",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for non-Hodgkin lymphoma > Where to find help and support for non-Hodgkin lymphoma > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:17.654841+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-33ab0f8ce17793fd183b-6",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "60bf58fa9da1c28178a0a9ea55066ccab9165933566aa07e32cf8aaa48962a41",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/help-and-support/",
+     "heading_locator": "Help and support for non-Hodgkin lymphoma > Where to find help and support for non-Hodgkin lymphoma > Marie Curie",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:17.654841+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Marie Curie); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "NHL scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C16-R07",
+   "request_id": "RET-027",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult oesophageal symptom or treatment effect support or coping needs, SCC and adeno kept labelled. Still open if signposting alone.",
+   "examined": [
+    {
+     "candidate_id": "P-edb557140814fe192220-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "6c378718b3c3a040b3d366df3c62b91884d8694a9bf46690f9cef96d0236e363",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/oesophageal-cancer/help-and-support/",
+     "heading_locator": "Help and support for oesophageal cancer > Where to find help and support > Oesophageal Patients Association (OPA)",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:21.091817+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (OPA); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-edb557140814fe192220-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "bcf41150d67f04e4c26600b89b6657b26953427df9ab13b87fe90ea955fb674b",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/oesophageal-cancer/help-and-support/",
+     "heading_locator": "Help and support for oesophageal cancer > Where to find help and support > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:21.091817+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-edb557140814fe192220-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "91f611cf8af35f0bd95dc4027f9802031e25f9fe4dee1fd8ca5ab4a47d78d7bd",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/oesophageal-cancer/help-and-support/",
+     "heading_locator": "Help and support for oesophageal cancer > Where to find help and support > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:21.091817+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-edb557140814fe192220-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "a4bbf024345ca9af890ed94122f4fc608c30d10ddc27c39e1881c1d2e12169ea",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/oesophageal-cancer/help-and-support/",
+     "heading_locator": "Help and support for oesophageal cancer > Where to find help and support > Maggie's",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:21.091817+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Maggie's); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "SCC versus adeno",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C19-R07",
+   "request_id": "RET-033",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult penile symptom or treatment effect support or coping needs. Still open if signposting alone.",
+   "examined": [
+    {
+     "candidate_id": "P-4d9b05474680bc54cd38-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "b5fb45643b5208984f8d6b754b79b7cfda011aa4a2da2c75590ad6158c1ba727",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/penile-cancer/help-and-support/",
+     "heading_locator": "Help and support for penile cancer > Where to find help and support > Orchid",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:26.663092+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Orchid); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-4d9b05474680bc54cd38-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "908b5ebc048d218f6f275dadca0d6ef95b0966fdf13a5b9106eb10ba5cdce2f4",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/penile-cancer/help-and-support/",
+     "heading_locator": "Help and support for penile cancer > Where to find help and support > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:26.663092+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-4d9b05474680bc54cd38-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "8752a7ff21a1bfcc5c29952698c8ce6922d462ca2c1be3455add7993ec5fc325",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/penile-cancer/help-and-support/",
+     "heading_locator": "Help and support for penile cancer > Where to find help and support > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:26.663092+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "penile scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C20-R07",
+   "request_id": "RET-035",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult prostate symptom or treatment effect support or coping needs. Still open if signposting alone.",
+   "examined": [
+    {
+     "candidate_id": "P-edc9798ca647c653aa47-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "97aba7a1b0348c94992ecb15e35b27b821e04119540fef786333075309392102",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/prostate-cancer/help-and-support/",
+     "heading_locator": "Help and support for prostate cancer > Where to find help and support for prostate cancer > Prostate Cancer UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:28.596536+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Prostate Cancer UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-edc9798ca647c653aa47-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "91f611cf8af35f0bd95dc4027f9802031e25f9fe4dee1fd8ca5ab4a47d78d7bd",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/prostate-cancer/help-and-support/",
+     "heading_locator": "Help and support for prostate cancer > Where to find help and support for prostate cancer > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:28.596536+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-edc9798ca647c653aa47-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "12fa4acf9d51185c0ddf18bec54e0651224da4d701fb3b8aefb6ce63047a79ee",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/prostate-cancer/help-and-support/",
+     "heading_locator": "Help and support for prostate cancer > Where to find help and support for prostate cancer > Macmillan",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:28.596536+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-edc9798ca647c653aa47-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "a58d4f864fe3c0e4ec29a2ff03fe10cf39ab529a13836853ea1a48f0d257dfdc",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/prostate-cancer/help-and-support/",
+     "heading_locator": "Help and support for prostate cancer > Where to find help and support for prostate cancer > Prostate Cancer Research infopool",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:28.596536+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Prostate Cancer Research infopool); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "prostate scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C25-R07",
+   "request_id": "RET-042",
+   "group": "G1",
+   "acceptance_test": "A future passage must explain usable adult vaginal symptom or treatment effect support or coping needs. Still open if signposting alone.",
+   "examined": [
+    {
+     "candidate_id": "P-84757a172ef0c6900b1f-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "aef1eb320618240dd725d137ebdd165cb9cd2b0592d74bd8c69430f155c64a11",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/vaginal-cancer/help-and-support/",
+     "heading_locator": "Help and support - Vaginal cancer > Where to find help and support > Macmillan Cancer Support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:33.171282+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Macmillan); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-84757a172ef0c6900b1f-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "62352c2c0523d89238a0fe61d5888e12cc1ece305f9eb2b5e628cd228556b3b9",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/vaginal-cancer/help-and-support/",
+     "heading_locator": "Help and support - Vaginal cancer > Where to find help and support > Cancer Research UK",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:33.171282+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Cancer Research UK); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-84757a172ef0c6900b1f-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "90a20ad1055b558f3de0d29bb2f19a8196d14596def3f5d8db22b0544cff1ce0",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/vaginal-cancer/help-and-support/",
+     "heading_locator": "Help and support - Vaginal cancer > Where to find help and support > Maggie's Centres",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:33.171282+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Maggie's); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-84757a172ef0c6900b1f-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "8ae6ed38f5034e577b3ee036f54b439b8557dcb33b84281d0575694ee23dc067",
+     "source_id": "UK01",
+     "source_url": "https://www.nhs.uk/conditions/vaginal-cancer/help-and-support/",
+     "heading_locator": "Help and support - Vaginal cancer > Where to find help and support > The Eve Appeal",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T03:03:33.171282+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "charity block (Eve Appeal); no practical explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "vaginal scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "original gap: Signposting only. Next: approved source retrieval.",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C03-R07",
+   "request_id": "RET-006",
+   "group": "G2",
+   "acceptance_test": "A future passage must explain usable adult breast symptom or treatment effect support or coping needs. Still open if signposting, trial pointer, or brief reassurance alone.",
+   "examined": [
+    {
+     "candidate_id": "P-12ec1f14d791f3d9f4d7-1",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "1b6f62a13d97e4a3e77734d5b3270449ce32f39df9791bed7345aa5ea768dbad",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/breast/breast-cancer-survivorship",
+     "heading_locator": "Living with Breast Cancer & Survivorship",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:34.510260+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "thin survivorship intro framing + pointer; no usable support explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-12ec1f14d791f3d9f4d7-5",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "9d8fef381e69c7ddde45878826975d6801c2ef0579324593f264c6b80d3c28cd",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/breast/breast-cancer-survivorship",
+     "heading_locator": "Living with Breast Cancer & Survivorship > Coping with breast cancer treatment > Changes in body image and sexuality",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:34.510260+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "names body-image/sexuality effects; coping via pointer only",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-12ec1f14d791f3d9f4d7-9",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "0a20ac67899da97f9bcf092f68cea21f19b380687e3827a61ec0f06618a99f4d",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/breast/breast-cancer-survivorship",
+     "heading_locator": "Living with Breast Cancer & Survivorship > Getting support",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:34.510260+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "brief reassurance + pointers; no coping steps",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-12ec1f14d791f3d9f4d7-10",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "d80133b199101eec72fdaa7e4b0665a82fe8f33a0c669744b3221d4567ac7bc8",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/breast/breast-cancer-survivorship",
+     "heading_locator": "Living with Breast Cancer & Survivorship > Support for caregivers",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:34.510260+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "caregiver-audience pointer; wrong audience, no explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "breast scope",
+    "source country"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "NARROWED: day-to-day physical symptom management thin beyond named effects",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C07-R08",
+   "request_id": "RET-013",
+   "group": "G3",
+   "acceptance_test": "A future passage must explain adult kidney treatment side effects with modality labels. Still open if childhood only or pointer only.",
+   "examined": [
+    {
+     "candidate_id": "P-3f94222f5d8c27afcbc2-13",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "323702e01ae36bc1977eb76b0a7ea1937f5b65e3f1c3165a176d97049bbfa5a6",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+     "heading_locator": "Renal Cell Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview for Renal Cell Cancer > The following types of treatment are used: > Surgery",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:38.138845+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "surgery modality description (nephrectomy types, dialysis/transplant consequences); no side-effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-3f94222f5d8c27afcbc2-14",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "61d0019e012efcdfe22a30952cfbc4110f124a5f8ce9bed83423099ffb7bb7db",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+     "heading_locator": "Renal Cell Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview for Renal Cell Cancer > The following types of treatment are used: > Radiation therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:38.138845+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "radiation modality description; effects only via pointer",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-3f94222f5d8c27afcbc2-15",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "3e64930c33bda412927fc33b5181a23bec4760a19e01a20d7c9a76e0b17220d0",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+     "heading_locator": "Renal Cell Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview for Renal Cell Cancer > The following types of treatment are used: > Immunotherapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:38.138845+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "immunotherapy drug list; effects only via pointer",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-3f94222f5d8c27afcbc2-16",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "3873513e7e780ab4878b23772596142f38635d166801f58d76f962d39dbe4383",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+     "heading_locator": "Renal Cell Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview for Renal Cell Cancer > The following types of treatment are used: > Targeted therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:38.138845+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "targeted-therapy drug list; effects only via pointer",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "effects explanation for the required offered scope",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C10-R08",
+   "request_id": "RET-018",
+   "group": "G3",
+   "acceptance_test": "A future passage must explain adult liver treatment side effects with modality labels. Still open if explainer that only points elsewhere.",
+   "examined": [
+    {
+     "candidate_id": "P-822fa403eb449a5e2fb1-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "708023b40c4cd8c3a90a1891c1773d4c71ef89e7033b1259a07f8b5b4d7ffe0c",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/treatment",
+     "heading_locator": "Liver Cancer Treatment > Types of treatment > Surgery",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:40.029834+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "surgery description (hepatectomy); no effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-822fa403eb449a5e2fb1-7",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "127a36730fec0d69c814e82eb43613a00134d15a591fb532dfbc3fb10d21e32e",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/treatment",
+     "heading_locator": "Liver Cancer Treatment > Types of treatment > Targeted therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:40.029834+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "targeted drug list; effects only via pointer",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-822fa403eb449a5e2fb1-8",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "e86206a8d5baeae9a58d5aee272c672d2a37390a36f5752cc794c02dad0750ca",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/treatment",
+     "heading_locator": "Liver Cancer Treatment > Types of treatment > Immunotherapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:40.029834+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "immunotherapy drug list; effects only via pointers",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-fe14388f7329509f80db-2",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "789f640891d9f4afdbcf4a1f18c7869227234abc074bf2a391abe2a06aaf99de",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/liver/bile-duct-cancer/treatment",
+     "heading_locator": "Bile Duct Cancer Treatment > Types of treatment > Surgery",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:39.549737+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "bile-duct surgery description; no effects explanation (bile-duct scope flagged regardless)",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-fe14388f7329509f80db-3",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "8b29b64b561556522a324f869296c616926bdb136140eef2e47ebe867d49d7e4",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/liver/bile-duct-cancer/treatment",
+     "heading_locator": "Bile Duct Cancer Treatment > Types of treatment > Radiation therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:39.549737+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "bile-duct radiation description; effects only via pointer (scope flagged)",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-fe14388f7329509f80db-4",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "32b37a0dccc5c15f822b7bf354138af6451de75a1e77e2c729616ed84fbbfc2c",
+     "source_id": "US01",
+     "source_url": "https://www.cancer.gov/types/liver/bile-duct-cancer/treatment",
+     "heading_locator": "Bile Duct Cancer Treatment > Types of treatment > Chemotherapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:39.549737+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "bile-duct chemo description + drug lists; effects management via pointer (scope flagged)",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "effects explanation for the required offered scope",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C12-R08",
+   "request_id": "RET-022",
+   "group": "G3",
+   "acceptance_test": "A future passage must explain adult melanoma treatment side effects with modality labels. Still open if pointer only.",
+   "examined": [
+    {
+     "candidate_id": "P-6a4e243642f51d41324b-18",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "90b9adeb8d994e42260fda86d641fb5fe10abce6d7b921b7eaca2859eda3933a",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+     "heading_locator": "Melanoma Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Surgery",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:44.224149+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "surgery modality description; no effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-6a4e243642f51d41324b-19",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "d03830000a0b7cf9abdcf997a8996c770ef01667b213ee7cc744542a530cd173",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+     "heading_locator": "Melanoma Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Chemotherapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:44.224149+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "chemo description incl. HILP; effects only via pointers",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-6a4e243642f51d41324b-20",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "215180e7a32c81567c3b88406d5e8f2f325f49e00a6844d1e8b3d43d2967f043",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+     "heading_locator": "Melanoma Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Radiation therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:44.224149+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "radiation modality description; effects only via pointer",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-6a4e243642f51d41324b-21",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "73dede5d8feff6d8f7fca099b01b03ebc78074286424536d9767bd7ca8bd68d5",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+     "heading_locator": "Melanoma Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Immunotherapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:44.224149+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "immunotherapy drug list without effects explanation; core-scope question NOT resolved by this text",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-6a4e243642f51d41324b-22",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "beb3c0a5a4f9c7f159f1f3726665b36aa5b9b02ba74e3517a558449a3bb702c7",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+     "heading_locator": "Melanoma Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Targeted therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:44.224149+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "targeted-therapy drug list without effects explanation; core-scope question NOT resolved by this text",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "effects explanation for the required offered scope",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  },
+  {
+   "review_id": "C23-R08",
+   "request_id": "RET-039",
+   "group": "G3",
+   "acceptance_test": "A future passage must explain adult thyroid treatment side effects with modality labels, subtype boundaries kept. Still open if childhood only or pointer only.",
+   "examined": [
+    {
+     "candidate_id": "P-145394186a7f8cdbacc0-15",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "ad2f6a0d87f994f8c3b32549c17e4a577c45a69fa070ca85e9f028175e1af2c1",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+     "heading_locator": "Thyroid Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Surgery",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:45.389754+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "surgery procedure list (lobectomy/thyroidectomy/tracheostomy); no effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-145394186a7f8cdbacc0-16",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "5367e2c8910189e92bdc3ea972c8e843ed737194ee0cd65499219934b887675b",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+     "heading_locator": "Thyroid Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Radiation therapy, including radioactive iodine therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:45.389754+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "radiation description distinguishing external-beam vs RAI; no effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-145394186a7f8cdbacc0-17",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "54e18c20a16547ed8d7e3ea8ad8afd58f8c11ff24a837cc37ab2300b3b6799ba",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+     "heading_locator": "Thyroid Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Chemotherapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:45.389754+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "chemo general description + drug-approval pointer; no effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-145394186a7f8cdbacc0-18",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "b8920ac9f7238035de06d4adb1c9af1043b41cec1517d3e435c33d88d5afb00c",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+     "heading_locator": "Thyroid Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Thyroid hormone therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:45.389754+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "hormone-therapy mechanism description; no effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-145394186a7f8cdbacc0-19",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "44b50e31fbdd4c6c413a0f3ecdcfe51b8de9d3206e2411a26969f653c10a9189",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+     "heading_locator": "Thyroid Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > The following types of treatment are used: > Targeted therapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:45.389754+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "targeted drug lists incl. BRAF/anaplastic note; no effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    },
+    {
+     "candidate_id": "P-145394186a7f8cdbacc0-21",
+     "stored_hash_kind": "retained stored_text_sha256",
+     "stored_hash": "b7b6be820d69088b56c8757cb3299d4bd97ed26ccb6257b0a397e408eaac9324",
+     "source_id": "US02",
+     "source_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+     "heading_locator": "Thyroid Cancer Treatment (PDQ\u00ae)\u2013Patient Version > Treatment Option Overview > New types of treatment are being tested in clinical trials. > Immunotherapy",
+     "recorded_dates": {
+      "retrieved_at": "2026-11-01T02:59:45.389754+00:00",
+      "source_updated_at": null
+     },
+     "suitability": "Insufficient",
+     "suitability_reason": "immunotherapy trial-status paragraph (research boundary); no effects explanation",
+     "role": "none (not selected)",
+     "applicability": "not applicable; fails acceptance test",
+     "rights_approval_publication": "not assessed for unselected passages; no approval sought"
+    }
+   ],
+   "selected": [],
+   "applicability": "no passage met the test; nothing selected",
+   "labels_limits": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "minimum_outcome": "remains unmet",
+   "previous_outcome": "Unmet minimum",
+   "remaining_gap": "effects explanation for the required offered scope",
+   "rights_approval_publication": "unchanged; D1 covers only its 34 hashes; batch-01 settled; holds/pairing preserved"
+  }
+ ],
+ "melanoma_uncertainty": "retained: existing retained immuno/targeted sections name drugs without effects, so the flagged core-scope question stands unresolved; G5 general-companion collection remains the proposed route, not an applied answer."
+}

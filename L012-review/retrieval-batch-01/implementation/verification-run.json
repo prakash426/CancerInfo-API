@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "scope": "Local isolated candidate only; no production deployment or frozen-database activation",
+  "original_input_hashes_unchanged": true,
+  "baseline_rows": {
+    "sources": {
+      "baseline": 11,
+      "candidate": 11,
+      "original_rows_unchanged": true
+    },
+    "cancers": {
+      "baseline": 25,
+      "candidate": 25,
+      "original_rows_unchanged": true
+    },
+    "cancer_aliases": {
+      "baseline": 60,
+      "candidate": 60,
+      "original_rows_unchanged": true
+    },
+    "source_documents": {
+      "baseline": 83,
+      "candidate": 86,
+      "original_rows_unchanged": true
+    },
+    "ingestion_jobs": {
+      "baseline": 0,
+      "candidate": 0,
+      "original_rows_unchanged": true
+    },
+    "source_health": {
+      "baseline": 4,
+      "candidate": 4,
+      "original_rows_unchanged": true
+    },
+    "content_sources": {
+      "baseline": 365,
+      "candidate": 369,
+      "original_rows_unchanged": true
+    },
+    "content_versions": {
+      "baseline": 365,
+      "candidate": 369,
+      "original_rows_unchanged": true
+    },
+    "consensus_facts": {
+      "baseline": 21,
+      "candidate": 21,
+      "original_rows_unchanged": true
+    },
+    "alembic_version": {
+      "baseline": 1,
+      "candidate": 1,
+      "original_rows_unchanged": true
+    },
+    "consensus_fact_sources": {
+      "baseline": 45,
+      "candidate": 45,
+      "original_rows_unchanged": true
+    },
+    "who_fact_provenance": {
+      "baseline": 60,
+      "candidate": 60,
+      "original_rows_unchanged": true
+    },
+    "rate_limit_buckets": {
+      "baseline": 0,
+      "candidate": 0,
+      "original_rows_unchanged": true
+    },
+    "content_records": {
+      "baseline": 365,
+      "candidate": 369,
+      "original_rows_unchanged": true
+    },
+    "cancer_content": {
+      "baseline": 5628,
+      "candidate": 5628,
+      "original_rows_unchanged": true
+    }
+  },
+  "response_checks": [
+    {
+      "candidate": "RET-003-C01",
+      "use": "COMMERCIAL",
+      "category_search_facts_history": "PASS",
+      "text_hash": "80ddc6c62aee1563d197b0b85f07a308f60b5425a469ed38fe514014ca5c5dcc",
+      "limits_attribution_links": "PASS"
+    },
+    {
+      "candidate": "RET-031-C01",
+      "use": "COMMERCIAL",
+      "category_search_facts_history": "PASS",
+      "text_hash": "6faf3b0b5febebab3a7621c4d19d83d43854b213822401d5fa97bcfec2dffd4c",
+      "limits_attribution_links": "PASS"
+    },
+    {
+      "candidate": "RET-004-C01",
+      "use": "COMMERCIAL",
+      "category_search_facts_history": "PASS",
+      "text_hash": "025d9b33dea89ecd16729204522e8817bf32081885b656ed46cfb382e5cd3436",
+      "limits_attribution_links": "PASS"
+    },
+    {
+      "candidate": "RET-032-C01",
+      "use": "COMMERCIAL",
+      "category_search_facts_history": "PASS",
+      "text_hash": "5dbd24e1580be5993512f91885c06d9b2ce394dd14ae26c1b59724b9c55123a4",
+      "limits_attribution_links": "PASS"
+    },
+    {
+      "candidate": "RET-003-C01",
+      "use": "NONCOMMERCIAL",
+      "category_search_facts_history": "PASS",
+      "text_hash": "80ddc6c62aee1563d197b0b85f07a308f60b5425a469ed38fe514014ca5c5dcc",
+      "limits_attribution_links": "PASS"
+    },
+    {
+      "candidate": "RET-031-C01",
+      "use": "NONCOMMERCIAL",
+      "category_search_facts_history": "PASS",
+      "text_hash": "6faf3b0b5febebab3a7621c4d19d83d43854b213822401d5fa97bcfec2dffd4c",
+      "limits_attribution_links": "PASS"
+    },
+    {
+      "candidate": "RET-004-C01",
+      "use": "NONCOMMERCIAL",
+      "category_search_facts_history": "PASS",
+      "text_hash": "025d9b33dea89ecd16729204522e8817bf32081885b656ed46cfb382e5cd3436",
+      "limits_attribution_links": "PASS"
+    },
+    {
+      "candidate": "RET-032-C01",
+      "use": "NONCOMMERCIAL",
+      "category_search_facts_history": "PASS",
+      "text_hash": "5dbd24e1580be5993512f91885c06d9b2ce394dd14ae26c1b59724b9c55123a4",
+      "limits_attribution_links": "PASS"
+    }
+  ],
+  "tampered_text_withheld": true,
+  "revoked_document_withheld": true,
+  "expired_reviews_withheld_in_facts_and_history": true,
+  "review_due_at": "2026-12-21T20:01:26",
+  "source_links": "All three exact NCI links resolved using official web tool during this implementation; source text not replaced."
+}

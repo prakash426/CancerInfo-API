@@ -117,6 +117,7 @@ async def request_metrics_and_rate_limit(request: Request, call_next):
     response.headers["X-Disclaimer"] = "Informational API only. Not medical advice."
     response.headers["X-Medical-Disclaimer"] = "Informational only; not medical advice"
     response.headers["X-CancerInfo-API-Version"] = settings.APP_VERSION
+    response.headers["X-Content-Type-Options"] = "nosniff"
     return response
 
 
@@ -342,7 +343,8 @@ def root(request: Request):
       <span class="badge">🎗️ Verified Clinical Knowledge API</span>
       <h1>CancerInfo API</h1>
       <p class="subtitle">A free, structured, global, source-transparent REST API aggregating clinical oncology data with fact-level provenance from world-leading public health authorities.</p>
-      
+      <p class="subtitle">Launch coverage: 6 supported cancer profiles with published content (264 records); the 25-entry taxonomy remains for resolution. See <code>/v1/coverage</code> for current counts.</p>
+
       <div class="btn-group">
         <a class="btn" href="/docs">⚡ Interactive Swagger UI (/docs)</a>
         <a class="btn btn-secondary" href="/redoc">📖 ReDoc Specification (/redoc)</a>

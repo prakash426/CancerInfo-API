@@ -1,0 +1,410 @@
+{
+  "document": "L012 remaining-work owner decisions",
+  "date": "2026-11-22",
+  "worker": "synthesis worker",
+  "companion_markdown": "OWNER-DECISIONS.md",
+  "ledger": "LEDGER.json",
+  "counts": {
+    "owner_decisions": 4,
+    "approval_hashes": 32
+  },
+  "decisions": [
+    {
+      "decision_id": "OD-01",
+      "title": "Consolidated candidate approval request (32 candidates, exact hashes)",
+      "affected_request_ids": [
+        "RET-001",
+        "RET-006",
+        "RET-007",
+        "RET-014",
+        "SUP-002",
+        "SUP-004",
+        "SUP-007",
+        "SUP-009",
+        "SUP-010",
+        "SUP-011",
+        "SUP-012",
+        "SUP-013",
+        "SUP-014",
+        "SUP-015",
+        "SUP-018",
+        "SUP-019",
+        "SUP-021",
+        "SUP-023",
+        "SUP-024"
+      ],
+      "choice": "Approve exact use of the 32 listed passage files with recorded limits and labels, clearing them toward publication subject to PC-02/PC-03; or hold some or all.",
+      "recommendation": "Approve exact use of all 32 hashes with ledger limits enforced; keep publication gated on PC-02 and PC-03.",
+      "evidence": "LEDGER.json file verification (32 sha256 + bytes match across disk, RESULTS.md, EVIDENCE.json); per-batch rights evidence; rights Unresolved on all 32 files.",
+      "consequences": "Approving closes 19 cells pending PC-02/PC-03. Holding any file leaves its cell pending. Partial per-hash approval possible; limits not negotiable unless the owner reopens the batch.",
+      "candidates": [
+        {
+          "candidate_id": "RET-001-C01",
+          "request_id": "RET-001",
+          "review_id": "C01-R07",
+          "file": "B04/passages/RET-001-C01-bladder-NCI-followup-stress.txt",
+          "sha256": "c0e2162ec93c1eb6447da140e7f62d226e3ecb46a392a22adc95ed3ce36ad43a",
+          "bytes": 1099,
+          "source_family": "US01 NCI patient information"
+        },
+        {
+          "candidate_id": "RET-001-C02",
+          "request_id": "RET-001",
+          "review_id": "C01-R07",
+          "file": "B04/passages/RET-001-C02-bladder-NCI-cost.txt",
+          "sha256": "87b5b20500543313191fdb306dd986b038915c3aabb854ce2dd2ab6e3f1530eb",
+          "bytes": 771,
+          "source_family": "US01 NCI patient information"
+        },
+        {
+          "candidate_id": "RET-006-C01",
+          "request_id": "RET-006",
+          "review_id": "C03-R07",
+          "file": "B04/passages/RET-006-C01-breast-NCI-coping-followup.txt",
+          "sha256": "2caa736b3c38d1c2aa0c6f755a01473cf6866b0e17b2cd6f413aa731cd6908dd",
+          "bytes": 4306,
+          "source_family": "US01 NCI patient information"
+        },
+        {
+          "candidate_id": "RET-007-C01",
+          "request_id": "RET-007",
+          "review_id": "C04-R07",
+          "file": "B04/passages/RET-007-C01-cervical-NCI-followup.txt",
+          "sha256": "0fce08cf81c7d9116c82892537e2365df6cc2ee863bb095f56c757543ddb51c3",
+          "bytes": 1587,
+          "source_family": "US01 NCI patient information"
+        },
+        {
+          "candidate_id": "RET-014-C01",
+          "request_id": "RET-014",
+          "review_id": "C08-R07",
+          "file": "B04/passages/RET-014-C01-AML-NCI-supportive.txt",
+          "sha256": "902f0017e489f85f0954589050cc35e64be0bda1396fa0020d34abaf428a51c6",
+          "bytes": 1885,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-002-C01",
+          "request_id": "SUP-002",
+          "review_id": "C05-R06",
+          "file": "B02/passages/SUP-002-C01-colon-NCI-treatment.txt",
+          "sha256": "b8e2393e3aae2142aead9a19853ea4fad0f6c866d758b741b930e39d170ba697",
+          "bytes": 21818,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-002-C02",
+          "request_id": "SUP-002",
+          "review_id": "C05-R06",
+          "file": "B02/passages/SUP-002-C02-rectal-NCI-treatment.txt",
+          "sha256": "8c364250761dc22363f7784a4ef189777a8633ede3fbe9a8593e026f894a5eb0",
+          "bytes": 24137,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-004-C01",
+          "request_id": "SUP-004",
+          "review_id": "C08-R03",
+          "file": "B03/passages/SUP-004-C01-ALL-NCI-risk.txt",
+          "sha256": "b45e7b8dd9b8c26fc10aa5926a49995bcbd7dd171dba5bc5327e73883751ebaa",
+          "bytes": 1965,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-004-C02",
+          "request_id": "SUP-004",
+          "review_id": "C08-R03",
+          "file": "B03/passages/SUP-004-C02-CLL-MedlinePlus-risk.txt",
+          "sha256": "9e97e6b2bae4c9c3a715edc21ba90a245cc491e252fc67bb809a146906cf2539",
+          "bytes": 907,
+          "source_family": "US04 MedlinePlus own summary (NIH: National Cancer Institute attribution line on page)"
+        },
+        {
+          "candidate_id": "SUP-004-C03",
+          "request_id": "SUP-004",
+          "review_id": "C08-R03",
+          "file": "B03/passages/SUP-004-C03-CML-MedlinePlus-risk.txt",
+          "sha256": "f353f802156ba7337fc7439342239f680ab79c5dc30b86553a00cab9e976f27c",
+          "bytes": 1101,
+          "source_family": "US04 MedlinePlus own summary (NIH: National Cancer Institute attribution line on page)"
+        },
+        {
+          "candidate_id": "SUP-007-C01",
+          "request_id": "SUP-007",
+          "review_id": "C09-R06",
+          "file": "B02/passages/SUP-007-C01-lip-oral-NCI-treatment.txt",
+          "sha256": "032f777d7393aadae4b74e5560521e9d824121e86ec6f17701b0e697727b1fc7",
+          "bytes": 11429,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-009-C01",
+          "request_id": "SUP-009",
+          "review_id": "C11-R06",
+          "file": "B02/passages/SUP-009-C01-NSCLC-NCI-treatment.txt",
+          "sha256": "5d96f2b33daa28ab7db0a7234cdc6b7e6dd07865ee60bc3f2b3a3e0efa397896",
+          "bytes": 20026,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-009-C02",
+          "request_id": "SUP-009",
+          "review_id": "C11-R06",
+          "file": "B02/passages/SUP-009-C02-SCLC-NCI-treatment.txt",
+          "sha256": "3f34db89134b543a6842ddecba8f3fdaeda5213e60e0a94976db79c20b4948b9",
+          "bytes": 11766,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-010-C01",
+          "request_id": "SUP-010",
+          "review_id": "C12-R04",
+          "file": "B02/passages/SUP-010-C01-melanoma-NCI-diagnosis.txt",
+          "sha256": "1b4cc3f35300a5dae9d2ac643615ab4cfd12909ac3036404ec116d1be1b90f94",
+          "bytes": 4082,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-011-C01",
+          "request_id": "SUP-011",
+          "review_id": "C12-R06",
+          "file": "B02/passages/SUP-011-C01-melanoma-NCI-treatment.txt",
+          "sha256": "ac6af2053da17bb5da09eabca7fde0afaaba412acf79d9f608af9093c65dd5f1",
+          "bytes": 18069,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-011-C02",
+          "request_id": "SUP-011",
+          "review_id": "C12-R06",
+          "file": "B02/passages/SUP-011-C02-melanoma-NHS-treatment.txt",
+          "sha256": "fc8af7f8e3728a94e029502de1d37d8c486ef13631edb48bf6da21485085600d",
+          "bytes": 3874,
+          "source_family": "UK01 NHS unchanged eligible text route"
+        },
+        {
+          "candidate_id": "SUP-012-C01",
+          "request_id": "SUP-012",
+          "review_id": "C13-R04",
+          "file": "B02/passages/SUP-012-C01-mesothelioma-NCI-diagnosis.txt",
+          "sha256": "6a0a8cc45020987c40ee755172fdf25f71e5454beb10ff83f132ef9c7552e255",
+          "bytes": 6636,
+          "source_family": "US01 NCI patient information"
+        },
+        {
+          "candidate_id": "SUP-013-C01",
+          "request_id": "SUP-013",
+          "review_id": "C14-R06",
+          "file": "B02/passages/SUP-013-C01-NHL-aggressive-NCI-treatment.txt",
+          "sha256": "8764d8dcc777e7e8d13d2b252a1c8550e56b8716b6be7744084d88ae20d18523",
+          "bytes": 9351,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-013-C02",
+          "request_id": "SUP-013",
+          "review_id": "C14-R06",
+          "file": "B02/passages/SUP-013-C02-NHL-NHS-treatment.txt",
+          "sha256": "577bebdd09338732f66b531ddfb443d997243d1fa80ef3fa3e30f95cbed3a8da",
+          "bytes": 4793,
+          "source_family": "UK01 NHS unchanged eligible text route"
+        },
+        {
+          "candidate_id": "SUP-014-C01",
+          "request_id": "SUP-014",
+          "review_id": "C15-R04",
+          "file": "B02/passages/SUP-014-C01-NMSC-NCI-diagnosis.txt",
+          "sha256": "c65645f8af23849b201e62ce04aad90df47fbb3f5c292dc3a1a5461fc6cf9ab7",
+          "bytes": 3286,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-015-C01",
+          "request_id": "SUP-015",
+          "review_id": "C15-R06",
+          "file": "B02/passages/SUP-015-C01-SCC-NCI-treatment.txt",
+          "sha256": "ab2da4d68abab1c7cbf76be66b6952962096863b37808422556783c87f2e6c80",
+          "bytes": 3281,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-018-C01",
+          "request_id": "SUP-018",
+          "review_id": "C20-R08",
+          "file": "B07/passages/SUP-018-C01-prostate-NCI-surgery-effects.txt",
+          "sha256": "1f6483a2ee75f979d8af15507a8c75ee6c6c4baa6128a8b610c09080421e05bb",
+          "bytes": 7235,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-018-C02",
+          "request_id": "SUP-018",
+          "review_id": "C20-R08",
+          "file": "B07/passages/SUP-018-C02-prostate-NCI-radiation-effects.txt",
+          "sha256": "399abb14b434709ff44405b228de58bf14f18d99988026639a73e392b99eaeca",
+          "bytes": 5220,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-018-C03",
+          "request_id": "SUP-018",
+          "review_id": "C20-R08",
+          "file": "B07/passages/SUP-018-C03-prostate-NHS-surgery-effects.txt",
+          "sha256": "c14e242cb8bc48ea7230348da1484c479b2ba9132e65c97ed03750479516c31f",
+          "bytes": 820,
+          "source_family": "NHS (UK) condition treatment page"
+        },
+        {
+          "candidate_id": "SUP-019-C01",
+          "request_id": "SUP-019",
+          "review_id": "C21-R06",
+          "file": "B02/passages/SUP-019-C01-salivary-NCI-treatment.txt",
+          "sha256": "71f6d342e4f99729f9f6626f98cedcf25591cb9d50b852a3e90ed47328e27200",
+          "bytes": 17189,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-021-C01",
+          "request_id": "SUP-021",
+          "review_id": "C23-R06",
+          "file": "B02/passages/SUP-021-C01-thyroid-NCI-treatment.txt",
+          "sha256": "d265d0908221ec70507c7405ffe61142fcebbb77fc7e3317c88b3056a61b844e",
+          "bytes": 20261,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-021-C02",
+          "request_id": "SUP-021",
+          "review_id": "C23-R06",
+          "file": "B02/passages/SUP-021-C02-thyroid-medullary-anaplastic-NCI-treatment.txt",
+          "sha256": "402b993ae737f62780a9003fffb60926a4d66cc79852af9937c8f3b97094d862",
+          "bytes": 6813,
+          "source_family": "US01 NCI patient information / US02 NCI PDQ"
+        },
+        {
+          "candidate_id": "SUP-023-C01",
+          "request_id": "SUP-023",
+          "review_id": "C24-R03",
+          "file": "B03/passages/SUP-023-C01-endometrial-NCI-risk.txt",
+          "sha256": "1097b866a8b1a9fbb2a1238d31978386cdc71ab63c37ea3940d1ccebff2fbeee",
+          "bytes": 4064,
+          "source_family": "US01 NCI patient information"
+        },
+        {
+          "candidate_id": "SUP-023-C02",
+          "request_id": "SUP-023",
+          "review_id": "C24-R03",
+          "file": "B03/passages/SUP-023-C02-sarcoma-NCI-risk.txt",
+          "sha256": "bb3ad1fc5ad8a3211722043619ce6f0942e97abc19d3c7ca19a5f7b1f7eb3f4b",
+          "bytes": 1061,
+          "source_family": "US01 NCI patient information"
+        },
+        {
+          "candidate_id": "SUP-023-C03",
+          "request_id": "SUP-023",
+          "review_id": "C24-R03",
+          "file": "B03/passages/SUP-023-C03-uterine-MedlinePlus-risk.txt",
+          "sha256": "63b4b8f8e6ce125111084cefd3282cdbf030dfe22937b60ade892ddecbf7cff0",
+          "bytes": 1399,
+          "source_family": "US04 MedlinePlus own summary (NIH: National Cancer Institute attribution line on page)"
+        },
+        {
+          "candidate_id": "SUP-024-C01",
+          "request_id": "SUP-024",
+          "review_id": "C25-R06",
+          "file": "B02/passages/SUP-024-C01-vaginal-NCI-treatment.txt",
+          "sha256": "7b20aa0998b7aa74998f4aab66f332c1542e8fb39314dc3acfbe3a711368ea6e",
+          "bytes": 8896,
+          "source_family": "US01 NCI patient information"
+        },
+        {
+          "candidate_id": "SUP-024-C02",
+          "request_id": "SUP-024",
+          "review_id": "C25-R06",
+          "file": "B02/passages/SUP-024-C02-vaginal-NHS-treatment.txt",
+          "sha256": "1b2f969b0cc28b9a4082b86f93ae5a20756a1e6451574465d8e586557a459cb2",
+          "bytes": 3274,
+          "source_family": "UK01 NHS unchanged eligible text route"
+        }
+      ]
+    },
+    {
+      "decision_id": "OD-02",
+      "title": "SUP-003 Hodgkin acute-effects scope (G-FX-B stop rule)",
+      "affected_request_ids": [
+        "SUP-003"
+      ],
+      "choice": "(a) authorize labeled general-modality acute-effects text; (b) narrow offered scope to accepted late effects; (c) approve an additional Hodgkin-specific source for one new bounded retrieval.",
+      "recommendation": "Option (b): narrow to the accepted late effects.",
+      "evidence": "B07/RESULTS.md SUP-003 section and B07/EVIDENCE.json (4 leads fetched and read in full; childhood PDQ excluded by boundary).",
+      "consequences": "(b) closes the question with a documented honest gap. (a) needs a general-scope labeling rule that does not exist (see OD-03). (c) authorizes exactly one new bounded retrieval for this cell only.",
+      "candidates": []
+    },
+    {
+      "decision_id": "OD-03",
+      "title": "General-modality companion rule for side effects (G-FX-CORE)",
+      "affected_request_ids": [
+        "RET-002",
+        "RET-005",
+        "RET-008",
+        "RET-010",
+        "RET-013",
+        "RET-016",
+        "RET-018",
+        "RET-020",
+        "RET-022",
+        "RET-024",
+        "RET-026",
+        "RET-028",
+        "RET-030",
+        "RET-034",
+        "RET-037",
+        "RET-038",
+        "RET-039",
+        "RET-041",
+        "RET-043"
+      ],
+      "choice": "Allow substantive general NCI modality side-effect pages to companion disease cells with explicit general-scope labels; or keep the disease-specific standard (19 cells stay Insufficient).",
+      "recommendation": "Keep the disease-specific standard for launch.",
+      "evidence": "B06/RESULTS.md pattern section and B06/EVIDENCE.json (107 lead dispositions, 79 fetches + 9 probes; 5 thin near-misses excluded after full reads).",
+      "consequences": "Keeping the standard leaves 19 documented re-retrieve gaps. Allowing the rule needs per-cell general-scope labeling plus penetration review, and disease-specific depth stays missing.",
+      "candidates": []
+    },
+    {
+      "decision_id": "OD-04",
+      "title": "General-to-supportive equivalence rule (G-SUP-CORE + G-SUP-B)",
+      "affected_request_ids": [
+        "RET-009",
+        "RET-011",
+        "RET-012",
+        "RET-015",
+        "RET-017",
+        "RET-019",
+        "RET-021",
+        "RET-023",
+        "RET-025",
+        "RET-027",
+        "RET-029",
+        "RET-033",
+        "RET-035",
+        "RET-036",
+        "RET-040",
+        "RET-042",
+        "SUP-016",
+        "SUP-020",
+        "SUP-022"
+      ],
+      "choice": "Allow general coping/ostomy text to companion disease supportive cells with explicit general-scope labels; or keep the disease-specific practical standard (19 cells stay Insufficient). Groups the identical B04/B05 question once.",
+      "recommendation": "Keep the disease-specific standard for launch.",
+      "evidence": "B04/RESULTS.md + B04/EVIDENCE.json (95 lead dispositions); B05/RESULTS.md + B05/EVIDENCE.json (24 lead dispositions; stomach closed checks).",
+      "consequences": "Keeping the standard leaves 19 documented gaps gated on future source publication. Allowing the rule needs the same labeling/review work as OD-03 with disease-specific depth still missing.",
+      "candidates": []
+    }
+  ],
+  "explicitly_not_questions": {
+    "conflicts_with_settled_decisions": "none found across all 11 reports",
+    "new_rights_exceptions_or_source_families": "none; all 32 candidates from already-approved families",
+    "launch_necessary_expansion": "none proposed; zero new retrieval requests",
+    "outcomes_not_questions": "NHS 404s/redirects, missing support subpages, childhood boundary exclusions, NCI pointer boilerplate, thin/off-topic exclusions, byte-stable closed checks, stale review-date observations"
+  }
+}

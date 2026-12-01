@@ -1,0 +1,2047 @@
+{
+ "category": "COND-screening",
+ "date": "2026-11-22",
+ "worker": "batch worker C-screening",
+ "scope_note": "The 25 screening COND cells in the fixed queue only. One finite retained-evidence disposition pass; direct candidate full texts plus shared general candidate full texts read. Dispositions are evidence review results, not corpus promotion or publication approval.",
+ "input_hashes_verified_unchanged": true,
+ "tally": {
+  "Supported with stated scope": 11,
+  "Supported with limits": 3,
+  "Insufficient": 2,
+  "Not demonstrated": 9,
+  "Not applicable": 0
+ },
+ "general_candidates": [
+  {
+   "candidate_id": "P-54b847c48d332847857f-1",
+   "stored_text_sha256": "5ff37a50247b47c400b9984b95b3dfd580797ace8fbf82f2eb7b39274c67a04b",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-2",
+   "stored_text_sha256": "ae4eb6119759267342be95c56936fec87561eabd0fe5a4296061b3dd7101800a",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "Short passage: may not explain the topic sufficiently",
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-3",
+   "stored_text_sha256": "2737285a7e0ea7c5253c076cb77b7d3e60685e2f438df6d6d272d8d133394b69",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-4",
+   "stored_text_sha256": "c3760f8b19852155dd7569a550192272d2687d420c2dabb807964b47811249ab",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-5",
+   "stored_text_sha256": "4ded706485d4e419068493e4f53074fc5d4bc35b5424a3dc3cac9c96db727de6",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-6",
+   "stored_text_sha256": "67fc18097c9734aca9fb52761e05b957f427151a570dbc84297403d9ec0100a0",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-7",
+   "stored_text_sha256": "e7e19eb391ada1e1f74c5223a44392fdf78e2f8c67c9ead1bdae26f5cfb24e76",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-8",
+   "stored_text_sha256": "2fd4ffd1bf49ec869eeed7614fec3dc85b25d8f275e6f6cf05c166c0d9566bef",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-9",
+   "stored_text_sha256": "6465aafe69400db9bebece9301a0eb25aa5d7879cc4f8b2c5fa5be75d654713b",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-10",
+   "stored_text_sha256": "ba353b4596dc9a3ba9260e6246a29f52925d6232f8873fb78a153fb6d9b8773c",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-11",
+   "stored_text_sha256": "6b121b04ecacc3a641c1c2c5bb55e2f16e116a4f056ffe3e25b6b009de52e226",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-12",
+   "stored_text_sha256": "a6a0e2746a721be8e2b7757976ea9bcf7187868d02d15c2b69e77477d856271b",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-14",
+   "stored_text_sha256": "0afaeab1b902ed89c67d93c744920dc53ce450d5703152ec9097b6bc1dbd1e80",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-16",
+   "stored_text_sha256": "d7d6513cb155b353b5e6daa02f9f669ffdde009321607040db78d4d97158fc66",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-17",
+   "stored_text_sha256": "d2b7f27019b8efdb351f791aa6b3b5ccc347cbd44712b2c0429c410624f034d5",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-18",
+   "stored_text_sha256": "7f2ccbec69dfd481939cdf4e7f972b79d37f9d1ec3d74111cf246908415b2c37",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-19",
+   "stored_text_sha256": "9947b0dde8b0fefa7289f836c8f83cb221b77c6a794d0191e0fd88e608444692",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-20",
+   "stored_text_sha256": "098b0cff81d04213616f1691c7e8df696a55e6b7e05dff21771a902f48ebc7c2",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-21",
+   "stored_text_sha256": "feb2e68cd7296516a1eb328b91d59dbb31a5c9f15087e08e1e6433245d00beb8",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-22",
+   "stored_text_sha256": "ea574cdcd8dd730d2d72bba38aa6c4c4369e6c1da118dcadb71981aa48c78450",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-23",
+   "stored_text_sha256": "71e9cb477d78bff197aa192159211151f77dff529fcd6750bc0ce033d030a1d8",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "Short passage: may not explain the topic sufficiently",
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-54b847c48d332847857f-24",
+   "stored_text_sha256": "2eae0ce3cc61e896da6e8e862c1df01673c4e5d9cd50477d19de73730f782e4a",
+   "source_family": "US02",
+   "title": "Cancer Screening Overview (PDQ\u00ae)\u2013Patient Version",
+   "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  },
+  {
+   "candidate_id": "P-0d40994c8361a988b973-7",
+   "stored_text_sha256": "9e1d026c2e37c7c1e3950ebadd5b23f5b3ec8a71c19b0786328fa7eead974fdd",
+   "source_family": "GL01",
+   "title": "Cancer",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/cancer",
+   "review_flags": [
+    "General context only: not disease-specific coverage"
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "check_id": "COND-bladder-cancer-screening",
+   "cancer": "bladder-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/bladder/screening",
+   "disposition": "Insufficient",
+   "disposition_note": "Generic intro plus bladder-specific risks only; no test inventory or recommendation statement in the direct set.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-73c1d942cf4c01a78564-1",
+     "stored_text_sha256": "42ea6b1f7d05bfe6f45361dc18c34f62643b835d1b6ead7dde640d0703d71a03",
+     "source_family": "US01",
+     "title": "Bladder Cancer Screening",
+     "url": "https://www.cancer.gov/types/bladder/screening",
+     "review_flags": [
+      "Short passage: may not explain the topic sufficiently"
+     ]
+    },
+    {
+     "candidate_id": "P-73c1d942cf4c01a78564-3",
+     "stored_text_sha256": "929f0af931f8cbcbf3f678ef030b930abdb4357677888f548165145509023963",
+     "source_family": "US01",
+     "title": "Bladder Cancer Screening",
+     "url": "https://www.cancer.gov/types/bladder/screening",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": "Which tests screen for bladder cancer and the source-stated recommendation status.",
+   "adjacent_leads_not_processed": [
+    "P-73c1d942cf4c01a78564-2"
+   ],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-brain-cns-cancer-screening",
+   "cancer": "brain-cns-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-breast-cancer-screening",
+   "cancer": "breast-cancer",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/breast/screening",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "Routine mammography screening reduces deaths (women); harms, male companion, NZ and ES jurisdiction companions; research context labeled.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-88de59936f5ee49caa5f-3",
+     "stored_text_sha256": "ada1cf7bc014e1423282a43c156c6858ead614905b2b466a802925373276f203",
+     "source_family": "US01",
+     "title": "Male Breast Cancer",
+     "url": "https://www.cancer.gov/types/breast/male-breast-cancer",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-0d8e1c5d50f11fc57409-1",
+     "stored_text_sha256": "06aa9c2a5b49577a552b16b7670c790f3b1f71bd29007f1e8721bdc5242ef182",
+     "source_family": "US01",
+     "title": "Breast Cancer Screening",
+     "url": "https://www.cancer.gov/types/breast/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-0d8e1c5d50f11fc57409-8",
+     "stored_text_sha256": "c4decbeb8e410103cd744021f82b7b7ff30b4d0ae5365a755eecf4bcc636d894",
+     "source_family": "US01",
+     "title": "Breast Cancer Screening",
+     "url": "https://www.cancer.gov/types/breast/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-0731820a91cc4771e01c-1",
+     "stored_text_sha256": "757d3d28effb2393d9ac576c86b3066dcd651a53caea4a2b8f17169d2474ecda",
+     "source_family": "US01",
+     "title": "Advances in Breast Cancer Research",
+     "url": "https://www.cancer.gov/types/breast/research",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-0731820a91cc4771e01c-2",
+     "stored_text_sha256": "c46ba65b71d9f98aec35af6c1bb315fb8588f101047236a992a0f4c43d477c0e",
+     "source_family": "US01",
+     "title": "Advances in Breast Cancer Research",
+     "url": "https://www.cancer.gov/types/breast/research",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-49f93adc5b87bb7e869d-5",
+     "stored_text_sha256": "4142f6c469e06efe9f2a65de48f6fadbcaf6e371115370895002b0c6f5914745",
+     "source_family": "NZ01",
+     "title": "Breast Cancer",
+     "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/breast-cancer",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-547a038b49e0cad6c0ee-1",
+     "stored_text_sha256": "a988cfe8f904860d7b0caf27dab73e875c2753eda6afe502e4d1a5bdec558d3d",
+     "source_family": "ES01",
+     "title": "Programa de cribado de c\u00e1ncer de mama",
+     "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoCancer/cancerMama/home.htm",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-cervical-cancer-screening",
+   "cancer": "cervical-cancer",
+   "queue_states": {
+    "ordinary": "WITHHELD_BY_CURRENT_GATE",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/cervical/screening",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "HPV/Pap/cotest, US age schedules, exceptions, risks, abnormal-result follow-up; WHO global and ES companions.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-db13dff0d171c44f77e2-7",
+     "stored_text_sha256": "a19c7c30efda697b5deb8e7c2aa594a70091130e0ff73bfa61719cb49f35435b",
+     "source_family": "US01",
+     "title": "Cervical Cancer Causes, Risk Factors, and Prevention",
+     "url": "https://www.cancer.gov/types/cervical/causes-risk-prevention",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-1",
+     "stored_text_sha256": "21976f8e4870f8a1ba7a1c9cd2fe9ae4507f9389b27420af9f8a71427fdf1a73",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": [
+      "Short passage: may not explain the topic sufficiently"
+     ]
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-2",
+     "stored_text_sha256": "3ba1a493aaf09339543008a14b03a6e5c63570e560ab6ccb64bd385eebc2f182",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-3",
+     "stored_text_sha256": "4f252c2d1ea4d6d65f72cefa4c64811514aade75b89b026f1609e3affff118e3",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-4",
+     "stored_text_sha256": "02e9b66ef87284a27f43933d5e03408a67eeff44d41b495672d0c0867e3b83c9",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": [
+      "Short passage: may not explain the topic sufficiently"
+     ]
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-5",
+     "stored_text_sha256": "28e1532336abe22c12e83a92baeb62f996b002f237ad1b9f2e2ad15c7da9c0ce",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-6",
+     "stored_text_sha256": "d9e9b4e25b9263d04880c62d103ff0571244d90dd0f647aa10876e3e085ce657",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-7",
+     "stored_text_sha256": "221cb195da2ed5354f997a8c768e2e6b08c913123685dfb7713196e9e1b84d67",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-8",
+     "stored_text_sha256": "4cbece3b6524c12d1cc5eaa02b34a66e04ec832a344e476f139ea328c4c014c8",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-9",
+     "stored_text_sha256": "0c64fd69c54a1d6bd5a69bb5481ac0317e66c1ef7fac41d25ca070623109dcee",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-bd55a4e149cc84994de0-10",
+     "stored_text_sha256": "4471a319c7c1d6a071d934b075d45f32986b6ed33bca101340a43bc178c09681",
+     "source_family": "US01",
+     "title": "Cervical Cancer Screening",
+     "url": "https://www.cancer.gov/types/cervical/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b0c9db9b1b8cad7da097-1",
+     "stored_text_sha256": "ab7bd34bab2f481994ef8f64dd4a31440cd5a44c15790faa86c29226ab13d6c8",
+     "source_family": "US01",
+     "title": "HPV and Pap Test Results: Next Steps after an Abnormal Cervical Cancer Screening Test",
+     "url": "https://www.cancer.gov/types/cervical/screening/abnormal-hpv-pap-test-results",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b0c9db9b1b8cad7da097-2",
+     "stored_text_sha256": "2abe708c26ceeaa9433b4d18ab0ff6914b47b89459a5cc3e6e1f6aeeda62a118",
+     "source_family": "US01",
+     "title": "HPV and Pap Test Results: Next Steps after an Abnormal Cervical Cancer Screening Test",
+     "url": "https://www.cancer.gov/types/cervical/screening/abnormal-hpv-pap-test-results",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b0c9db9b1b8cad7da097-3",
+     "stored_text_sha256": "9aee6e5884412072f6379f03a6b610c114df7aef11af14eec54bb189ec1b07f1",
+     "source_family": "US01",
+     "title": "HPV and Pap Test Results: Next Steps after an Abnormal Cervical Cancer Screening Test",
+     "url": "https://www.cancer.gov/types/cervical/screening/abnormal-hpv-pap-test-results",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-fa4a41c2cfc692cebb16-5",
+     "stored_text_sha256": "04daae7d69efe46d50e080ed196695671f876d1e98511c3fe31f5a5ff1e9e451",
+     "source_family": "GL01",
+     "title": "Cervical cancer",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-2c04bacdd2e17dbbe0f6-1",
+     "stored_text_sha256": "7ff79be635bc8cd3aa316a46faaae7f9dcf5eb6c4bdf63d880f774a831f7ad36",
+     "source_family": "ES01",
+     "title": "Programa de cribado de c\u00e1ncer de c\u00e9rvix",
+     "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoCancer/cancerCervix/home.htm",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-colorectal-cancer-screening",
+   "cancer": "colorectal-cancer",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "US guidelines from 45, methods with intervals, risks, abnormal follow-up; MedlinePlus and ES companions; anal scope excluded.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-1",
+     "stored_text_sha256": "da0aa3141637565c705ace0fd5f1677b85f22f6ef0b10505984099a6c5d52db6",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-11",
+     "stored_text_sha256": "1ebb80c9fd8c1e8f33538eb861fc3b9dbed117b0aef2e2f19c20405d5a548d72",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-12",
+     "stored_text_sha256": "c1975cb2fe0e66e43f675d66ba94825ec6c995c3ffc5bc36019e495269288b14",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-13",
+     "stored_text_sha256": "e1f652fcdefde0e7f2895d3d3e317f67ae5fef4a504f187ba23dea2fe5f038cf",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-14",
+     "stored_text_sha256": "d31a4a6a660dcc831b756a25ac3ff583368c3ee0dc077c67d64c928c1e593edb",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-15",
+     "stored_text_sha256": "9fa59e2a751826198af536e0b764952c44ab96dbee3bf2bb073e339bd6f3c271",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-16",
+     "stored_text_sha256": "15c8b47cb80b5b994cbccc9d86b1b5f6de776002e2a3de4054bcfee27bdacdf7",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-17",
+     "stored_text_sha256": "4958e8eeb23546df3608e667238562b0f81898bf5156c7eb07a63a84cb73bf36",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-18",
+     "stored_text_sha256": "233451c1f6defac8184879382bef77bebadec9a5df03af07af316413770faff3",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9a77a2ffbde6d15847c7-19",
+     "stored_text_sha256": "1cb268f879b40d15658063f82231e6fde4918afe90cf403642f203c5e16afe8d",
+     "source_family": "US02",
+     "title": "Colorectal Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+     "review_flags": [
+      "Short passage: may not explain the topic sufficiently"
+     ]
+    },
+    {
+     "candidate_id": "P-9ba1f14e35a57382d66e-3",
+     "stored_text_sha256": "8e06f1b2d802da46f99c559f5471f43b4f65cbd474d4c8a1056d60abb424921d",
+     "source_family": "US01",
+     "title": "Screening Tests to Detect Colorectal Cancer and Polyps",
+     "url": "https://www.cancer.gov/types/colorectal/screening-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9ba1f14e35a57382d66e-4",
+     "stored_text_sha256": "991bf4132cd5463aa9f0b993ca2b06013159a32a804f5560370385d74e3c5115",
+     "source_family": "US01",
+     "title": "Screening Tests to Detect Colorectal Cancer and Polyps",
+     "url": "https://www.cancer.gov/types/colorectal/screening-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9ba1f14e35a57382d66e-5",
+     "stored_text_sha256": "aba102a1e27a131e0420da71785f060dec26d0ceef431bfac82b147fd08d143b",
+     "source_family": "US01",
+     "title": "Screening Tests to Detect Colorectal Cancer and Polyps",
+     "url": "https://www.cancer.gov/types/colorectal/screening-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9ba1f14e35a57382d66e-6",
+     "stored_text_sha256": "a65f50ffa9e6e817fada72552ad2c91aff32df101620a8aaa765396b4cea93d9",
+     "source_family": "US01",
+     "title": "Screening Tests to Detect Colorectal Cancer and Polyps",
+     "url": "https://www.cancer.gov/types/colorectal/screening-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9ba1f14e35a57382d66e-7",
+     "stored_text_sha256": "86cfffd5388331039f2d6e3e9e96d660d0377edb00590de81b3f3b210727c579",
+     "source_family": "US01",
+     "title": "Screening Tests to Detect Colorectal Cancer and Polyps",
+     "url": "https://www.cancer.gov/types/colorectal/screening-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9ba1f14e35a57382d66e-8",
+     "stored_text_sha256": "fc5f4a38dbc900fff03abfccd58e4d36da7345676804bad6e54838abddd5db0d",
+     "source_family": "US01",
+     "title": "Screening Tests to Detect Colorectal Cancer and Polyps",
+     "url": "https://www.cancer.gov/types/colorectal/screening-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9ba1f14e35a57382d66e-9",
+     "stored_text_sha256": "a6fae4b3d6e6c9acf9c8f7ff7d6378cdea5d92658f90dfc80893eb70a2fcf580",
+     "source_family": "US01",
+     "title": "Screening Tests to Detect Colorectal Cancer and Polyps",
+     "url": "https://www.cancer.gov/types/colorectal/screening-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-c79ca0617323320b4725-5",
+     "stored_text_sha256": "58b92ab8f0e1459f2d8019da98363844dee82b19daba64bfbea2989d0343f7dc",
+     "source_family": "US04",
+     "title": "Colorectal Cancer",
+     "url": "https://medlineplus.gov/colorectalcancer.html",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-dab964d6445ac0636c3e-1",
+     "stored_text_sha256": "2e92b4880ade8f04ad9e2408359738c14d9d2f182c791478f5b46e6b1e6cb75e",
+     "source_family": "ES01",
+     "title": "Programa de cribado de c\u00e1ncer colorrectal",
+     "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoCancer/cancerColon/home.htm",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-hodgkin-lymphoma-screening",
+   "cancer": "hodgkin-lymphoma",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-kidney-cancer-screening",
+   "cancer": "kidney-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-leukaemia-screening",
+   "cancer": "leukaemia",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted; subtype boundaries preserved by non-use.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-lip-oral-cavity-cancer-screening",
+   "cancer": "lip-oral-cavity-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "Explicit no-standard-screening statement plus routine-check description and risks; nasopharyngeal sections out of cell scope.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-b5d70769da2edad329fc-1",
+     "stored_text_sha256": "93a9e1ea4d9683cbe5c23339842f65e95bd0ddc75d8801b8637dfd7603d6da9d",
+     "source_family": "US02",
+     "title": "Oral Cavity and Nasopharyngeal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b5d70769da2edad329fc-6",
+     "stored_text_sha256": "d813ac8bc2671d95089bb51349ac987ebddf7cf7fe20705887fca4f5bdbc1b96",
+     "source_family": "US02",
+     "title": "Oral Cavity and Nasopharyngeal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b5d70769da2edad329fc-7",
+     "stored_text_sha256": "dcc86dc2aaba0341238233bb45a5dfe5a6f85e1dd63eceada5bddbf1ab1c9b91",
+     "source_family": "US02",
+     "title": "Oral Cavity and Nasopharyngeal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b5d70769da2edad329fc-8",
+     "stored_text_sha256": "f57cf2a78eea8f3d09aa2bfc8373734997fba95341cbd9a0da10a35624bde364",
+     "source_family": "US02",
+     "title": "Oral Cavity and Nasopharyngeal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b5d70769da2edad329fc-9",
+     "stored_text_sha256": "796e7cdfbdf881d16f92a3a1adcf38c0ea621ceb82895888c7d230540bd8d783",
+     "source_family": "US02",
+     "title": "Oral Cavity and Nasopharyngeal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b5d70769da2edad329fc-10",
+     "stored_text_sha256": "182cc06ed1734cf389b9effa97190bc12801f8eb5f45b78e118bd9da7ebd3094",
+     "source_family": "US02",
+     "title": "Oral Cavity and Nasopharyngeal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b5d70769da2edad329fc-11",
+     "stored_text_sha256": "618cdde61771fa93eb8c2b7e59ee9f0523dbed8513beae3b7e24986476f5867d",
+     "source_family": "US02",
+     "title": "Oral Cavity and Nasopharyngeal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-liver-cancer-screening",
+   "cancer": "liver-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/screening",
+   "disposition": "Insufficient",
+   "disposition_note": "Generic intro plus liver-specific risks only; no test inventory or eligible-population statement in the direct set.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-f7c23dc25652d5bb7ff5-1",
+     "stored_text_sha256": "ac2b2cba5e09c72a2665725834a70a5e2dfa89d839916b504de21d596bf7b499",
+     "source_family": "US01",
+     "title": "Liver Cancer Screening",
+     "url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-f7c23dc25652d5bb7ff5-6",
+     "stored_text_sha256": "8cd108572751b0b3050e310ef96d697076c2f14f56dd1f094b0f0b5bd0814627",
+     "source_family": "US01",
+     "title": "Liver Cancer Screening",
+     "url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/screening",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": "Which tests screen for liver cancer and the source-stated eligible population.",
+   "adjacent_leads_not_processed": [
+    "P-f7c23dc25652d5bb7ff5-2",
+    "P-f7c23dc25652d5bb7ff5-3",
+    "P-f7c23dc25652d5bb7ff5-4",
+    "P-f7c23dc25652d5bb7ff5-5"
+   ],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-lung-cancer-screening",
+   "cancer": "lung-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "LDCT mortality benefit bounded to heavy-smoker trial population; x-ray/sputum ineffective; full risks.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-1",
+     "stored_text_sha256": "93a9e1ea4d9683cbe5c23339842f65e95bd0ddc75d8801b8637dfd7603d6da9d",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-6",
+     "stored_text_sha256": "09af0fe7c997101fd986cf182ea4f00aac35284c84f2aaf948da0136b2dd2a8f",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-7",
+     "stored_text_sha256": "c56ac5e8d7e7903ef062b3adf7196641c7787ee95cef02ac35ba9b62ee39431e",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-8",
+     "stored_text_sha256": "8aaf92b3ba05dd9e48121ce30f49e9662b1145dfc4a7c40df6e1df6f11fb430d",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-9",
+     "stored_text_sha256": "ca224d74b116ac2c13fb541d16bc93ac7e1ea825a449718689eb84fd7c5f24ec",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-10",
+     "stored_text_sha256": "f57cf2a78eea8f3d09aa2bfc8373734997fba95341cbd9a0da10a35624bde364",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-11",
+     "stored_text_sha256": "d43a31a1f9194036eb4a689aa270285e0dd6939c2e8a2fbf0fe2eac06e2239d7",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-12",
+     "stored_text_sha256": "c24ad7c0648288c91f5a57520bc53c5dacf365de81155c0ef9f7f410b92eade9",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-13",
+     "stored_text_sha256": "94bce611868cc9c2491fc701fe4eab77e1045e8b3b9c5d265c1ae5b2cf006826",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-14",
+     "stored_text_sha256": "8109aab50247a6dff5409775f6fee342c0aa0b90cf18ffd9a7cd9ccbca90e7d4",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-b94fb0248480a5050fbb-15",
+     "stored_text_sha256": "c1f0ab4908c9da4ee839fa15b95173f03aa401928f394d1dbef25011da18460a",
+     "source_family": "US02",
+     "title": "Lung Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-melanoma-of-skin-screening",
+   "cancer": "melanoma-of-skin",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+   "disposition": "Supported with limits",
+   "disposition_note": "Shared skin-site page; self plus clinical exam; no shown mortality reduction; cutaneous only.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-5fe09a3d9875d22a2d90-1",
+     "stored_text_sha256": "93a9e1ea4d9683cbe5c23339842f65e95bd0ddc75d8801b8637dfd7603d6da9d",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-5fe09a3d9875d22a2d90-6",
+     "stored_text_sha256": "ffed5e5b2e418124149ac54c7cbd2ff8bb7ee7137aa526fc27dffe01be9e295a",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-5fe09a3d9875d22a2d90-7",
+     "stored_text_sha256": "e5391e15369f0328ea1dd25881b06e44ee9b5fef62cbac219583552628c2e6ef",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-5fe09a3d9875d22a2d90-8",
+     "stored_text_sha256": "f57cf2a78eea8f3d09aa2bfc8373734997fba95341cbd9a0da10a35624bde364",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-5fe09a3d9875d22a2d90-9",
+     "stored_text_sha256": "3ee8774bd7ebdcd0901b9b15240ad88d42abda43f283d9a72cf0c3f71152e018",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-5fe09a3d9875d22a2d90-10",
+     "stored_text_sha256": "803115301d1c884a06d9973ea86da86a715f8188f3222b33f9b4b3e220e6a5d3",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-5fe09a3d9875d22a2d90-11",
+     "stored_text_sha256": "31e87db1d900836d0952c1964687a82b3ca274e8686a92f69d9fe7910a26a2c7",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-mesothelioma-screening",
+   "cancer": "mesothelioma",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-non-hodgkin-lymphoma-screening",
+   "cancer": "non-hodgkin-lymphoma",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-non-melanoma-skin-cancer-screening",
+   "cancer": "non-melanoma-skin-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+   "disposition": "Supported with limits",
+   "disposition_note": "Shared skin-site page; melanoma-specific sentences excluded from NMSC applicability; BCC incidence note preserved.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-9c1f0e83492b498b9ed2-1",
+     "stored_text_sha256": "93a9e1ea4d9683cbe5c23339842f65e95bd0ddc75d8801b8637dfd7603d6da9d",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9c1f0e83492b498b9ed2-6",
+     "stored_text_sha256": "ffed5e5b2e418124149ac54c7cbd2ff8bb7ee7137aa526fc27dffe01be9e295a",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9c1f0e83492b498b9ed2-7",
+     "stored_text_sha256": "e5391e15369f0328ea1dd25881b06e44ee9b5fef62cbac219583552628c2e6ef",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9c1f0e83492b498b9ed2-8",
+     "stored_text_sha256": "f57cf2a78eea8f3d09aa2bfc8373734997fba95341cbd9a0da10a35624bde364",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9c1f0e83492b498b9ed2-9",
+     "stored_text_sha256": "3ee8774bd7ebdcd0901b9b15240ad88d42abda43f283d9a72cf0c3f71152e018",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9c1f0e83492b498b9ed2-10",
+     "stored_text_sha256": "803115301d1c884a06d9973ea86da86a715f8188f3222b33f9b4b3e220e6a5d3",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9c1f0e83492b498b9ed2-11",
+     "stored_text_sha256": "31e87db1d900836d0952c1964687a82b3ca274e8686a92f69d9fe7910a26a2c7",
+     "source_family": "US02",
+     "title": "Skin Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/skin/patient/skin-screening-pdq",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-oesophageal-cancer-screening",
+   "cancer": "oesophageal-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/esophageal/screening",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "Explicit no-standard-test statement plus trials and risks.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-81b756211cdd3bdb466d-1",
+     "stored_text_sha256": "ee350ba41f088de21b366c9d75d06bcec6cff901613a4b18a13d18d20fb2cb6c",
+     "source_family": "US01",
+     "title": "Esophageal Cancer Screening",
+     "url": "https://www.cancer.gov/types/esophageal/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-81b756211cdd3bdb466d-9",
+     "stored_text_sha256": "cf1c6b2306cc4cb86eafe09fd6be8a450db745b51955ab4f55535b5535a73657",
+     "source_family": "US01",
+     "title": "Esophageal Cancer Screening",
+     "url": "https://www.cancer.gov/types/esophageal/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-81b756211cdd3bdb466d-10",
+     "stored_text_sha256": "a0ad04dfff47830f1f6858f1ddc7a887676b7370f0628b0ffd471aa61b557ffb",
+     "source_family": "US01",
+     "title": "Esophageal Cancer Screening",
+     "url": "https://www.cancer.gov/types/esophageal/screening",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [
+    "P-81b756211cdd3bdb466d-2",
+    "P-81b756211cdd3bdb466d-3",
+    "P-81b756211cdd3bdb466d-4",
+    "P-81b756211cdd3bdb466d-5",
+    "P-81b756211cdd3bdb466d-6",
+    "P-81b756211cdd3bdb466d-7",
+    "P-81b756211cdd3bdb466d-8",
+    "P-81b756211cdd3bdb466d-11"
+   ],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-ovarian-cancer-screening",
+   "cancer": "ovarian-cancer",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "Studied tests not shown to cut deaths; full risks; fallopian/primary-peritoneal sections out of C56 scope.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-1",
+     "stored_text_sha256": "8aa104fa9afa2779e7d9f728a4662a322e08fbeef40120f394c08781af3fe2a4",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-6",
+     "stored_text_sha256": "0c2bb9f0594cc6cbd9d86d64e7dc84b61ebb3258308eb95d4d8c8b95da5d0f9b",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-7",
+     "stored_text_sha256": "36350fb17ecf21b71064da73ed26ca371abc4196a4e1fbd3267373e11600cee1",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-8",
+     "stored_text_sha256": "5cf1106b3bc429bd5c448bd7402a3f957b7f1ae6cc02ca14fbdf588751802a27",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-9",
+     "stored_text_sha256": "be99bae65fc72161f5b49f319c1edc1d01163e0d556154f8e3b6bd4a5472051f",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-10",
+     "stored_text_sha256": "8895e9986fd390a481733f51ede7e05536ef809502595cb93a914e38f1eab288",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-11",
+     "stored_text_sha256": "6e69c955c407f30e63ef8815924164474804eaead3072b7dbf494060c4696a16",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-12",
+     "stored_text_sha256": "42f32b85d524a55ded6aa541f037fb5ca2baadab018ffb5106bd60fb71e59067",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-63b60fabd1d106ec9ac7-13",
+     "stored_text_sha256": "8b8d1f4df5f7aa21c08f1fa929fa0448b14b07bc9acf0c0640a4fde5c50ded6b",
+     "source_family": "US02",
+     "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-screening-pdq",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-pancreatic-cancer-screening",
+   "cancer": "pancreatic-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/pancreatic/screening",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "No standard tests; average-risk not recommended; increased-risk screening with tests, harms, trials; research context.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-1",
+     "stored_text_sha256": "1b7d2b818dc938aae59abc5a4b2836243e2a402ee1dce611c86e3bfae0c56ef5",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-2",
+     "stored_text_sha256": "35265c17e4f6c6fdd20c40c1f46895a9aae28e9617cedc3311be64bd82eac6ab",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-3",
+     "stored_text_sha256": "eb67f658e435c1cbfde08923debd7f38ea1b18a7c284f59216020b2c778b2dfc",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-4",
+     "stored_text_sha256": "c199eef0dfd39fa19f720e1d108b7a8cd6a963bacd77e4941499d960ce2b9858",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-5",
+     "stored_text_sha256": "4ad6360f36926a7cef75eaa7b33402d3ebba718ac111b0f0b7cc42f455d8154c",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-6",
+     "stored_text_sha256": "b8b946a09175f6b41f6259b7c4bb82c974064fb0228d5d39e87f615fa191694c",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-7",
+     "stored_text_sha256": "304b8632ad60a5a24ce122215a5073912ae2ec843aa8015bd1694adba69e4a20",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-8",
+     "stored_text_sha256": "68f031a75def4a0ed7e16bdd0c04e90c7f0b84c6bf95ea7e7be49f3a42a311bb",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-9",
+     "stored_text_sha256": "9e22181da7f47291a00e4124af29bd1f39190ac18d44f5175349f2e24b1a58c9",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-d65f04804db0e86bfbd9-10",
+     "stored_text_sha256": "0fbccff67c5410ab4cf72f891d8134c78cbe339e6f809a326fdb0502af78fe83",
+     "source_family": "US01",
+     "title": "Pancreatic Cancer Screening",
+     "url": "https://www.cancer.gov/types/pancreatic/screening",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-penile-cancer-screening",
+   "cancer": "penile-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-prostate-cancer-screening",
+   "cancer": "prostate-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "No standard test; DRE/PSA/PCA3; shared decision 55-69, not 70+, higher-risk groups; quantified harms; minor source typo noted.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-1",
+     "stored_text_sha256": "da0aa3141637565c705ace0fd5f1677b85f22f6ef0b10505984099a6c5d52db6",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-6",
+     "stored_text_sha256": "77c6139fa76f6cb6fb1a25b315e39e47d80e1f4c4e85bf184a932dfaac9221ef",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": [
+      "Short passage: may not explain the topic sufficiently"
+     ]
+    },
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-7",
+     "stored_text_sha256": "e45e0fb9816cc2a8e28293a45e518cc8ea3b8c3df909205d8038473b9b5d9fdf",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-8",
+     "stored_text_sha256": "2cd5290dc78055c90e4c131108402ac84e6e0a75b6f82e2342351e8fa8eb6cf8",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-9",
+     "stored_text_sha256": "47dc5d2bbf046948377931b84aeeea11a0cbf637293db369419b98cd6383ffcd",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-10",
+     "stored_text_sha256": "ba5e1d4a174b0d127aad65157940742ce1cf27cd7af2f7708f912ac3e6b4d56b",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-11",
+     "stored_text_sha256": "4a62d982dd902cac3cdcce7e26f02148e1bbd7051a0f0b89d527b57352f221d0",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-14",
+     "stored_text_sha256": "176ce4009cf0d4fa2f5cff4d01e2d62c401d5d5333d59f732181d9af376702d1",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-9d19ce8e4babfe557b86-15",
+     "stored_text_sha256": "f10d690f6dd4476c7e93bd6e0675cb06ab80cedafb4aea169a5ac31dc20f017f",
+     "source_family": "US02",
+     "title": "Prostate Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-ee84148fcda7cc87adfb-2",
+     "stored_text_sha256": "6a89ee5fd72e49298a53f82f2a2cacc9d68d516cbbcec0f7ee124be3070dd1de",
+     "source_family": "US01",
+     "title": "Prostate-Specific Antigen (PSA) Test",
+     "url": "https://www.cancer.gov/types/prostate/psa-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-ee84148fcda7cc87adfb-4",
+     "stored_text_sha256": "25dc0c90b94894fbab4e166ba8cce343fbf4e4c8be63ae8b8dce6140804a7069",
+     "source_family": "US01",
+     "title": "Prostate-Specific Antigen (PSA) Test",
+     "url": "https://www.cancer.gov/types/prostate/psa-fact-sheet",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-ee84148fcda7cc87adfb-5",
+     "stored_text_sha256": "58cb91cc61a5604ec159cb60c8014bc11f70bf35f6e7f09d412414b298a99429",
+     "source_family": "US01",
+     "title": "Prostate-Specific Antigen (PSA) Test",
+     "url": "https://www.cancer.gov/types/prostate/psa-fact-sheet",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-salivary-gland-cancer-screening",
+   "cancer": "salivary-gland-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-stomach-cancer-screening",
+   "cancer": "stomach-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/stomach/screening",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "No standard US average-risk tests; research ongoing; risks with endoscopy complications.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-7fa88bfe33c87a5d00df-1",
+     "stored_text_sha256": "49b82917ae84e1223c7d1f1a696a524ae419cf52cc98756f90b72ce196d445b8",
+     "source_family": "US01",
+     "title": "Stomach Cancer Screening",
+     "url": "https://www.cancer.gov/types/stomach/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-7fa88bfe33c87a5d00df-4",
+     "stored_text_sha256": "59f8e6d2af6d148f7d59f465aacf1d2051577b5694a8a2ce85ceb52f9148275c",
+     "source_family": "US01",
+     "title": "Stomach Cancer Screening",
+     "url": "https://www.cancer.gov/types/stomach/screening",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [
+    "P-7fa88bfe33c87a5d00df-2",
+    "P-7fa88bfe33c87a5d00df-3"
+   ],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-thyroid-cancer-screening",
+   "cancer": "thyroid-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-screening-pdq",
+   "disposition": "Supported with stated scope",
+   "disposition_note": "No standard test; no shown mortality benefit; incidental routes; risks.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-e0a67b31d04105a4c40c-1",
+     "stored_text_sha256": "93a9e1ea4d9683cbe5c23339842f65e95bd0ddc75d8801b8637dfd7603d6da9d",
+     "source_family": "US02",
+     "title": "Thyroid Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-e0a67b31d04105a4c40c-6",
+     "stored_text_sha256": "7bd6b9be6ce1c8c9c72cb701f1f1780884e44345c8ed8baf80b78972f7f24c47",
+     "source_family": "US02",
+     "title": "Thyroid Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-e0a67b31d04105a4c40c-7",
+     "stored_text_sha256": "5ff2400ddf2f7c7177310de39eb029f64b9f52acd751406d740d3bdec1127df7",
+     "source_family": "US02",
+     "title": "Thyroid Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-e0a67b31d04105a4c40c-8",
+     "stored_text_sha256": "15841971fb98a5745328977b869fb6778b34c92c8a0caac1a145951de2009892",
+     "source_family": "US02",
+     "title": "Thyroid Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-e0a67b31d04105a4c40c-9",
+     "stored_text_sha256": "4a62d982dd902cac3cdcce7e26f02148e1bbd7051a0f0b89d527b57352f221d0",
+     "source_family": "US02",
+     "title": "Thyroid Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-e0a67b31d04105a4c40c-11",
+     "stored_text_sha256": "7f2afdc06353f7b89a99f1fd9f2c3f1564907411557d0bdb9bc9f7428a58366f",
+     "source_family": "US02",
+     "title": "Thyroid Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-screening-pdq",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-e0a67b31d04105a4c40c-12",
+     "stored_text_sha256": "90b0e331ba84ffc25f6d35f95276bdc914b4ffa107219e11304cd6a33539b294",
+     "source_family": "US02",
+     "title": "Thyroid Cancer Screening (PDQ\u00ae)\u2013Patient Version",
+     "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-screening-pdq",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-uterine-corpus-cancer-screening",
+   "cancer": "uterine-corpus-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "included-scoped",
+   "routing_coverage": "CANCER-SPECIFIC SOURCE",
+   "routing_primary_url": "https://www.cancer.gov/types/uterine/endometrial/screening",
+   "disposition": "Supported with limits",
+   "disposition_note": "Endometrial only; no standard test; sampling unproven; sarcoma not covered.",
+   "direct_evidence": [
+    {
+     "candidate_id": "P-344009f9656dbdb3ea51-1",
+     "stored_text_sha256": "1a73056f691a286df787f2f598176a1cc89eba2269f38f059ccfac215938a0f7",
+     "source_family": "US01",
+     "title": "Endometrial Cancer Screening",
+     "url": "https://www.cancer.gov/types/uterine/endometrial/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-344009f9656dbdb3ea51-5",
+     "stored_text_sha256": "6bd097aa1dc0f2ffe6400fc8327b610e85529de0bbe100df16e3e80e2b5f19ea",
+     "source_family": "US01",
+     "title": "Endometrial Cancer Screening",
+     "url": "https://www.cancer.gov/types/uterine/endometrial/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-344009f9656dbdb3ea51-6",
+     "stored_text_sha256": "e99295a84e5b9606face29ada772f1352d5c51fe7f37c2bdfc56c9da8fea8493",
+     "source_family": "US01",
+     "title": "Endometrial Cancer Screening",
+     "url": "https://www.cancer.gov/types/uterine/endometrial/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-344009f9656dbdb3ea51-7",
+     "stored_text_sha256": "1b96c9a51b2137c83f46777dbfbcd37c053bbc7df0bccfd4715449da67f781e6",
+     "source_family": "US01",
+     "title": "Endometrial Cancer Screening",
+     "url": "https://www.cancer.gov/types/uterine/endometrial/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-344009f9656dbdb3ea51-8",
+     "stored_text_sha256": "13f3d5071ce1b17397465a20f6468b226c2e1b8bebab9cc61f4fd7d702acacf7",
+     "source_family": "US01",
+     "title": "Endometrial Cancer Screening",
+     "url": "https://www.cancer.gov/types/uterine/endometrial/screening",
+     "review_flags": []
+    },
+    {
+     "candidate_id": "P-344009f9656dbdb3ea51-9",
+     "stored_text_sha256": "a854e67545d1b1ac78926a269c101f04d94a8895f493332b0cea91455df38b1b",
+     "source_family": "US01",
+     "title": "Endometrial Cancer Screening",
+     "url": "https://www.cancer.gov/types/uterine/endometrial/screening",
+     "review_flags": []
+    }
+   ],
+   "general_reviewed_count": 23,
+   "general_ids": "same 23 shared general passages (see general_candidates)",
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [
+    "P-344009f9656dbdb3ea51-2",
+    "P-344009f9656dbdb3ea51-3",
+    "P-344009f9656dbdb3ea51-4",
+    "P-344009f9656dbdb3ea51-10"
+   ],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  },
+  {
+   "check_id": "COND-vaginal-cancer-screening",
+   "cancer": "vaginal-cancer",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "retained_coverage_label": "shared-context-only",
+   "routing_coverage": "GENERAL CONTEXT ONLY",
+   "routing_primary_url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+   "disposition": "Not demonstrated",
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "direct_evidence": [],
+   "general_reviewed_count": 23,
+   "general_ids": [
+    "P-54b847c48d332847857f-1",
+    "P-54b847c48d332847857f-2",
+    "P-54b847c48d332847857f-3",
+    "P-54b847c48d332847857f-4",
+    "P-54b847c48d332847857f-5",
+    "P-54b847c48d332847857f-6",
+    "P-54b847c48d332847857f-7",
+    "P-54b847c48d332847857f-8",
+    "P-54b847c48d332847857f-9",
+    "P-54b847c48d332847857f-10",
+    "P-54b847c48d332847857f-11",
+    "P-54b847c48d332847857f-12",
+    "P-54b847c48d332847857f-14",
+    "P-54b847c48d332847857f-16",
+    "P-54b847c48d332847857f-17",
+    "P-54b847c48d332847857f-18",
+    "P-54b847c48d332847857f-19",
+    "P-54b847c48d332847857f-20",
+    "P-54b847c48d332847857f-21",
+    "P-54b847c48d332847857f-22",
+    "P-54b847c48d332847857f-23",
+    "P-54b847c48d332847857f-24",
+    "P-0d40994c8361a988b973-7"
+   ],
+   "missing_scope": null,
+   "adjacent_leads_not_processed": [],
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null
+  }
+ ],
+ "proposed_additional_requests": [],
+ "launch_impact": "No screening gap affects the agreed launch offer; all 11 open cells are honest permissible gaps.",
+ "rights_status": "Unresolved for every disposition; exact use and publication permission sit in a separate gate.",
+ "preserved": [
+  "128 original accepted reviews",
+  "29 confirmed replacements",
+  "8 archive checks",
+  "5 primary switches",
+  "all companions/limits",
+  "batch-01 owner-approved candidates",
+  "publication holds C07-R05 and C22-R03",
+  "C18-R05 pairing",
+  "5 satisfied SUPs 001/005/006/008/017"
+ ],
+ "corrections": []
+}

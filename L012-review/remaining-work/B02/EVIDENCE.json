@@ -1,0 +1,982 @@
+{
+ "batch": "B02",
+ "date": "2026-11-22",
+ "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+ "scope_note": "G-DX-B and G-TX-B breadth supplements only: SUP-002, SUP-007, SUP-009, SUP-010, SUP-011, SUP-012, SUP-013, SUP-014, SUP-015, SUP-019, SUP-021, SUP-024. One bounded pass over named routes plus already-approved source alternatives. Outcomes are candidate review results, not corpus promotion or publication approval.",
+ "candidates": [
+  {
+   "candidate_id": "SUP-002-C01",
+   "request_id": "SUP-002",
+   "source_url": "https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq",
+   "document_title": "Colon Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment Option Overview (Key Points; types: Surgery, Chemotherapy, Radiation therapy, Targeted therapy, Immunotherapy; clinical trials; side effects; follow-up) + Treatment of Stage 0 + Treatment of Stages I and II + Treatment of Stage III",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-002-C01-colon-NCI-treatment.txt",
+   "sha256": "b8e2393e3aae2142aead9a19853ea4fad0f6c866d758b741b930e39d170ba697",
+   "bytes": 21818,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Explains colon treatment types with boundaries (surgery options incl. polypectomy/local excision/resection with anastomosis or colostomy, RFA, cryosurgery; systemic and regional chemo with drug lists; external/internal radiation; targeted and immunotherapy drug lists) plus stage 0\u2013III settings. Not boilerplate without types; not rectal scope.",
+   "exact_limits": [
+    "Colon scope only; rectal treatment sits in the companion candidate SUP-002-C02.",
+    "Stage IV/recurrent colon section outside the passage; stage 0\u2013III settings saved here.",
+    "Regional chemoembolization bounded to liver spread; liver transplant bounded to unresectable liver disease after chemotherapy.",
+    "Two PDQ image assets with captions retained verbatim (anastomosis, colostomy drawings); excluded from any text use.",
+    "Anal-cancer treatment not covered by this page per plan route scope."
+   ],
+   "scope_labels": [
+    "adult",
+    "colon scope",
+    "stage 0\u2013III settings",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, Treatment of Stage IV and Recurrent Colon Cancer, To Learn More, About This PDQ Summary.",
+   "third_party_material": "Two PDQ image assets with Enlarge links and captions retained verbatim; excluded from text use per PDQ image permission terms. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-002-C02",
+   "request_id": "SUP-002",
+   "source_url": "https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
+   "document_title": "Rectal Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment Option Overview (Key Points; types: Surgery, Radiation therapy, Chemotherapy, Chemoradiation therapy, Active surveillance, Targeted therapy, Immunotherapy; clinical trials; side effects; follow-up) + Treatment of Stage 0 + Treatment of Stage I + Treatment of Stages II and III",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-002-C02-rectal-NCI-treatment.txt",
+   "sha256": "8c364250761dc22363f7784a4ef189777a8633ede3fbe9a8593e026f894a5eb0",
+   "bytes": 24137,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Explains broader rectal treatment beyond stage IV/recurrent: seven treatment types with boundaries (incl. chemoradiation, active surveillance with test list, short-course preoperative radiation) plus stage 0\u2013III settings (incl. dostarlimab bounded to DNA-repair-defect tumors). Accepted stage IV rectal passage keeps its limit.",
+   "exact_limits": [
+    "Rectal scope only; colon treatment sits in the companion candidate SUP-002-C01.",
+    "Stage IV/recurrent rectal section outside the passage; stage 0\u2013III settings saved here.",
+    "Active surveillance bounded by the source test list; dostarlimab bounded to tumors with DNA repair gene defects.",
+    "One PDQ image asset with caption retained verbatim (rectal resection with anastomosis); excluded from any text use.",
+    "Anal-cancer treatment not covered by this page per plan route scope."
+   ],
+   "scope_labels": [
+    "adult",
+    "rectal scope",
+    "stage 0\u2013III settings",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, Treatment of Stage IV and Recurrent Rectal Cancer, To Learn More, About This PDQ Summary.",
+   "third_party_material": "One PDQ image asset with Enlarge link and caption retained verbatim; excluded from text use. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-007-C01",
+   "request_id": "SUP-007",
+   "source_url": "https://www.cancer.gov/types/head-and-neck/patient/adult/lip-mouth-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/head-and-neck/patient/adult/lip-mouth-treatment-pdq",
+   "document_title": "Lip and Oral Cavity Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment Option Overview (Key Points; different types; team planning; types: Surgery, Radiation therapy, Immunotherapy; clinical trials; follow-up)",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-007-C01-lip-oral-NCI-treatment.txt",
+   "sha256": "032f777d7393aadae4b74e5560521e9d824121e86ec6f17701b0e697727b1fc7",
+   "bytes": 11429,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Broader adult lip/oral-cavity treatment overview beyond stage I subsite detail: team planning, surgery options (wide local excision, neck dissection, plastic surgery, adjuvant note), external/internal radiation with dental/smoking notes, immunotherapy bounded to recurrent or spread squamous cell carcinoma (nivolumab, pembrolizumab). Accepted stage I passage keeps its limit.",
+   "exact_limits": [
+    "General adult overview; stage I\u2013IV subsite sections outside the passage.",
+    "Immunotherapy drugs bounded by the source to squamous cell carcinoma that has come back or spread.",
+    "One PDQ image asset with caption retained verbatim (head and neck external-beam radiation drawing); excluded from any text use."
+   ],
+   "scope_labels": [
+    "adult",
+    "lip and oral cavity scope",
+    "general overview, setting per future use",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, Treatment of Stage I/II/III/IV and recurrent disease, To Learn More, About This PDQ Summary.",
+   "third_party_material": "One PDQ image asset with Enlarge link and caption retained verbatim; excluded from text use. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-009-C01",
+   "request_id": "SUP-009",
+   "source_url": "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
+   "document_title": "Non-Small Cell Lung Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment Option Overview (Key Points; different types; types: Surgery, Radiation therapy, Chemotherapy, Targeted therapy, Immunotherapy, Laser therapy, Photodynamic therapy, Cryosurgery, Electrocautery; clinical trials; side effects; follow-up)",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: October 15, 2026 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-009-C01-NSCLC-NCI-treatment.txt",
+   "sha256": "5d96f2b33daa28ab7db0a7234cdc6b7e6dd07865ee60bc3f2b3a3e0efa397896",
+   "bytes": 20026,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Broader NSCLC treatment beyond stage IIIA: nine treatment types explained with drug lists (chemo, targeted, immunotherapy) and technique bounds (SBRT, radiosurgery for brain spread, airway endoscopy delivery). Accepted stage IIIA passage keeps its limit; SCLC scope sits in the companion candidate.",
+   "exact_limits": [
+    "NSCLC scope only; SCLC treatment sits in the companion candidate SUP-009-C02.",
+    "Stereotactic radiosurgery bounded to lung cancer spread to the brain; airway-delivered techniques bounded to airway tumors.",
+    "Three PDQ image assets with captions retained verbatim (wedge resection, lobectomy, pneumonectomy); excluded from any text use."
+   ],
+   "scope_labels": [
+    "adult",
+    "NSCLC scope",
+    "general overview, stage per future use",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, all by-stage treatment sections, To Learn More, About This PDQ Summary.",
+   "third_party_material": "Three PDQ image assets with Enlarge links and captions retained verbatim; excluded from text use. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-009-C02",
+   "request_id": "SUP-009",
+   "source_url": "https://www.cancer.gov/types/lung/patient/small-cell-lung-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/lung/patient/small-cell-lung-treatment-pdq",
+   "document_title": "Small Cell Lung Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment Option Overview (Key Points; different types; types: Surgery, Chemotherapy, Radiation therapy, Immunotherapy, Targeted Therapy, Laser therapy, Endoscopic stent placement; clinical trials; side effects; follow-up)",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: October 15, 2026 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-009-C02-SCLC-NCI-treatment.txt",
+   "sha256": "3f34db89134b543a6842ddecba8f3fdaeda5213e60e0a94976db79c20b4948b9",
+   "bytes": 11766,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "SCLC treatment overview with NSCLC boundary kept: surgery bounds (single lung plus nearby nodes; rarely surgery alone), systemic chemo with drug list, external radiation with brain-risk note, immunotherapy and targeted (everolimus/mTOR) lists, laser, endoscopic stent for blocked airway.",
+   "exact_limits": [
+    "SCLC scope only; NSCLC treatment sits in the companion candidate SUP-009-C01.",
+    "Surgery bounded by the source (one lung plus nearby nodes; usually found in both lungs so surgery alone uncommon).",
+    "Targeted therapy here is everolimus only per the source; no broader targeted claim."
+   ],
+   "scope_labels": [
+    "adult",
+    "SCLC scope",
+    "general overview, stage per future use",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, limited/extensive/recurrent treatment sections, To Learn More, About This PDQ Summary.",
+   "third_party_material": "None in the saved passage. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-010-C01",
+   "request_id": "SUP-010",
+   "source_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "document_title": "Melanoma Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "General Information > Tests that examine the skin are used to diagnose melanoma (history, physical exam, skin exam, biopsy with second-pathologist and gene-change notes, four skin biopsy types)",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-010-C01-melanoma-NCI-diagnosis.txt",
+   "sha256": "1b4cc3f35300a5dae9d2ac643615ab4cfd12909ac3036404ec116d1be1b90f94",
+   "bytes": 4082,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Walks melanoma diagnostic confirmation including biopsy: history and physical exam, skin exam, biopsy definition with pathologist review (second pathologist option, gene-change testing for planning), then four biopsy types (shave, punch, incisional, excisional). Not an exam-description-alone passage; accepted exam/dermoscopy/photo passage keeps its limit.",
+   "exact_limits": [
+    "Cutaneous melanoma diagnostic confirmation; spread-workup/staging section outside the passage.",
+    "One PDQ image asset with caption retained verbatim (punch biopsy drawing); excluded from any text use."
+   ],
+   "scope_labels": [
+    "adult",
+    "cutaneous melanoma scope",
+    "diagnostic confirmation incl. biopsy",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: other General Information subsections, spread-workup/staging tests, second opinion, prognosis factors, Stages, all treatment sections, To Learn More, About This PDQ Summary.",
+   "third_party_material": "One PDQ image asset with Enlarge link and caption retained verbatim; excluded from text use. Dictionary links are NCI site markup.",
+   "truncation": "None within the locator; complete section captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-011-C01",
+   "request_id": "SUP-011",
+   "source_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "document_title": "Melanoma Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment Option Overview (Key Points; different types; types: Surgery, Chemotherapy, Radiation therapy, Immunotherapy, Targeted therapy, Oncolytic virus therapy; vaccine trial note; side effects; follow-up) + Treatment of Stage 0 + Stage I + Stage II + Stage III That Can Be Removed By Surgery",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-011-C01-melanoma-NCI-treatment.txt",
+   "sha256": "ac6af2053da17bb5da09eabca7fde0afaaba412acf79d9f608af9093c65dd5f1",
+   "bytes": 18069,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Broader melanoma treatment beyond unresectable stage III, stage IV, and recurrence: six treatment types explained with drug lists plus stage 0, I, II, and resectable stage III settings (sentinel-node pathways, adjuvant immunotherapy/targeted bounds). Advanced passage keeps its limit. Shared page with SUP-010-C01; separate acceptance result.",
+   "exact_limits": [
+    "Stage 0\u2013II plus resectable stage III settings; unresectable stage III, stage IV, and recurrent section outside the passage.",
+    "Adjuvant immunotherapy/targeted bounds preserved per section (high recurrence risk; dabrafenib/trametinib).",
+    "Drug list includes tebentafusp-tebn without a page-level indication note; cutaneous scope otherwise; no ocular/mucosal claim made.",
+    "Vaccine therapy is investigational (clinical trial, resectable stage III)."
+   ],
+   "scope_labels": [
+    "adult",
+    "cutaneous melanoma scope",
+    "stage 0\u2013II plus resectable III",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, Treatment of Stage III That Cannot Be Removed By Surgery / Stage IV / Recurrent, To Learn More, About This PDQ Summary.",
+   "third_party_material": "None in the saved passage. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-011-C02",
+   "request_id": "SUP-011",
+   "source_url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/treatment/",
+   "final_url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/treatment/",
+   "document_title": "Treatment for melanoma skin cancer - NHS",
+   "heading_locator": "Treatment for melanoma skin cancer (intro triage); Surgery; Radiotherapy; Targeted medicines and immunotherapy; Chemotherapy",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Page last reviewed: 15 July 2026; Next review due: 15 July 2029 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-011-C02-melanoma-NHS-treatment.txt",
+   "sha256": "fc8af7f8e3728a94e029502de1d37d8c486ef13631edb48bf6da21485085600d",
+   "bytes": 3874,
+   "source_family": "UK01 NHS unchanged eligible text route",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "UK-context broader melanoma treatment: intro triage and team planning, surgery options with skin-graft and plastic-surgery notes, radiotherapy settings, targeted/immunotherapy with gene-test note bounded to unresectable/spread disease, chemotherapy bounded to advanced disease when other treatments unsuitable.",
+   "exact_limits": [
+    "UK source; care context is NHS, not local clinical policy. Unchanged-text route: no edits applied.",
+    "Advanced/palliative section ('What happens if you've been told your cancer cannot be cured') read and explicitly excluded from the passage.",
+    "Third-party 'Find out more' link blocks to Cancer Research UK retained verbatim as published but excluded from evidence; targets not retrieved."
+   ],
+   "scope_labels": [
+    "adult",
+    "cutaneous melanoma scope",
+    "general treatment, stage per section",
+    "UK source (NHS)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: What happens if you've been told your cancer cannot be cured (advanced/palliative), review-date footer, sibling navigation.",
+   "third_party_material": "'Find out more' link blocks to Cancer Research UK retained verbatim; link targets not retrieved and excluded from evidence.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "'\u00a9 Crown copyright' observed on page. No reuse grant observed on the page itself. Plan route UK01 retained (NHS unchanged eligible text route); decisions record that NHS unchanged copy rights are unchanged. No permission inferred.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-012-C01",
+   "request_id": "SUP-012",
+   "source_url": "https://www.cancer.gov/types/mesothelioma/diagnosis-prognosis",
+   "final_url": "https://www.cancer.gov/types/mesothelioma/diagnosis-prognosis",
+   "document_title": "Diagnosis & Prognosis | Mesothelioma - NCI",
+   "heading_locator": "Mesothelioma Diagnosis & Prognosis intro (symptom workup, history, physical exam) + Tests to diagnose mesothelioma (chest x-ray, CT scan, biopsy; collection procedures: FNA, thoracoscopy, thoracotomy, peritoneoscopy, open biopsy) + laboratory tests on samples (cytologic exam, immunohistochemistry, electron microscopy)",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-012-C01-mesothelioma-NCI-diagnosis.txt",
+   "sha256": "6a0a8cc45020987c40ee755172fdf25f71e5454beb10ff83f132ef9c7552e255",
+   "bytes": 6636,
+   "source_family": "US01 NCI patient information",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Names mesothelioma diagnostic test modalities beyond the intro workup: chest x-ray, CT with dye note, biopsy definition, five tissue-collection procedures explained, then three laboratory tests on samples (cytology of chest/abdomen fluid, immunohistochemistry, electron microscopy). Intro passage keeps its limit; not a second-opinion paragraph alone.",
+   "exact_limits": [
+    "Modality detail for pleural and peritoneal sampling; second-opinion and prognosis sections outside the passage.",
+    "Two image assets with captions and 'Credit: \u00a9 Terese Winslow' retained verbatim (chest x-ray, FNA biopsy drawings); excluded from any text use."
+   ],
+   "scope_labels": [
+    "adult",
+    "mesothelioma scope",
+    "diagnostic test modalities",
+    "US source (NCI)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: Getting a second opinion, Mesothelioma prognosis, footer.",
+   "third_party_material": "Two image assets with captions, credits, and Enlarge links retained verbatim; excluded from text use. Dictionary links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-013-C01",
+   "request_id": "SUP-013",
+   "source_url": "https://www.cancer.gov/types/lymphoma/patient/adult-nhl-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/lymphoma/patient/adult-nhl-treatment-pdq",
+   "document_title": "Non-Hodgkin Lymphoma Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment of Aggressive Non-Hodgkin Lymphoma (stage I + contiguous II; noncontiguous II/III/IV; subtype-specific: extranodal NK/T-cell, mantle cell, posttransplantation, plasmablastic) + Treatment of Lymphoblastic Lymphoma + Treatment of Burkitt Lymphoma",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: October 15, 2026 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-013-C01-NHL-aggressive-NCI-treatment.txt",
+   "sha256": "8764d8dcc777e7e8d13d2b252a1c8550e56b8716b6be7744084d88ae20d18523",
+   "bytes": 9351,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Explains aggressive NHL treatment with subtype distinctions kept: stage/contiguity-grouped options (rituximab + combination chemo, with radiation/trial variants), subtype-specific paragraphs (extranodal NK/T with CNS prophylaxis, mantle cell with transplant + maintenance, PTLD immunosuppression-first ladder, plasmablastic cross-reference), plus lymphoblastic and Burkitt sections. Indolent passage keeps its limit.",
+   "exact_limits": [
+    "Aggressive NHL scope; indolent, recurrent, and pregnancy sections outside the passage.",
+    "Contiguous versus noncontiguous and stage bounds preserved per paragraph; trial options labeled as trials.",
+    "Some subtype paragraphs point to the Treatment Option Overview and to lymphoblastic/Burkitt sections; those companion sections are included here."
+   ],
+   "scope_labels": [
+    "adult",
+    "aggressive NHL scope",
+    "subtype distinctions kept",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information (incl. indolent/aggressive explainer), Stages, Treatment Option Overview, Treatment of Indolent/Recurrent NHL, NHL During Pregnancy, To Learn More, About This PDQ Summary.",
+   "third_party_material": "None in the saved passage. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-013-C02",
+   "request_id": "SUP-013",
+   "source_url": "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/treatment/",
+   "final_url": "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/treatment/",
+   "document_title": "Treatment for non-Hodgkin lymphoma - NHS",
+   "heading_locator": "Main treatments (treatment factors; Fast-growing; Slow-growing) + Chemotherapy + Targeted medicines and immunotherapy + Radiotherapy + Stem cell transplant + Watch and wait + Non-Hodgkin lymphoma and fertility",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Page last reviewed: 10 March 2026; Next review due: 10 March 2029 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-013-C02-NHL-NHS-treatment.txt",
+   "sha256": "577bebdd09338732f66b531ddfb443d997243d1fa80ef3fa3e30f95cbed3a8da",
+   "bytes": 4793,
+   "source_family": "UK01 NHS unchanged eligible text route",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "UK-context NHL treatment with fast/slow-growing distinction kept: fast-growing treated straight away (often cleared, further treatment possible) versus slow-growing controlled for years with watch-and-wait option; modality settings (chemo lines, targeted/immuno lines, radio by grade, transplant for recurrence/resistance) plus fertility note.",
+   "exact_limits": [
+    "UK source; care context is NHS, not local clinical policy. Unchanged-text route: no edits applied.",
+    "Fast (high grade) versus slow (low grade) distinction preserved; watch-and-wait bounded to slow-growing disease without symptoms.",
+    "Advanced/palliative section ('What happens if you've been told your cancer cannot be cured') read and explicitly excluded from the passage.",
+    "Third-party 'Find out more' link blocks (Cancer Research UK, Macmillan) retained verbatim but excluded from evidence; targets not retrieved."
+   ],
+   "scope_labels": [
+    "adult",
+    "NHL scope",
+    "fast versus slow growing kept",
+    "UK source (NHS)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: What happens if you've been told your cancer cannot be cured (advanced/palliative), review-date footer, sibling navigation.",
+   "third_party_material": "'Find out more' link blocks to Cancer Research UK and Macmillan retained verbatim; link targets not retrieved and excluded from evidence.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "'\u00a9 Crown copyright' observed on page. No reuse grant observed on the page itself. Plan route UK01 retained (NHS unchanged eligible text route); decisions record that NHS unchanged copy rights are unchanged. No permission inferred.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-014-C01",
+   "request_id": "SUP-014",
+   "source_url": "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq",
+   "document_title": "Skin Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "General Information > Tests or procedures that examine the skin are used to diagnose basal cell carcinoma and squamous cell carcinoma of the skin (history, physical exam, skin exam, skin biopsy with pathologist review, four skin biopsy types)",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: May 1, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-014-C01-NMSC-NCI-diagnosis.txt",
+   "sha256": "c65645f8af23849b201e62ce04aad90df47fbb3f5c292dc3a1a5461fc6cf9ab7",
+   "bytes": 3286,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Walks NMSC diagnostic confirmation including biopsy: history and physical exam, skin exam, skin biopsy definition with pathologist review, then four biopsy types (shave, punch, incisional, excisional). Not a lesion-description-alone passage; accepted SCC appearance passage keeps its narrow limit.",
+   "exact_limits": [
+    "BCC and SCC diagnostic scope; actinic keratosis (precancer) outside the passage.",
+    "One PDQ image asset with caption retained verbatim (punch biopsy drawing); excluded from any text use."
+   ],
+   "scope_labels": [
+    "adult",
+    "NMSC scope (BCC and SCC)",
+    "diagnostic confirmation incl. biopsy",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: other General Information subsections, Stages, all treatment sections (incl. SCC treatment saved separately as SUP-015-C01), To Learn More, About This PDQ Summary.",
+   "third_party_material": "One PDQ image asset with Enlarge link and caption retained verbatim; excluded from text use. Dictionary links are NCI site markup.",
+   "truncation": "None within the locator; complete section captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-015-C01",
+   "request_id": "SUP-015",
+   "source_url": "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq",
+   "document_title": "Skin Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment of Squamous Cell Carcinoma of the Skin (localized; metastatic or not locally treatable; recurrent non-metastatic)",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: May 1, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-015-C01-SCC-NCI-treatment.txt",
+   "sha256": "ab2da4d68abab1c7cbf76be66b6952962096863b37808422556783c87f2e6c80",
+   "bytes": 3281,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Explains SCC treatment across settings: localized (excision, Mohs, radiation, curettage/electrodesiccation, cryosurgery, PDT bounded to stage 0), metastatic or non-locally-treatable (immunotherapy with cemiplimab/cosibelimab/pembrolizumab, checkpoint-inhibitor trial), recurrent non-metastatic (excision, Mohs, radiation). BCC passage keeps its limit. Shared page with SUP-014-C01; separate acceptance result.",
+   "exact_limits": [
+    "SCC scope only; BCC and actinic keratosis (precancer, not cancer) sections outside the passage.",
+    "PDT bounded to squamous cell carcinoma in situ (stage 0); metastatic immunotherapy bounded to the three named drugs plus trial.",
+    "Educational BCC coverage on this page is broader than GCO incidence (which excludes BCC) per plan route scope; no statistical claim made here."
+   ],
+   "scope_labels": [
+    "adult",
+    "SCC scope",
+    "localized/metastatic/recurrent settings",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, Treatment Option Overview, Treatment of BCC, Treatment of Actinic Keratosis, To Learn More, About This PDQ Summary.",
+   "third_party_material": "None in the saved passage. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete section captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-019-C01",
+   "request_id": "SUP-019",
+   "source_url": "https://www.cancer.gov/types/head-and-neck/patient/adult/salivary-gland-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/head-and-neck/patient/adult/salivary-gland-treatment-pdq",
+   "document_title": "Salivary Gland Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment Option Overview (Key Points; different types; team planning; types: Surgery, Radiation therapy, Chemotherapy; radiosensitizer trial note; side effects; trial participation; follow-up) + Treatment of Stage I + Treatment of Stage II",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: March 14, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-019-C01-salivary-NCI-treatment.txt",
+   "sha256": "71f6d342e4f99729f9f6626f98cedcf25591cb9d50b852a3e90ed47328e27200",
+   "bytes": 17189,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Broader adult salivary treatment beyond stage III low/high-grade settings: three treatment types explained (surgery with lymphadenectomy/adjuvant notes, external/fast-neutron/photon-beam radiation, systemic chemo) plus stage I and II low-grade/high-grade treatment options. Stage III passage keeps its limit.",
+   "exact_limits": [
+    "Stage I and II settings plus general overview; stage III, IVA/IVB/IVC, and recurrent sections outside the passage.",
+    "Low-grade versus high-grade bounds preserved per section; trial options labeled as trials.",
+    "General adult salivary treatment; minor-gland staging distinction lives in the page Stages section outside the passage, so no minor-gland-specific claim is made here."
+   ],
+   "scope_labels": [
+    "adult",
+    "major salivary scope",
+    "stage I\u2013II plus general overview",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages (incl. minor-gland staging note), Treatment of Stage III/IVA/IVB/IVC/Recurrent, To Learn More, About This PDQ Summary.",
+   "third_party_material": "One PDQ image asset with Enlarge link and caption retained verbatim (head and neck external-beam radiation drawing); excluded from text use. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "Source-text grammar slip preserved exactly as published, no correction applied: 'to kill any cancer that are left' (Surgery subsection).",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-021-C01",
+   "request_id": "SUP-021",
+   "source_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+   "document_title": "Thyroid Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment Option Overview (Key Points; different types; types: Surgery, Radiation therapy incl. radioactive iodine, Chemotherapy, Thyroid hormone therapy, Targeted therapy, Watchful waiting; immunotherapy trial note; side effects; trial participation; follow-up) + Treatment of Stages I, II, and III Papillary and Follicular Thyroid Cancer",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: February 12, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-021-C01-thyroid-NCI-treatment.txt",
+   "sha256": "d265d0908221ec70507c7405ffe61142fcebbb77fc7e3317c88b3056a61b844e",
+   "bytes": 20261,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Broader thyroid treatment beyond stage IV papillary/follicular: six treatment types explained (lobectomy/near-total/total thyroidectomy, RAI with test-dose note, hormone therapy, kinase-inhibitor lists, watchful waiting) plus localized/regional stages I\u2013III papillary/follicular options. Accepted stage IV swap keeps its narrow limit.",
+   "exact_limits": [
+    "Overview plus stages I\u2013III papillary/follicular; stage IV and recurrent papillary/follicular sections outside this file (stage IV overlaps the accepted swap scope).",
+    "Medullary and anaplastic subtype treatment sits in the companion candidate SUP-021-C02.",
+    "RAI bounds preserved (test dose; only thyroid tissue takes up iodine); immunotherapy is investigational here."
+   ],
+   "scope_labels": [
+    "adult",
+    "papillary/follicular stages I\u2013III plus general overview",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, Treatment of Stage IV Papillary/Follicular, Treatment of Recurrent Papillary/Follicular, To Learn More, About This PDQ Summary. Medullary/anaplastic sections saved separately as SUP-021-C02.",
+   "third_party_material": "None in the saved passage. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-021-C02",
+   "request_id": "SUP-021",
+   "source_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+   "document_title": "Thyroid Cancer Treatment (PDQ\u00ae)\u2013Patient Version",
+   "heading_locator": "Treatment of Medullary Thyroid Cancer (localized; locally advanced/metastatic) + Treatment of Anaplastic Thyroid Cancer",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: February 12, 2025 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-021-C02-thyroid-medullary-anaplastic-NCI-treatment.txt",
+   "sha256": "402b993ae737f62780a9003fffb60926a4d66cc79852af9937c8f3b97094d862",
+   "bytes": 6813,
+   "source_family": "US01 NCI patient information / US02 NCI PDQ",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Medullary and anaplastic subtype treatment: localized medullary (total thyroidectomy plus nodes; post-recurrence external radiation), advanced medullary (vandetanib/cabozantinib/selpercatinib, palliative chemo, explicit no-RAI statement), anaplastic (palliative thyroidectomy/tracheostomy, external radiation, chemo, dabrafenib/trametinib bounded to BRAF mutation). Shared page with SUP-021-C01; separate acceptance result.",
+   "exact_limits": [
+    "Medullary and anaplastic scope only; papillary/follicular settings sit in SUP-021-C01 and the accepted swap.",
+    "No-RAI-for-medullary statement preserved; dabrafenib/trametinib bounded to BRAF-mutation anaplastic disease.",
+    "Palliative bounds preserved per item (symptom relief and quality of life, not cure claims)."
+   ],
+   "scope_labels": [
+    "adult",
+    "medullary and anaplastic scope",
+    "US source (NCI PDQ)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: General Information, Stages, Treatment Option Overview and papillary/follicular sections (saved as SUP-021-C01), To Learn More, About This PDQ Summary.",
+   "third_party_material": "None in the saved passage. Dictionary/drug links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. PDQ Permission section observed: PDQ text usable freely as text with conditions on identifying it as an NCI PDQ summary; images permission-gated. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-024-C01",
+   "request_id": "SUP-024",
+   "source_url": "https://www.cancer.gov/types/vaginal/patient/vaginal-treatment-pdq",
+   "final_url": "https://www.cancer.gov/types/vaginal/treatment",
+   "document_title": "Vaginal Cancer Treatment",
+   "heading_locator": "Vaginal Cancer Treatment intro (standard versus trial treatments) + Treatment options for vaginal cancer (Surgery: VaIN and vaginal cancer procedures incl. hysterectomy figure text; Radiation therapy: external/internal; Chemotherapy: systemic/regional/topical)",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Updated: April 5, 2023 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-024-C01-vaginal-NCI-treatment.txt",
+   "sha256": "7b20aa0998b7aa74998f4aab66f332c1542e8fb39314dc3acfbe3a711368ea6e",
+   "bytes": 8896,
+   "source_family": "US01 NCI patient information",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "Broader adult vaginal treatment beyond stage I: surgery options for VaIN and vaginal cancer (laser, wide local excision, vaginectomy, total hysterectomy variants, lymph node dissection by upper/lower vagina, pelvic exenteration, adjuvant note), external/internal radiation with palliative bounds, systemic/regional/topical chemo. Stage I passage keeps its limit. Non-PDQ NCI summary page.",
+   "exact_limits": [
+    "VaIN (vaginal intraepithelial neoplasia) procedures are precancer context, not invasive-cancer treatment; preserved as labeled by the source.",
+    "Lymph node dissection bounds preserved (pelvic nodes for upper vagina, groin nodes for lower vagina).",
+    "Investigational (immunotherapy/radiosensitizers), side-effects, trial, and follow-up sections outside the passage.",
+    "One image asset with caption and 'Credit: Terese Winslow (Illustrator)' retained verbatim (hysterectomy diagram); excluded from any text use."
+   ],
+   "scope_labels": [
+    "adult",
+    "vaginal scope",
+    "VaIN precancer context labeled",
+    "US source (NCI)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: New treatments being tested (Immunotherapy, Radiosensitizers), Side effects, Clinical trials, Follow-up care, Related Resources, footer.",
+   "third_party_material": "One image asset with caption, credit, and Enlarge link retained verbatim; excluded from text use. Dictionary links are NCI site markup.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "NCI footer reuse notice observed: reproduce only per Reuse of NCI Information guidance; permitted digital reproduction credits NCI and links the original title. Plan route note retained: NCI text candidate; exclude assets/third-party content; verify extracted components before loading.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "candidate_id": "SUP-024-C02",
+   "request_id": "SUP-024",
+   "source_url": "https://www.nhs.uk/conditions/vaginal-cancer/treatment/",
+   "final_url": "https://www.nhs.uk/conditions/vaginal-cancer/treatment/",
+   "document_title": "Treatment for vaginal cancer - NHS",
+   "heading_locator": "Treatment for vaginal cancer (intro triage) + Radiotherapy + Surgery (incl. vaginal reconstruction) + Chemotherapy",
+   "retrieval_timestamp_utc": "2026-11-22T05:51:01Z",
+   "publisher_date": "Page last reviewed: 07 November 2023; Next review due: 07 November 2026 (as displayed on page)",
+   "format_extraction": "Processed-text (markdown) converted from page article with links retained; evidence is the processed-text form, not raw HTML.",
+   "passage_file": "passages/SUP-024-C02-vaginal-NHS-treatment.txt",
+   "sha256": "1b2f969b0cc28b9a4082b86f93ae5a20756a1e6451574465d8e586557a459cb2",
+   "bytes": 3274,
+   "source_family": "UK01 NHS unchanged eligible text route",
+   "acceptance_result": "Suitable with exact limits",
+   "review_note": "UK-context broader vaginal treatment: radiotherapy as main treatment (external/internal bounds), surgery bounded to early disease or post-radiotherapy failure with four procedure extents plus reconstruction note, chemotherapy usually with radiotherapy (chemoradiotherapy).",
+   "exact_limits": [
+    "UK source; care context is NHS, not local clinical policy. Unchanged-text route: no edits applied.",
+    "Surgery bounds preserved (early disease; radiotherapy failure; pelvic exenteration only if spread and no other treatment possible).",
+    "'Care after your treatment' follow-up section and review-date footer read and excluded from the passage.",
+    "Third-party 'Find out more' link blocks (Cancer Research UK) retained verbatim but excluded from evidence; targets not retrieved."
+   ],
+   "scope_labels": [
+    "adult",
+    "vaginal scope",
+    "general treatment, stage per section",
+    "UK source (NHS)"
+   ],
+   "omissions": "Page chrome excluded. Sections read in context but not saved: Care after your treatment (follow-up, charity helplines), Page last reviewed footer, previous/next navigation.",
+   "third_party_material": "'Find out more' link blocks to Cancer Research UK retained verbatim; link targets not retrieved and excluded from evidence. Charity helplines live in the excluded follow-up section.",
+   "truncation": "None within the locator; complete contiguous block captured.",
+   "source_errors": "None observed in the saved passage.",
+   "rights_evidence": "'\u00a9 Crown copyright' observed on page. No reuse grant observed on the page itself. Plan route UK01 retained (NHS unchanged eligible text route); decisions record that NHS unchanged copy rights are unchanged. No permission inferred.",
+   "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+   "rights_decision_ref": null,
+   "remaining_gap": "None at candidate level. Next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  }
+ ],
+ "lead_dispositions": [
+  {
+   "request_id": "SUP-002",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-002-C01 saved (overview plus stage 0-III)"
+  },
+  {
+   "request_id": "SUP-002",
+   "url": "https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-002-C02 saved (overview plus stage 0-III; accepted stage IV scope untouched)"
+  },
+  {
+   "request_id": "SUP-002",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-prevention-pdq",
+   "disposition": "fetched (HTTP 200); scope-excluded, no passage saved. Prevention scope (risk reduction/screening), not treatment; cannot satisfy a treatment acceptance test."
+  },
+  {
+   "request_id": "SUP-002",
+   "url": "https://www.cancer.gov/types/colorectal/research",
+   "disposition": "fetched (HTTP 200); scope-excluded, no passage saved. Research-news scope (prevention/early-detection and treatment research highlights), not established treatment guidance."
+  },
+  {
+   "request_id": "SUP-002",
+   "url": "https://www.cancer.gov/types/colorectal/patient/child-colorectal-treatment-pdq",
+   "disposition": "not fetched; childhood scope per plan route and NCI navigation label. Cannot close an adult/general breadth gap by boundary (batch-01 precedent)."
+  },
+  {
+   "request_id": "SUP-002",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer",
+   "disposition": "fetched (HTTP 200); rights-excluded, no passage saved. Page holds substantive colorectal text including a Treatment section, but the plan lead restriction keeps this WHO lead noncommercial-only and excluded from commercial use; existing WHO noncommercial approval and commercial exclusion preserved, no new grant. NCI candidates close the request instead."
+  },
+  {
+   "request_id": "SUP-007",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/lip-mouth-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-007-C01 saved (adult overview beyond stage I subsite detail)"
+  },
+  {
+   "request_id": "SUP-007",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/child/oral-cavity-treatment-pdq",
+   "disposition": "not fetched; childhood scope per plan route and NCI navigation label. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-007",
+   "url": "https://medlineplus.gov/oralcancer.html",
+   "disposition": "fetched (HTTP 200); available but thin, no passage saved. MedlinePlus own summary (Last updated June 26, 2024); its treatment subsection is a single sentence naming surgery/radiation/chemo without explanation. NCI candidate suffices."
+  },
+  {
+   "request_id": "SUP-009",
+   "url": "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-009-C01 saved (NSCLC overview beyond stage IIIA)"
+  },
+  {
+   "request_id": "SUP-009",
+   "url": "https://www.cancer.gov/types/lung/patient/small-cell-lung-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-009-C02 saved (SCLC overview; NSCLC/SCLC boundaries kept)"
+  },
+  {
+   "request_id": "SUP-009",
+   "url": "https://www.cancer.gov/types/lung/research",
+   "disposition": "fetched (HTTP 200); scope-excluded, no passage saved. Research-news scope, not established treatment guidance."
+  },
+  {
+   "request_id": "SUP-009",
+   "url": "https://www.cancer.gov/types/lung/patient/child-pleuropulmonary-blastoma-treatment-pdq",
+   "disposition": "not fetched; childhood histology scope per plan route_scope. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-009",
+   "url": "https://www.cancer.gov/types/lung/patient/child-tracheobronchial-treatment-pdq",
+   "disposition": "not fetched; childhood histology scope per plan route_scope. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-009",
+   "url": "https://medlineplus.gov/lungcancer.html",
+   "disposition": "fetched (HTTP 200); available, no passage saved. MedlinePlus own summary (Last updated May 5, 2025); brief by-type treatment pointers. NCI pair suffices with NSCLC/SCLC boundaries kept."
+  },
+  {
+   "request_id": "SUP-010",
+   "url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-010-C01 saved (diagnostic confirmation incl. four biopsy types); shared page also serves SUP-011 with a separate acceptance result"
+  },
+  {
+   "request_id": "SUP-010",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/melanoma-cancer",
+   "disposition": "fetched (HTTP 200); available alternative, no passage saved. Te Aho (NZ) melanoma page holds a substantive Diagnosis section with a Biopsy subsection (exam, dermoscope, scalpel/punch/surgical/lymph-node biopsy, imaging). NCI candidate suffices; Te Aho footer states all rights reserved without written permission."
+  },
+  {
+   "request_id": "SUP-011",
+   "url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-011-C01 saved (overview plus stage 0-II and resectable III); shared page with SUP-010-C01, separate acceptance result"
+  },
+  {
+   "request_id": "SUP-011",
+   "url": "https://www.cancer.gov/types/skin/patient/skin-prevention-pdq",
+   "disposition": "fetched (HTTP 200); scope-excluded, no passage saved. Prevention scope, not treatment; shared-site context only per plan route scope."
+  },
+  {
+   "request_id": "SUP-011",
+   "url": "https://www.cancer.gov/types/skin/patient/child-melanoma-treatment-pdq",
+   "disposition": "not fetched; childhood scope per plan route and NCI navigation label. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-011",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/melanoma-cancer",
+   "disposition": "fetched (HTTP 200); available but thin for treatment, no passage saved. Treatment subsection is a single sentence listing modalities without explanation (diagnosis section is substantive and recorded under SUP-010)."
+  },
+  {
+   "request_id": "SUP-011",
+   "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); candidate SUP-011-C02 saved (UK-context treatment; advanced section excluded)"
+  },
+  {
+   "request_id": "SUP-012",
+   "url": "https://www.cancer.gov/types/mesothelioma/diagnosis-prognosis",
+   "disposition": "fetched (HTTP 200); candidate SUP-012-C01 saved (modality detail: x-ray, CT, biopsy procedures, laboratory tests)"
+  },
+  {
+   "request_id": "SUP-012",
+   "url": "https://www.cancer.gov/types/mesothelioma/childhood",
+   "disposition": "not fetched; childhood scope per plan route. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-013",
+   "url": "https://www.cancer.gov/types/lymphoma/patient/adult-nhl-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-013-C01 saved (aggressive NHL plus lymphoblastic/Burkitt treatment)"
+  },
+  {
+   "request_id": "SUP-013",
+   "url": "https://www.cancer.gov/types/lymphoma/patient/aids-related-treatment-pdq",
+   "disposition": "fetched (HTTP 200); available, no passage saved. Substantive AIDS-related lymphoma PDQ, but a distinct subtype scope outside the aggressive-NHL request; adult NHL candidate suffices."
+  },
+  {
+   "request_id": "SUP-013",
+   "url": "https://www.cancer.gov/types/lymphoma/patient/mycosis-fungoides-treatment-pdq",
+   "disposition": "fetched (HTTP 200); available, no passage saved. Substantive mycosis fungoides/Sezary PDQ, but a distinct subtype scope outside the aggressive-NHL request; adult NHL candidate suffices."
+  },
+  {
+   "request_id": "SUP-013",
+   "url": "https://www.cancer.gov/types/lymphoma/patient/child-nhl-treatment-pdq",
+   "disposition": "not fetched; childhood scope per plan route and NCI navigation label. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-013",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/lymphoma",
+   "disposition": "fetched (HTTP 200); available, no passage saved. Te Aho (NZ) lymphoma page names treatment types in a brief list (chemo, steroids, immunotherapy, radiotherapy, targeted, transplant for relapsed/resistant disease). NCI plus NHS candidates suffice."
+  },
+  {
+   "request_id": "SUP-013",
+   "url": "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/treatment/",
+   "disposition": "fetched (HTTP 200); candidate SUP-013-C02 saved (UK-context treatment with fast/slow-growing distinction; advanced section excluded)"
+  },
+  {
+   "request_id": "SUP-014",
+   "url": "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-014-C01 saved (diagnostic confirmation incl. four skin biopsy types); shared page also serves SUP-015 with a separate acceptance result"
+  },
+  {
+   "request_id": "SUP-015",
+   "url": "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-015-C01 saved (SCC localized/metastatic/recurrent treatment); shared page with SUP-014-C01, separate acceptance result"
+  },
+  {
+   "request_id": "SUP-015",
+   "url": "https://www.cancer.gov/types/skin/patient/skin-prevention-pdq",
+   "disposition": "fetched (HTTP 200); scope-excluded, no passage saved. Prevention scope, not treatment."
+  },
+  {
+   "request_id": "SUP-015",
+   "url": "https://www.cancer.gov/types/skin/patient/child-skin-treatment-pdq",
+   "disposition": "not fetched; childhood scope per plan route and NCI navigation label. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-015",
+   "url": "https://www.nhs.uk/conditions/non-melanoma-skin-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); available but scope-insufficient, no passage saved. Substantive general NMSC treatment page, but it never distinguishes SCC from BCC, so it cannot satisfy the SCC-specific acceptance test or carry SCC scope labels. NCI SCC-specific candidate suffices."
+  },
+  {
+   "request_id": "SUP-019",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/salivary-gland-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-019-C01 saved (overview plus stage I-II low/high-grade settings)"
+  },
+  {
+   "request_id": "SUP-019",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/child/salivary-gland-treatment-pdq",
+   "disposition": "not fetched; childhood scope per plan route and NCI navigation label. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-021",
+   "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidates SUP-021-C01 (overview plus stages I-III papillary/follicular) and SUP-021-C02 (medullary plus anaplastic) saved; accepted stage IV swap scope untouched"
+  },
+  {
+   "request_id": "SUP-021",
+   "url": "https://www.cancer.gov/types/thyroid/research",
+   "disposition": "fetched (HTTP 200); scope-excluded, no passage saved. Research-news scope; acceptance test stays open on research scope alone."
+  },
+  {
+   "request_id": "SUP-021",
+   "url": "https://www.cancer.gov/types/thyroid/patient/child-thyroid-treatment-pdq",
+   "disposition": "not fetched; childhood scope per plan route and NCI navigation label. Cannot close an adult breadth gap by boundary."
+  },
+  {
+   "request_id": "SUP-021",
+   "url": "https://medlineplus.gov/thyroidcancer.html",
+   "disposition": "fetched (HTTP 200); available, no passage saved. MedlinePlus own summary (Last updated November 3, 2023); brief treatment-type list. NCI pair suffices."
+  },
+  {
+   "request_id": "SUP-021",
+   "url": "https://teaho.govt.nz/index.php/cancer-information/types-cancer/thyroid-cancer",
+   "disposition": "fetched (HTTP 200); available, no passage saved. Te Aho (NZ) thyroid page gives a brief treatment paragraph (surgery, RAI for papillary/follicular spread, no RAI role for medullary). NCI pair suffices with fuller subtype coverage."
+  },
+  {
+   "request_id": "SUP-021",
+   "url": "https://www.nhs.uk/conditions/thyroid-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); available alternative, no passage saved. Substantive UK treatment page (surgery, hormone therapy, RAI, targeted medicines, radiotherapy, chemotherapy, plus an advanced section). Recorded as an approved-source alternative; NCI pair already covers settings and subtypes."
+  },
+  {
+   "request_id": "SUP-024",
+   "url": "https://www.cancer.gov/types/vaginal/patient/vaginal-treatment-pdq",
+   "disposition": "fetched (HTTP 200); candidate SUP-024-C01 saved (surgery/radiation/chemo beyond stage I; non-PDQ NCI summary)"
+  },
+  {
+   "request_id": "SUP-024",
+   "url": "https://medlineplus.gov/vaginalcancer.html",
+   "disposition": "fetched (HTTP 200); available but thin, no passage saved. MedlinePlus own summary (Last updated November 13, 2024); treatment subsection is one sentence naming surgery/radiation/chemo. NCI plus NHS candidates suffice."
+  },
+  {
+   "request_id": "SUP-024",
+   "url": "https://www.nhs.uk/conditions/vaginal-cancer/treatment/",
+   "disposition": "fetched (HTTP 200); candidate SUP-024-C02 saved (UK-context treatment; follow-up section excluded)"
+  }
+ ],
+ "outcomes": {
+  "SUP-002": {
+   "candidates": [
+    "SUP-002-C01",
+    "SUP-002-C02"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-007": {
+   "candidates": [
+    "SUP-007-C01"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-009": {
+   "candidates": [
+    "SUP-009-C01",
+    "SUP-009-C02"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-010": {
+   "candidates": [
+    "SUP-010-C01"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-011": {
+   "candidates": [
+    "SUP-011-C01",
+    "SUP-011-C02"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-012": {
+   "candidates": [
+    "SUP-012-C01"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-013": {
+   "candidates": [
+    "SUP-013-C01",
+    "SUP-013-C02"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-014": {
+   "candidates": [
+    "SUP-014-C01"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-015": {
+   "candidates": [
+    "SUP-015-C01"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-019": {
+   "candidates": [
+    "SUP-019-C01"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-021": {
+   "candidates": [
+    "SUP-021-C01",
+    "SUP-021-C02"
+   ],
+   "result": "Suitable with exact limits"
+  },
+  "SUP-024": {
+   "candidates": [
+    "SUP-024-C01",
+    "SUP-024-C02"
+   ],
+   "result": "Suitable with exact limits"
+  }
+ },
+ "preserved": {
+  "accepted_reviews_limits": "untouched: all previously accepted passages and their limits stand (incl. SUP-002 stage IV rectal, SUP-007 stage I, SUP-009 stage IIIA NSCLC, SUP-010 exam-only, SUP-011 advanced, SUP-012 intro workup, SUP-013 indolent, SUP-014 SCC appearance, SUP-015 BCC-only, SUP-019 stage III, SUP-021 stage IV papillary/follicular swap, SUP-024 stage I)",
+  "replacements_checks_switches": "29 confirmed replacements, 8 archive checks, 5 primary switches not reopened",
+  "publication_holds_pairing": "C07-R05 and C22-R03 holds untouched; C18-R05 pairing untouched",
+  "satisfied_SUPS": "001/005/006/008/017 untouched",
+  "batch_01": "four eligible candidates complete; not reopened",
+  "WHO_restriction": "SUP-002 WHO lead stays noncommercial-only and excluded from commercial use; no passage saved from it; no new grant",
+  "other_batches": "no other batch IDs processed",
+  "code_data_permissions": "no code, database/corpus, permission, approval-flag, deployment, task-status, report, plan, or approved-text change made"
+ },
+ "corrections": []
+}

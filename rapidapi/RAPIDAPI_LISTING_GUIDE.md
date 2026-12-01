@@ -1,5 +1,13 @@
 # RapidAPI Publisher Guide for CancerInfo API
 
+## Launch scope update, December 1, 2026
+
+Launch coverage is the verified limited corpus: **6 supported cancer profiles (264 published records)** for default marketplace access: ovarian-cancer (251 records, 27 categories), breast-cancer (4), colorectal-cancer (3), lung-cancer (2), pancreatic-cancer (2) and prostate-cancer (2). The 25-entry taxonomy remains for resolution; taxonomy-only entries carry `has_published_content: false` and are not launch profiles. Do not advertise 25 supported cancer profiles. The public OpenAPI export and Postman examples use supported cancers only. Earlier seed counts and launch dates below are historical.
+
+Access design: the verified hosted origin is `https://cancerinfo-api.onrender.com` (direct access). The RapidAPI gateway proxies the same origin; gateway configuration must pass through consumer query parameters and the `X-API-Key` header unchanged, because publication scope is selected per request from that header. Gateway pass-through, quotas and consumer subscription behavior still require verification in the owner account. The Basic plan terms in [Hosted API access and usage](../docs/ACCESS_AND_USAGE.md) govern; paid API access is service access only and grants no downstream redistribution rights beyond each citation's stated conditions. WHO content is excluded from default marketplace responses.
+
+Ownership note: a previous provider-side ownership transfer returned "Request Denied — Contact Admin" and the API is not visible in either account. Do not create a duplicate project or retry the transfer without provider guidance. Owner action: contact RapidAPI support from the owning account with the denial details and request restoration of the listing to the intended account. This update does not verify a RapidAPI import, gateway behavior, listing approval or consumer subscription.
+
 ## Public contract update, November 4, 2026
 
 The [hosted API](https://cancerinfo-api.onrender.com/openapi.json) serves 18 runtime paths, including `GET /v1/facts` for saved citation revalidation. `rapidapi/rapidapi-openapi.json` is regenerated from that runtime contract with all 15 public paths and no administrative routes. `rapidapi/postman_collection.json` includes a fact ID lookup example. Regenerate the public file with `python scripts/export_public_openapi.py` after future route changes. The repository artifact is ready for review; this update does not verify a RapidAPI import, gateway behavior, listing approval or consumer subscription. Earlier path counts and launch dates below are historical.

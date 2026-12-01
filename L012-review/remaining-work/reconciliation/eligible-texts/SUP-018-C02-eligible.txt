@@ -1,0 +1,17 @@
+### Radiation therapy and radiopharmaceutical therapy
+
+Radiation therapy is a cancer treatment that uses high-energy x-rays or other types of radiation to kill cancer cells or keep them from growing. There are different types of radiation therapy:
+
+- External radiation therapy uses a machine outside the body to send radiation toward the area of the body with cancer. Conformal radiation is a type of external radiation therapy that uses a computer to make a 3-dimensional (3-D) picture of the tumor and shapes the radiation beams to fit the tumor. This allows a high dose of radiation to reach the tumor and causes less damage to nearby healthy tissue.
+
+Hypofractionated radiation therapy may be given because it has a more convenient treatment schedule. Hypofractionated radiation therapy is radiation treatment in which a larger than usual total dose of radiation is given once a day over a shorter period of time (fewer days) compared to standard radiation therapy. Hypofractionated radiation therapy may have worse side effects than standard radiation therapy, depending on the schedules used.
+- Internal radiation therapy uses a radioactive substance sealed in needles, seeds, wires, or catheters that are placed directly into or near the cancer. In early-stage prostate cancer, the radioactive seeds are placed in the prostate using needles that are inserted through the skin between the scrotum and rectum. The placement of the radioactive seeds in the prostate is guided by images from transrectal ultrasound or computed tomography (CT). The needles are removed after the radioactive seeds are placed in the prostate.
+- Radiopharmaceutical therapy uses a radioactive substance to treat cancer. Radiopharmaceutical therapy includes:
+
+- Alpha emitter radiation therapy uses a radioactive substance to treat prostate cancer that has spread to the bone. A radioactive substance called radium-223 is injected into a vein and travels through the bloodstream. The radium-223 collects in areas of bone with cancer and kills the cancer cells.
+
+The way the radiation therapy is given depends on the type and stage of the cancer being treated. External radiation therapy, internal radiation therapy, and radiopharmaceutical therapy are used to treat prostate cancer.
+
+Men treated with radiation therapy for prostate cancer have an increased risk of having bladder and/or gastrointestinal cancer.
+
+Radiation therapy can cause impotence and urinary problems that may get worse with age.

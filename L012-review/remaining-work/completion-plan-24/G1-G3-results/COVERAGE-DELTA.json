@@ -1,0 +1,146 @@
+{
+ "date": "2026-11-22",
+ "baseline": {
+  "Meets minimum": 86,
+  "Meets minimum with stated limits": 90,
+  "Unmet minimum": 24
+ },
+ "after": {
+  "Meets minimum": 86,
+  "Meets minimum with stated limits": 90,
+  "Unmet minimum": 24
+ },
+ "cells_changed": 0,
+ "profile_readiness": "unchanged (4 ready: brain/CNS, NMSC, pancreatic, stomach; first three D1-dependent)",
+ "melanoma_uncertainty": "retained (see EVIDENCE.json)",
+ "per_cell": [
+  {
+   "review_id": "C01-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C06-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C08-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C10-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C12-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C13-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C14-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C16-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C19-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C20-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C25-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C03-R07",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C07-R08",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C10-R08",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C12-R08",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  },
+  {
+   "review_id": "C23-R08",
+   "before": "Unmet minimum",
+   "after": "Unmet minimum",
+   "changed": false,
+   "selected_count": 0,
+   "note": "all examined sections insufficient; minimum unchanged"
+  }
+ ]
+}

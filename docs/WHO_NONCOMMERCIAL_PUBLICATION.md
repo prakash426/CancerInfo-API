@@ -34,3 +34,9 @@ The follow-up passed 398 full SQLite/PostgreSQL tests with one existing Starlett
 The exact live follow-up and replay were verified. All 365 records, 365 citations, 365 versions, 60 WHO provenance rows and 5,628 legacy rows are unchanged. Only the requested 16 statuses and 16 notes changed. Every other live value matched the baseline. Main-local synchronization passed source-value comparisons; 81 other local database/research files matched their previous fingerprints.
 
 Private production/local backups, before/after snapshots, applied 48-row CSVs and preservation evidence are retained outside Git. The PR's exact-head CI is the authoritative final remote result. Code remains proposed into launch_blockers through PR #21. Do not merge into main or deploy. No content is re-ingested, reseeded, deleted or reactivated, and commercial WHO access remains blocked.
+
+## November 24, 2026 clarification (recorded December 1, 2026)
+
+WHO confirmed for permission 202610792: paid API access does not in itself invalidate the permission, and WHO-derived outputs can be incorporated into third-party applications within the existing licence. No independent WHO sublicensing rights are granted. Standalone WHO redistribution and unrestricted extraction remain prohibited.
+
+This clarification changes no document decision, record, approval flag or API restriction recorded above. The 48 noncommercial document approvals, the 60-record noncommercial WHO manifest and the commercial/default exclusion all stand. No further WHO contact is planned at this stage. Consumer-facing terms must present paid access as service access only, with downstream WHO use bound by the existing licence conditions; see [Hosted API access and usage](ACCESS_AND_USAGE.md).

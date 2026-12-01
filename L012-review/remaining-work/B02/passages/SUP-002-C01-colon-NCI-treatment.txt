@@ -1,0 +1,159 @@
+## Treatment Option Overview
+
+### Key Points
+
+  * There are different types of treatment for people with colon cancer.
+  * The following types of treatment are used:
+    * Surgery
+    * Chemotherapy
+    * Radiation therapy
+    * Targeted therapy
+    * Immunotherapy
+  * New types of treatment are being tested in clinical trials. 
+  * Treatment for colon cancer may cause side effects.
+  * Follow-up care may be needed.
+
+
+### There are different types of treatment for people with colon cancer.
+
+Different types of treatments are available for colon cancer. You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment. Many factors will be considered, such as the stage of the cancer, your overall health, and your preferences. Your plan will include information about your cancer, the goals of treatment, your treatment options and the possible side effects, and the expected length of treatment.
+
+Talking with your cancer care team before treatment begins about what to expect will be helpful. You’ll want to learn what you need to do before treatment begins, how you’ll feel while going through it, and what kind of help you will need. To learn more, visit [Questions to Ask Your Doctor About Treatment](https://www.cancer.gov/about-cancer/treatment/questions "https://www.cancer.gov/about-cancer/treatment/questions"). 
+
+### The following types of treatment are used:
+
+#### Surgery
+
+Surgery is the most common treatment for all [stages](/Common/PopUps/popDefinition.aspx?id=45885&version=patient&language=English&dictionary=Cancer.gov) of colon cancer. The cancer is removed using one of the following types of surgery:
+
+  * Polypectomy: If the cancer is found in a polyp (a small piece of bulging tissue), the polyp is often removed during a [colonoscopy](/Common/PopUps/popDefinition.aspx?id=45648&version=patient&language=English&dictionary=Cancer.gov).
+  * Local excision: If the cancer is found at a very early stage, the doctor may remove it without cutting through the [abdominal](/Common/PopUps/popDefinition.aspx?id=46684&version=patient&language=English&dictionary=Cancer.gov) wall. Instead, the doctor may put a tube with a cutting tool through the rectum into the colon and cut the cancer out. This is called a local excision.
+  * Resection of the colon with [anastomosis](/Common/PopUps/popDefinition.aspx?id=46534&version=patient&language=English&dictionary=Cancer.gov): If the cancer is larger, the doctor will perform a partial [colectomy](/Common/PopUps/popDefinition.aspx?id=45647&version=patient&language=English&dictionary=Cancer.gov) (removing the cancer and a small amount of healthy tissue around it). The doctor may then perform an anastomosis (sewing the healthy parts of the colon together). The doctor will also usually remove [lymph nodes](/Common/PopUps/popDefinition.aspx?id=45762&version=patient&language=English&dictionary=Cancer.gov) near the colon and examine them under a microscope to see whether they contain cancer.[Enlarge](https://nci-media.cancer.gov/pdq/media/images/415507.jpg)![Three-panel drawing showing colon cancer surgery with anastomosis; first panel shows the area of the colon with cancer, middle panel shows the cancer and nearby tissue removed, last panel shows the cut ends of the colon joined.](https://nci-media.cancer.gov/pdq/media/images/415507-750.jpg)Resection of the colon with anastomosis. Part of the colon containing the cancer and nearby healthy tissue is removed, and then the cut ends of the colon are joined.
+  * Resection of the colon with [colostomy](/Common/PopUps/popDefinition.aspx?id=46464&version=patient&language=English&dictionary=Cancer.gov): If the doctor is not able to sew the two ends of the colon back together, a [stoma](/Common/PopUps/popDefinition.aspx?id=45104&version=patient&language=English&dictionary=Cancer.gov) (opening) is made on the outside of the body for waste to pass through. This procedure is called a colostomy. A bag is placed around the stoma to collect the waste. Sometimes the colostomy is needed only until the lower colon has healed, and then it can be reversed. If the doctor needs to remove the entire lower colon, however, the colostomy may be permanent. [Enlarge](https://nci-media.cancer.gov/pdq/media/images/415506.jpg)![Three-panel drawing showing colon cancer surgery with colostomy; first panel shows the area of the colon with cancer, middle panel shows the cancer and nearby tissue removed and a stoma created, last panel shows a colostomy bag attached to the stoma.](https://nci-media.cancer.gov/pdq/media/images/415506-750.jpg)Colon cancer surgery with colostomy. Part of the colon containing the cancer and nearby healthy tissue is removed, a stoma is created, and a colostomy bag is attached to the stoma.
+  * Radiofrequency ablation: The use of a special probe with tiny [electrodes](/Common/PopUps/popDefinition.aspx?id=454755&version=patient&language=English&dictionary=Cancer.gov) that kill cancer cells. Sometimes, the probe is inserted directly through the skin, and only [local anesthesia](/Common/PopUps/popDefinition.aspx?id=44523&version=patient&language=English&dictionary=Cancer.gov) is needed. In other cases, the probe is inserted through an [incision](/Common/PopUps/popDefinition.aspx?id=46353&version=patient&language=English&dictionary=Cancer.gov) in the [abdomen](/Common/PopUps/popDefinition.aspx?id=45070&version=patient&language=English&dictionary=Cancer.gov). This is done in the hospital with [general anesthesia](/Common/PopUps/popDefinition.aspx?id=44561&version=patient&language=English&dictionary=Cancer.gov).
+  * [Cryosurgery](/Common/PopUps/popDefinition.aspx?id=45407&version=patient&language=English&dictionary=Cancer.gov): A treatment that uses an instrument to freeze and destroy [abnormal](/Common/PopUps/popDefinition.aspx?id=44636&version=patient&language=English&dictionary=Cancer.gov) tissue. This type of treatment is also called cryotherapy. Learn more about [Cryosurgery to Treat Cancer](https://www.cancer.gov/about-cancer/treatment/types/surgery/cryosurgery "https://www.cancer.gov/about-cancer/treatment/types/surgery/cryosurgery").
+
+
+[Radiation therapy](/Common/PopUps/popDefinition.aspx?id=44971&version=patient&language=English&dictionary=Cancer.gov) and/or [chemotherapy](/Common/PopUps/popDefinition.aspx?id=45214&version=patient&language=English&dictionary=Cancer.gov) may be given before surgery to shrink the tumor, make it easier to remove the cancer, and help with [bowel](/Common/PopUps/popDefinition.aspx?id=46500&version=patient&language=English&dictionary=Cancer.gov) control after surgery. Treatment given before surgery is called [neoadjuvant therapy](/Common/PopUps/popDefinition.aspx?id=45800&version=patient&language=English&dictionary=Cancer.gov). After all the cancer that can be seen at the time of the surgery is removed, some patients may be given radiation therapy and/or chemotherapy after surgery to kill any cancer cells that are left. Treatment given after the surgery, to lower the risk that the cancer will come back, is called [adjuvant therapy](/Common/PopUps/popDefinition.aspx?id=45587&version=patient&language=English&dictionary=Cancer.gov).
+
+If the cancer has spread to the liver and cannot be removed by surgery, a total hepatectomy and liver transplant after chemotherapy may be done. Total hepatectomy and liver transplant is the removal of the entire liver by surgery, followed by a transplant of a healthy liver from a donor.
+
+#### Chemotherapy
+
+Chemotherapy (also called chemo) uses drugs to stop the growth of cancer cells, either by killing the cells or by stopping them from dividing.
+
+**Systemic chemotherapy** is when chemotherapy drugs are taken by mouth or [injected](/Common/PopUps/popDefinition.aspx?id=44678&version=patient&language=English&dictionary=Cancer.gov) into a vein or muscle. When given this way, the drugs enter the bloodstream and can reach cancer cells throughout the body. Systemic chemotherapy used to treat colon cancer includes:
+
+  * [capecitabine](/about-cancer/treatment/drugs/capecitabine)
+  * [fluorouracil (5-FU)](/about-cancer/treatment/drugs/fluorouracil)
+  * [irinotecan](/about-cancer/treatment/drugs/irinotecanhydrochloride)
+  * [leucovorin](/about-cancer/treatment/drugs/leucovorincalcium) (a vitamin that improves the effectiveness of 5-FU)
+  * [oxaliplatin](/about-cancer/treatment/drugs/oxaliplatin)
+  * [trifluridine and tipiracil](/about-cancer/treatment/drugs/trifluridine-tipiracilhydrochloride)
+
+
+Combinations of these drugs may be used. Other chemotherapy drugs not listed here may also be used.
+
+Chemotherapy may also be combined with other kinds of drugs. For example, it might be combined with the targeted therapy drug [bevacizumab](/about-cancer/treatment/drugs/bevacizumab), [cetuximab](/about-cancer/treatment/drugs/cetuximab), or [panitumumab](/about-cancer/treatment/drugs/panitumumab).
+
+**Regional chemotherapy** for colon cancer is when drugs are placed directly into the hepatic artery (the main [artery](/Common/PopUps/popDefinition.aspx?id=440100&version=patient&language=English&dictionary=Cancer.gov) that supplies blood to the liver) in a procedure called chemoembolization. Chemoembolization of the hepatic artery may be used to treat cancer that has spread to the [liver](/Common/PopUps/popDefinition.aspx?id=46312&version=patient&language=English&dictionary=Cancer.gov). This is done by blocking the hepatic artery and injecting anticancer drugs between the blockage and the liver. The liver’s arteries then carry the drugs into the liver. Only a small amount of the drug reaches other parts of the body. The blockage may be temporary or permanent, depending on what is used to block the artery. The liver continues to receive some blood from the [hepatic portal vein](/Common/PopUps/popDefinition.aspx?id=44564&version=patient&language=English&dictionary=Cancer.gov), which carries blood from the [stomach](/Common/PopUps/popDefinition.aspx?id=46604&version=patient&language=English&dictionary=Cancer.gov) and [intestine](/Common/PopUps/popDefinition.aspx?id=46335&version=patient&language=English&dictionary=Cancer.gov).
+
+The way the chemotherapy is given depends on the type and stage of the cancer being treated.
+
+Learn more about how chemotherapy works, how it is given, common side effects, and more at [Chemotherapy to Treat Cancer](https://www.cancer.gov/about-cancer/treatment/types/chemotherapy "https://www.cancer.gov/about-cancer/treatment/types/chemotherapy") and [Chemotherapy and You: Support for People With Cancer](https://www.cancer.gov/publications/patient-education/chemo-and-you "https://www.cancer.gov/publications/patient-education/chemo-and-you").
+
+#### Radiation therapy
+
+Radiation therapy uses high-energy x-rays or other types of [radiation](/Common/PopUps/popDefinition.aspx?id=45072&version=patient&language=English&dictionary=Cancer.gov) to kill cancer cells or keep them from growing. Colon cancer is sometimes treated with two types of radiation therapy used to treat colon cancer:
+
+  * [External radiation therapy](/Common/PopUps/popDefinition.aspx?id=46686&version=patient&language=English&dictionary=Cancer.gov) uses a machine outside the body to send radiation toward the area of the body with cancer. 
+  * [Internal radiation therapy](/Common/PopUps/popDefinition.aspx?id=46345&version=patient&language=English&dictionary=Cancer.gov) uses a [radioactive](/Common/PopUps/popDefinition.aspx?id=46550&version=patient&language=English&dictionary=Cancer.gov) substance sealed in needles, [seeds](/Common/PopUps/popDefinition.aspx?id=257219&version=patient&language=English&dictionary=Cancer.gov), wires, or [catheters](/Common/PopUps/popDefinition.aspx?id=45637&version=patient&language=English&dictionary=Cancer.gov) that are placed directly into or near the cancer. Internal radiation therapy may be used to treat colon cancer that has spread to the liver.
+
+
+Learn more about [Radiation Therapy to Treat Cancer](https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy "https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy") and [Radiation Therapy Side Effects](https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/side-effects "https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/side-effects").
+
+#### Targeted therapy
+
+Targeted therapy uses drugs or other substances to identify and attack specific cancer cells. Your doctor may suggest [biomarker tests](/Common/PopUps/popDefinition.aspx?id=805418&version=patient&language=English&dictionary=Cancer.gov) to help predict your response to certain targeted therapy drugs. Learn more about [Biomarker Testing for Cancer Treatment](https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment").
+
+Targeted therapies used to treat colon cancer include:
+
+  * [adagrasib](/about-cancer/treatment/drugs/adagrasib)
+  * [bevacizumab](/about-cancer/treatment/drugs/bevacizumab)
+  * [cetuximab](/about-cancer/treatment/drugs/cetuximab)
+  * [encorafenib](/about-cancer/treatment/drugs/encorafenib)
+  * [fruquintinib](/about-cancer/treatment/drugs/fruquintinib)
+  * [nivolumab](/about-cancer/treatment/drugs/nivolumab)
+  * [nivolumab and hyaluronidase](https://www.cancer.gov/about-cancer/treatment/drugs/nivolumab-and-hyaluronidase-nvhy "https://www.cancer.gov/about-cancer/treatment/drugs/nivolumab-and-hyaluronidase-nvhy")
+  * [panitumumab](/about-cancer/treatment/drugs/panitumumab)
+  * [pemigatinib](/about-cancer/treatment/drugs/pemigatinib)
+  * [ramucirumab](/about-cancer/treatment/drugs/ramucirumab)
+  * [regorafenib](/about-cancer/treatment/drugs/regorafenib)
+  * [sotorasib ](/about-cancer/treatment/drugs/sotorasib)
+  * [tucatinib ](https://www.cancer.gov/about-cancer/treatment/drugs/tucatinib "https://www.cancer.gov/about-cancer/treatment/drugs/tucatinib")
+  * [ziv-aflibercept](/about-cancer/treatment/drugs/ziv-aflibercept)
+
+
+Learn more about [Targeted Therapy to Treat Cancer](https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies "https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies").
+
+#### Immunotherapy
+
+Immunotherapy helps a person’s immune system fight cancer. Your doctor may suggest biomarker tests to help predict your response to certain immunotherapy drugs. Learn more about [Biomarker Testing for Cancer Treatment](https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment").
+
+Immunotherapy drugs used to treat colon cancer include:
+
+  * [ipilimumab](/about-cancer/treatment/drugs/ipilimumab)
+  * [nivolumab](/about-cancer/treatment/drugs/nivolumab)
+  * [pembrolizumab](/about-cancer/treatment/drugs/pembrolizumab)
+
+
+Learn more about [Immunotherapy to Treat Cancer](https://www.cancer.gov/about-cancer/treatment/types/immunotherapy "https://www.cancer.gov/about-cancer/treatment/types/immunotherapy").
+
+### New types of treatment are being tested in clinical trials. 
+
+For some people, joining a clinical trial may be an option. There are different types of clinical trials for people with cancer. For example, a treatment trial tests new treatments or new ways of using current treatments. Supportive care and palliative care trials look at ways to improve quality of life, especially for those who have side effects from cancer and its treatment.
+
+You can use the [clinical trial search](https://www.cancer.gov/research/participate/clinical-trials-search "https://www.cancer.gov/research/participate/clinical-trials-search") to find NCI-supported cancer clinical trials accepting participants. The search allows you to filter trials based on the type of cancer, your age, and where the trials are being done. Clinical trials supported by other organizations can be found on the [ClinicalTrials.gov](https://clinicaltrials.gov/ "https://clinicaltrials.gov/") website.
+
+Learn more about clinical trials, including how to find and join one, at [Clinical Trials Information for Patients and Caregivers](https://www.cancer.gov/research/participate/clinical-trials "https://www.cancer.gov/research/participate/clinical-trials").
+
+### Treatment for colon cancer may cause side effects.
+
+For information about [side effects](/Common/PopUps/popDefinition.aspx?id=46580&version=patient&language=English&dictionary=Cancer.gov) caused by treatment for cancer, visit our [Side Effects](https://www.cancer.gov/about-cancer/treatment/side-effects "https://www.cancer.gov/about-cancer/treatment/side-effects") page.
+
+### Follow-up care may be needed.
+
+As you go through treatment, you will have follow-up tests or check-ups. Some tests that were done to [diagnose](/Common/PopUps/popDefinition.aspx?id=46450&version=patient&language=English&dictionary=Cancer.gov) or [stage](/Common/PopUps/popDefinition.aspx?id=45885&version=patient&language=English&dictionary=Cancer.gov) the cancer may be repeated to see how well the treatment is working. Decisions about whether to continue, change, or stop treatment may be based on the results of these tests.
+
+Some of the tests will continue to be done from time to time after treatment has ended. The results of these tests can show if your condition has changed or if the cancer has recurred (come back). 
+
+After treatment for colon cancer, a [blood test](/Common/PopUps/popDefinition.aspx?id=688783&version=patient&language=English&dictionary=Cancer.gov) to measure amounts of [carcinoembryonic antigen](/Common/PopUps/popDefinition.aspx?id=357558&version=patient&language=English&dictionary=Cancer.gov) (a substance in the blood that may be increased when cancer is present) may be done to see if the cancer has come back.
+
+## Treatment of Stage 0 (carcinoma in situ)
+
+Treatment of [stage 0](/Common/PopUps/popDefinition.aspx?id=352147&version=patient&language=English&dictionary=Cancer.gov) may include the following types of surgery:
+
+  * simple [polypectomy](/Common/PopUps/popDefinition.aspx?id=270865&version=patient&language=English&dictionary=Cancer.gov)
+  * [local](/Common/PopUps/popDefinition.aspx?id=45755&version=patient&language=English&dictionary=Cancer.gov) [excision](/Common/PopUps/popDefinition.aspx?id=269459&version=patient&language=English&dictionary=Cancer.gov)
+  * [resection](/Common/PopUps/popDefinition.aspx?id=46565&version=patient&language=English&dictionary=Cancer.gov) and [anastomosis](/Common/PopUps/popDefinition.aspx?id=46534&version=patient&language=English&dictionary=Cancer.gov) (when the tumor is too large to remove by local excision)
+
+
+Learn more about these treatments in the [Treatment Option Overview](/types/colorectal/patient/colon-treatment-pdq#_140).
+
+Use our [clinical trial search](https://www.cancer.gov/research/participate/clinical-trials-search "https://www.cancer.gov/research/participate/clinical-trials-search") to find NCI-supported cancer clinical trials that are accepting patients. You can search for trials based on the type of cancer, the age of the patient, and where the trials are being done. [General information](https://www.cancer.gov/research/participate/clinical-trials "https://www.cancer.gov/research/participate/clinical-trials") about clinical trials is also available.
+
+## Treatment of Stages I and II Colon Cancer
+
+Treatment of [stage I colon cancer](/Common/PopUps/popDefinition.aspx?id=45890&version=patient&language=English&dictionary=Cancer.gov) and [stage II colon cancer](/Common/PopUps/popDefinition.aspx?id=45891&version=patient&language=English&dictionary=Cancer.gov) may include [resection](/Common/PopUps/popDefinition.aspx?id=46565&version=patient&language=English&dictionary=Cancer.gov) and [anastomosis](/Common/PopUps/popDefinition.aspx?id=46534&version=patient&language=English&dictionary=Cancer.gov).
+
+Learn more about these treatments in the [Treatment Option Overview](/types/colorectal/patient/colon-treatment-pdq#_140).
+
+Use our [clinical trial search](https://www.cancer.gov/research/participate/clinical-trials-search "https://www.cancer.gov/research/participate/clinical-trials-search") to find NCI-supported cancer clinical trials that are accepting patients. You can search for trials based on the type of cancer, the age of the patient, and where the trials are being done. [General information](https://www.cancer.gov/research/participate/clinical-trials "https://www.cancer.gov/research/participate/clinical-trials") about clinical trials is also available.
+
+## Treatment of Stage III Colon Cancer
+
+Treatment of [stage III colon cancer](/Common/PopUps/popDefinition.aspx?id=45892&version=patient&language=English&dictionary=Cancer.gov) may include [resection](/Common/PopUps/popDefinition.aspx?id=46565&version=patient&language=English&dictionary=Cancer.gov) and [anastomosis](/Common/PopUps/popDefinition.aspx?id=46534&version=patient&language=English&dictionary=Cancer.gov), which may be followed by [chemotherapy](/Common/PopUps/popDefinition.aspx?id=45214&version=patient&language=English&dictionary=Cancer.gov).
+
+Learn more about these treatments in the [Treatment Option Overview](/types/colorectal/patient/colon-treatment-pdq#_140).
+
+Use our [clinical trial search](https://www.cancer.gov/research/participate/clinical-trials-search "https://www.cancer.gov/research/participate/clinical-trials-search") to find NCI-supported cancer clinical trials that are accepting patients. You can search for trials based on the type of cancer, the age of the patient, and where the trials are being done. [General information](https://www.cancer.gov/research/participate/clinical-trials "https://www.cancer.gov/research/participate/clinical-trials") about clinical trials is also available.

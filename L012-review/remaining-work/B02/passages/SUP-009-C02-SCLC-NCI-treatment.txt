@@ -1,0 +1,113 @@
+## Treatment Option Overview
+
+### Key Points
+
+  * There are different types of treatment for patients with small cell lung cancer.
+  * The following types of treatment are used:
+    * Surgery
+    * Chemotherapy
+    * Radiation therapy
+    * Immunotherapy
+    * Targeted Therapy
+    * Laser therapy
+    * Endoscopic stent placement
+  * New types of treatment are being tested in clinical trials.
+  * Treatment for small cell lung cancer may cause side effects.
+  * Follow-up care may be needed.
+
+
+### There are different types of treatment for patients with small cell lung cancer.
+
+Different types of treatments are available for people with small cell lung cancer. You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment. Many factors will be considered, such as the stage of the cancer, your overall health, and your preferences. Your plan will include information about your cancer, the goals of treatment, your treatment options and the possible side effects, and the expected length of treatment.
+
+Talking with your cancer care team before treatment begins about what to expect will be helpful. You'll want to learn what you need to do before treatment begins, how you'll feel while going through it, and what kind of help you will need. To learn more, visit [Questions to Ask Your Doctor about Treatment](https://www.cancer.gov/about-cancer/treatment/questions "https://www.cancer.gov/about-cancer/treatment/questions").
+
+### The following types of treatment are used:
+
+#### Surgery
+
+Surgery may be used if the cancer is found in one [lung](/Common/PopUps/popDefinition.aspx?id=270740&version=patient&language=English&dictionary=Cancer.gov) and in nearby [lymph nodes](/Common/PopUps/popDefinition.aspx?id=45762&version=patient&language=English&dictionary=Cancer.gov) only. Because this type of lung cancer is usually found in both lungs, surgery alone is not often used. During surgery, the doctor will also remove lymph nodes to find out if they have cancer in them. Sometimes, surgery may be used to remove a sample of lung tissue to find out the exact type of lung cancer.
+
+After the doctor removes all the cancer that can be seen at the time of the surgery, some patients may be given [chemotherapy](/Common/PopUps/popDefinition.aspx?id=45214&version=patient&language=English&dictionary=Cancer.gov) or [radiation therapy](/Common/PopUps/popDefinition.aspx?id=44971&version=patient&language=English&dictionary=Cancer.gov) after surgery to kill any cancer cells that are left. Treatment given after the surgery, to lower the risk that the cancer will come back, is called [adjuvant therapy](/Common/PopUps/popDefinition.aspx?id=45587&version=patient&language=English&dictionary=Cancer.gov).
+
+#### Chemotherapy
+
+[Chemotherapy](/Common/PopUps/popDefinition.aspx?id=45214&version=patient&language=English&dictionary=Cancer.gov) (also called chemo) uses drugs to stop the growth of cancer cells, either by killing the cells or by stopping them from dividing.
+
+Chemotherapy for small cell lung cancer is usually systemic, meaning it is [injected](/Common/PopUps/popDefinition.aspx?id=44678&version=patient&language=English&dictionary=Cancer.gov) into a vein or given by mouth. When given this way, the drugs enter the bloodstream to reach cancer cells throughout the body.
+
+Chemotherapy drugs used to treat small cell lung cancer may include:
+
+  * [carboplatin](/about-cancer/treatment/drugs/carboplatin)
+  * [cisplatin](/about-cancer/treatment/drugs/cisplatin)
+  * [cyclophosphamide](/about-cancer/treatment/drugs/cyclophosphamide)
+  * [doxorubicin](/about-cancer/treatment/drugs/doxorubicinhydrochloride)
+  * [etoposide](/about-cancer/treatment/drugs/etoposide)
+  * [ifosfamide](/about-cancer/treatment/drugs/ifosfamide)
+  * [irinotecan](/about-cancer/treatment/drugs/irinotecanhydrochloride)
+  * [lurbinectedin](https://www.cancer.gov/about-cancer/treatment/drugs/lurbinectedin "https://www.cancer.gov/about-cancer/treatment/drugs/lurbinectedin")
+  * [methotrexate](https://www.cancer.gov/about-cancer/treatment/drugs/methotrexate-sodium "https://www.cancer.gov/about-cancer/treatment/drugs/methotrexate-sodium")
+  * [topotecan](https://www.cancer.gov/about-cancer/treatment/drugs/topotecanhydrochloride "https://www.cancer.gov/about-cancer/treatment/drugs/topotecanhydrochloride")
+  * [vincristine](/about-cancer/treatment/drugs/vincristinesulfate)
+
+
+Combinations of these chemotherapy drugs may be used. Other chemotherapy drugs not listed here may also be used.
+
+Chemotherapy may also be combined with other kinds of treatment. For example, it may be combined with radiation therapy or [immunotherapy](/Common/PopUps/popDefinition.aspx?id=45729&version=patient&language=English&dictionary=Cancer.gov) drugs.
+
+To learn more about how chemotherapy works, how it is given, common side effects, and more, visit [Chemotherapy to Treat Cancer](https://www.cancer.gov/about-cancer/treatment/types/chemotherapy "https://www.cancer.gov/about-cancer/treatment/types/chemotherapy") and [Chemotherapy and You: Support for People With Cancer](https://www.cancer.gov/publications/patient-education/chemo-and-you "https://www.cancer.gov/publications/patient-education/chemo-and-you").
+
+#### Radiation therapy
+
+Radiation therapy is a cancer treatment that uses high-energy x-rays or other types of radiation to kill cancer cells or keep them from growing. [External radiation therapy](/Common/PopUps/popDefinition.aspx?id=46686&version=patient&language=English&dictionary=Cancer.gov) uses a machine outside the body to send radiation toward the area of the body with cancer. External radiation therapy is used to treat small cell lung cancer, and may also be used as [palliative therapy](/Common/PopUps/popDefinition.aspx?id=45815&version=patient&language=English&dictionary=Cancer.gov) to relieve [symptoms](/Common/PopUps/popDefinition.aspx?id=45022&version=patient&language=English&dictionary=Cancer.gov) and improve [quality of life](/Common/PopUps/popDefinition.aspx?id=45417&version=patient&language=English&dictionary=Cancer.gov). Radiation therapy to the brain to lessen the risk that cancer will spread to the brain may also be given.
+
+Learn more about [External Beam Radiation Therapy for Cancer](https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/external-beam "https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/external-beam") and [Radiation Therapy Side Effects](https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/side-effects "https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/side-effects").
+
+#### Immunotherapy
+
+Immunotherapy helps a person's immune system fight cancer. Your doctor may suggest biomarker tests to help predict your response to certain immunotherapy drugs. Learn more about [Biomarker Testing for Cancer Treatment](https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment").
+
+Immunotherapy drugs used to treat small cell lung cancer include:
+
+  * [atezolizumab](/about-cancer/treatment/drugs/atezolizumab)
+  * [atezolizumab and hyaluronidase](https://www.cancer.gov/about-cancer/treatment/drugs/atezolizumab-and-hyaluronidase-tqjs "https://www.cancer.gov/about-cancer/treatment/drugs/atezolizumab-and-hyaluronidase-tqjs")
+  * [durvalumab](/about-cancer/treatment/drugs/durvalumab)
+  * [nivolumab](/about-cancer/treatment/drugs/nivolumab)
+  * [tarlatamab](/about-cancer/treatment/drugs/tarlatamab-dlle)
+
+
+Learn more about [Immunotherapy to Treat Cancer](https://www.cancer.gov/about-cancer/treatment/types/immunotherapy "https://www.cancer.gov/about-cancer/treatment/types/immunotherapy").
+
+#### Targeted Therapy
+
+Targeted therapy uses drugs or other substances to identify and attack specific cancer cells. Your doctor may suggest [biomarker tests](/Common/PopUps/popDefinition.aspx?id=805418&version=patient&language=English&dictionary=Cancer.gov) to help predict your response to certain targeted therapy drugs. Learn more about [Biomarker Testing for Cancer Treatment](https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment").
+
+[Everolimus](/about-cancer/treatment/drugs/everolimus) is a targeted therapy that blocks the activity of a protein called mTOR, a kinase (enzyme) that is found in high amounts in some small cell lung cancer cells.
+
+Learn more about [Targeted Therapy to Treat Cancer](https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies "https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies").
+
+#### Laser therapy
+
+[Laser therapy](/Common/PopUps/popDefinition.aspx?id=45154&version=patient&language=English&dictionary=Cancer.gov) is a cancer treatment that uses a laser beam (a narrow beam of intense light) to kill cancer cells.
+
+#### Endoscopic stent placement
+
+An endoscope is a thin, tube-like instrument used to look at tissues inside the body. An endoscope has a light and a lens for viewing and may be used to place a [stent](/Common/PopUps/popDefinition.aspx?id=44903&version=patient&language=English&dictionary=Cancer.gov) in a body structure to keep the structure open. An endoscopic stent can be used to open an airway blocked by abnormal tissue.
+
+### New types of treatment are being tested in clinical trials.
+
+For some people, joining a clinical trial may be an option. There are different types of clinical trials for people with cancer. For example, a treatment trial tests new treatments or new ways of using current treatments. Supportive care and palliative care trials look at ways to improve quality of life, especially for those who have side effects from cancer and its treatment.
+
+You can use the [clinical trial search](https://www.cancer.gov/research/participate/clinical-trials-search "https://www.cancer.gov/research/participate/clinical-trials-search") to find NCI-supported cancer clinical trials accepting participants. The search allows you to filter trials based on the type of cancer, your age, and where the trials are being done. Clinical trials supported by other organizations can be found on the [ClinicalTrials.gov](https://clinicaltrials.gov/ "https://clinicaltrials.gov/") website.
+
+Learn more about clinical trials, including how to find and join one, at [Clinical Trials Information for Patients and Caregivers](https://www.cancer.gov/research/participate/clinical-trials "https://www.cancer.gov/research/participate/clinical-trials").
+
+### Treatment for small cell lung cancer may cause side effects.
+
+For information about [side effects](/Common/PopUps/popDefinition.aspx?id=46580&version=patient&language=English&dictionary=Cancer.gov) caused by treatment for cancer, visit our [Side Effects](https://www.cancer.gov/about-cancer/treatment/side-effects "https://www.cancer.gov/about-cancer/treatment/side-effects") page.
+
+### Follow-up care may be needed.
+
+As you go through treatment, you will have follow-up tests or check-ups. Some tests that were done to [diagnose](/Common/PopUps/popDefinition.aspx?id=46450&version=patient&language=English&dictionary=Cancer.gov) or [stage](/Common/PopUps/popDefinition.aspx?id=45885&version=patient&language=English&dictionary=Cancer.gov) the cancer may be repeated to see how well the treatment is working. Decisions about whether to continue, change, or stop treatment may be based on the results of these tests.
+
+Some of the tests will continue to be done from time to time after treatment has ended. The results of these tests can show if your condition has changed or if the cancer has recurred (come back). 

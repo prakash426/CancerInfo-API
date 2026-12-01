@@ -1,0 +1,36 @@
+## Treatment of Medullary Thyroid Cancer
+
+For information about the treatments listed below, see the [Treatment Option Overview](/types/thyroid/patient/thyroid-treatment-pdq#_72) section.
+
+[Localized](/Common/PopUps/popDefinition.aspx?id=45754&version=patient&language=English&dictionary=Cancer.gov) [medullary thyroid cancer](/Common/PopUps/popDefinition.aspx?id=44550&version=patient&language=English&dictionary=Cancer.gov) is in the [thyroid](/Common/PopUps/popDefinition.aspx?id=46036&version=patient&language=English&dictionary=Cancer.gov) only and may have spread to nearby muscles in the neck. [Locally advanced](/Common/PopUps/popDefinition.aspx?id=45955&version=patient&language=English&dictionary=Cancer.gov) and [metastatic](/Common/PopUps/popDefinition.aspx?id=44058&version=patient&language=English&dictionary=Cancer.gov) thyroid cancer has spread to other parts of the neck or to other parts of the body.
+
+Treatment of localized medullary thyroid cancer may include the following:
+
+  * Total [thyroidectomy](/Common/PopUps/popDefinition.aspx?id=44557&version=patient&language=English&dictionary=Cancer.gov) if the [cancer](/Common/PopUps/popDefinition.aspx?id=45333&version=patient&language=English&dictionary=Cancer.gov) has not spread to other parts of the body.[Lymph nodes](/Common/PopUps/popDefinition.aspx?id=45762&version=patient&language=English&dictionary=Cancer.gov) near the cancer are also removed.
+  * [External radiation therapy](/Common/PopUps/popDefinition.aspx?id=46686&version=patient&language=English&dictionary=Cancer.gov) for patients whose cancer has [recurred](/Common/PopUps/popDefinition.aspx?id=46556&version=patient&language=English&dictionary=Cancer.gov) in the [thyroid](/Common/PopUps/popDefinition.aspx?id=46036&version=patient&language=English&dictionary=Cancer.gov).
+
+
+Treatment of locally advanced/metastatic medullary thyroid cancer may include the following:
+
+  * [Targeted therapy](/Common/PopUps/popDefinition.aspx?id=270742&version=patient&language=English&dictionary=Cancer.gov) with a [tyrosine kinase inhibitor](/Common/PopUps/popDefinition.aspx?id=44833&version=patient&language=English&dictionary=Cancer.gov) ([vandetanib](/Common/PopUps/popDefinition.aspx?id=530320&version=patient&language=English&dictionary=Cancer.gov), [cabozantinib](/Common/PopUps/popDefinition.aspx?id=743915&version=patient&language=English&dictionary=Cancer.gov), or [selpercatinib](/Common/PopUps/popDefinition.aspx?id=801614&version=patient&language=English&dictionary=Cancer.gov)) for cancer that has spread to other parts of the body.
+  * [Chemotherapy](/Common/PopUps/popDefinition.aspx?id=45214&version=patient&language=English&dictionary=Cancer.gov) as [palliative therapy](/Common/PopUps/popDefinition.aspx?id=45815&version=patient&language=English&dictionary=Cancer.gov) to relieve [symptoms](/Common/PopUps/popDefinition.aspx?id=45022&version=patient&language=English&dictionary=Cancer.gov) and improve the [quality of life](/Common/PopUps/popDefinition.aspx?id=45417&version=patient&language=English&dictionary=Cancer.gov) for patients whose cancer has spread to other parts of the body.
+
+
+[Radioactive iodine](/Common/PopUps/popDefinition.aspx?id=45855&version=patient&language=English&dictionary=Cancer.gov) [therapy](/Common/PopUps/popDefinition.aspx?id=44737&version=patient&language=English&dictionary=Cancer.gov) is not used to treat medullary thyroid cancer.
+
+Use our [clinical trial search](https://www.cancer.gov/research/participate/clinical-trials-search "https://www.cancer.gov/research/participate/clinical-trials-search") to find NCI-supported cancer clinical trials that are accepting patients. You can search for trials based on the type of cancer, the age of the patient, and where the trials are being done. [General information](https://www.cancer.gov/research/participate/clinical-trials "https://www.cancer.gov/research/participate/clinical-trials") about clinical trials is also available.
+
+## Treatment of Anaplastic Thyroid Cancer
+
+For information about the treatments listed below, see the [Treatment Option Overview](/types/thyroid/patient/thyroid-treatment-pdq#_72) section.
+
+Treatment of anaplastic thyroid cancer may include the following:
+
+  * Total [thyroidectomy](/Common/PopUps/popDefinition.aspx?id=44557&version=patient&language=English&dictionary=Cancer.gov) as [palliative therapy](/Common/PopUps/popDefinition.aspx?id=45815&version=patient&language=English&dictionary=Cancer.gov) to relieve [symptoms](/Common/PopUps/popDefinition.aspx?id=45022&version=patient&language=English&dictionary=Cancer.gov) and improve the [quality of life](/Common/PopUps/popDefinition.aspx?id=45417&version=patient&language=English&dictionary=Cancer.gov) for patients whose [cancer](/Common/PopUps/popDefinition.aspx?id=45333&version=patient&language=English&dictionary=Cancer.gov) is in or near the [thyroid](/Common/PopUps/popDefinition.aspx?id=46036&version=patient&language=English&dictionary=Cancer.gov).
+  * [Tracheostomy](/Common/PopUps/popDefinition.aspx?id=46625&version=patient&language=English&dictionary=Cancer.gov) as palliative therapy to relieve symptoms and improve the quality of life.
+  * [External radiation therapy](/Common/PopUps/popDefinition.aspx?id=46686&version=patient&language=English&dictionary=Cancer.gov).
+  * [Chemotherapy](/Common/PopUps/popDefinition.aspx?id=45214&version=patient&language=English&dictionary=Cancer.gov).
+  * [Targeted therapy](/Common/PopUps/popDefinition.aspx?id=270742&version=patient&language=English&dictionary=Cancer.gov) with [protein kinase inhibitors](/Common/PopUps/popDefinition.aspx?id=486603&version=patient&language=English&dictionary=Cancer.gov) ([dabrafenib](/Common/PopUps/popDefinition.aspx?id=750069&version=patient&language=English&dictionary=Cancer.gov) and [trametinib](/Common/PopUps/popDefinition.aspx?id=750072&version=patient&language=English&dictionary=Cancer.gov)) for patients with a certain [mutation](/Common/PopUps/popDefinition.aspx?id=46063&version=patient&language=English&dictionary=Cancer.gov) in the _[BRAF](/Common/PopUps/popDefinition.aspx?id=561325&version=patient&language=English&dictionary=Cancer.gov)_ [gene](/Common/PopUps/popDefinition.aspx?id=45693&version=patient&language=English&dictionary=Cancer.gov).
+
+
+Use our [clinical trial search](https://www.cancer.gov/research/participate/clinical-trials-search "https://www.cancer.gov/research/participate/clinical-trials-search") to find NCI-supported cancer clinical trials that are accepting patients. You can search for trials based on the type of cancer, the age of the patient, and where the trials are being done. [General information](https://www.cancer.gov/research/participate/clinical-trials "https://www.cancer.gov/research/participate/clinical-trials") about clinical trials is also available.

@@ -14,6 +14,7 @@ from sqlalchemy.orm import joinedload
 from app.core.rights_validation import evaluate_publication_eligibility
 from app.core.constants import ContentType
 from app.core.publication_access import publication_use
+from app.core.reviewed_nci import NCI_EXCERPT_MODE, valid_nci_review
 from app.models import ContentRecord, ContentSource, ConsensusFact, ConsensusFactSource, SourceDocument
 
 
@@ -41,7 +42,9 @@ class PublicEvidence:
         doc = self.by_type["SOURCE_CONTENT"].get(link.source_document_id)
         reviews = getattr(doc, "publication_record_reviews", None)
         review = reviews.get(record.id) if isinstance(reviews, dict) else None
-        if not isinstance(review, dict) or review.get("mode") != "UNCHANGED_EXCERPT":
+        if not isinstance(review, dict) or review.get("mode") not in {"UNCHANGED_EXCERPT", NCI_EXCERPT_MODE}:
+            return False
+        if review["mode"] == NCI_EXCERPT_MODE and not valid_nci_review(review, record, link):
             return False
         try:
             copied = datetime.fromisoformat(review["copied_at"])

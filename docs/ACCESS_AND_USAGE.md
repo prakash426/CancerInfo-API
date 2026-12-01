@@ -1,5 +1,9 @@
 # Hosted API access and usage
 
+## Launch coverage, December 1, 2026
+
+Default and anonymous access serves 6 supported cancer profiles (264 published records): ovarian-cancer (251), breast-cancer (4), colorectal-cancer (3), lung-cancer (2), pancreatic-cancer (2) and prostate-cancer (2). The 25-entry taxonomy is retained for resolution; taxonomy-only entries are not launch profiles. Approved noncommercial API keys unlock WHO-gated structured content (324 published records across 21 cancers with content). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
+
 ## Basic subscription
 
 Owner-confirmed configuration and screenshots, October 2, 2026:
@@ -19,6 +23,12 @@ These are the owner-reported plan settings, not proof of gateway enforcement or 
 ## Software and source content
 
 The repository's MIT license covers software. It does not establish hosted service pricing or grant blanket permission to reuse third-party source content. Preserve citations and follow the applicable source restrictions and approved service terms. Document-level rights decisions remain with L004.
+
+## Service access versus downstream rights
+
+API access, including any paid subscription tier, is access to the hosted service only. It does not grant downstream redistribution, sublicensing or extraction rights beyond what each response citation states in `publication_status`, `reuse_conditions`, `commercial_redistribution_allowed`, `noncommercial_redistribution_allowed`, `approved_publication_content_types`, `attribution_text` and `rights_evidence_url`. The server cannot technically determine how a developer will use, store or republish data after delivery; downstream compliance is a contractual obligation on the consumer, not a technically enforced guarantee.
+
+WHO-gated content (permission 202610792, approved noncommercial keys only): paid API access does not by itself invalidate the permission, and WHO-derived outputs may be incorporated into third-party applications within the existing licence, but no independent WHO sublicensing rights are granted. Standalone WHO redistribution and unrestricted extraction remain prohibited. Commercial and default responses exclude WHO entirely.
 
 ## Support
 

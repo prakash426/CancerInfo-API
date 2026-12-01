@@ -1,0 +1,383 @@
+{
+ "date": "2026-11-22",
+ "basis": "COMP-GEN-CHEMO-01 evidence reused unchanged (no replacement collected)",
+ "radio_note": "Radio companion fatigue/late-effects text considered under the same standard; same practical scope already covered by the chemo companion, so no second application recorded (no double-count).",
+ "applications_applied": 17,
+ "not_applied": 6,
+ "applications": [
+  {
+   "request_id": "RET-001",
+   "review_id": "C01-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "QUILL item C01-R06 swap P-83d3b2d08752a5e6a1ac-1 hash 25f672041a5594cc2557b31d50a20288eaf89ec8a13af87e074b3b82cfd096de (surgery, chemo, radio, targeted)",
+   "modality_setting": "chemotherapy in offered scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-006",
+   "review_id": "C03-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "QUILL item C03-R06 P-2d78f0f0755474fe96e8-1 hash 856db3c0b801454980abeeb3e378e30279c11580c55e6a2ed5bcee6b43ea6a78 (surgery, chemo, radio, hormones, targeted, immuno)",
+   "modality_setting": "female-focused passage + male companion both list chemo",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "female-focused passage + male companion both list chemo"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-007",
+   "review_id": "C04-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "retained P-58a32968b49a35f791ee-7 hash e7a4e42de0f9fedc62310197ff814fbf9e01fcead7b5036585bd2f482a9f467f (NZ01; lists Radiation + Chemotherapy)",
+   "modality_setting": "cancer-treatment portion only (precancer ablation excluded)",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "cancer-treatment portion only (precancer ablation excluded)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-009",
+   "review_id": "C05-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "B02 SUP-002-C01 hash b8e2393e3aae2142aead9a19853ea4fad0f6c866d758b741b930e39d170ba697 (colon chemo named)",
+   "modality_setting": "chemotherapy in offered scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-011",
+   "review_id": "C06-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "QUILL item C06-R06 P-1eedceefe287390fd3bb-1 hash 1a9e9ce678caa38b7f8099dd3d7a1e2e0a9c1a34297eafdca0ecd48b1bf84d26 (radio, chemo, targeted)",
+   "modality_setting": "chemotherapy in offered scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-014",
+   "review_id": "C08-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "retained P-6b97c95adc9bcbb0dc84-4 hash e62207ef4fdb5d0b4cb661ec6483682b5e02613fa0827783eebb9459a25b9621 (NZ01; acute intensive + chronic chemo)",
+   "modality_setting": "acute and chronic framing, no blended claims",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "acute and chronic framing, no blended claims"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-019",
+   "review_id": "C11-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "retained P-b7ed15f93d44e0698db5-32 hash 23116e1d40fef95b9ab2a09a3730e7c379fca4dfaf298025fbbf4a907dc99854 (NSCLC-IIIA chemo combos)",
+   "modality_setting": "NSCLC stage-IIIA setting",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "NSCLC stage-IIIA setting"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-021",
+   "review_id": "C12-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "retained P-6a4e243642f51d41324b-31 hash 5dfca9bfab6bf768bf5a5afff7a267898b06b1ae83d1bd6ff7676f165a108549 (palliative chemo listed)",
+   "modality_setting": "palliative setting only",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "palliative setting only"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-023",
+   "review_id": "C13-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "retained P-bae58753ebe6df79981c-8 hash 7f749b66841f65d87cba1fbf88b77386dbd7c5198c3243b4370d07114caf6a39 (advanced combo chemo)",
+   "modality_setting": "advanced disease setting",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "advanced disease setting"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-025",
+   "review_id": "C14-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "retained P-4c31ab90ac8edff8f1bf-31 hash 1e8a3b2c22a52a086568a7726f4d07bc8750ff830066fa74e7bc4279e487f3f1 (indolent chemo settings)",
+   "modality_setting": "indolent scope; aggressive breadth separate",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "indolent scope; aggressive breadth separate"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-027",
+   "review_id": "C16-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "QUILL item C16-R06 P-dcc9b0eaf888cd694c1d-1 hash 4bfa421275c8325a3ec6064657eae4c685b7d578c0a3fd81fe072a1a2bcff893 (surgery, chemo, radio, targeted, immuno)",
+   "modality_setting": "chemotherapy in offered scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-029",
+   "review_id": "C17-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "200-row C17-R06 P-18d07a322c18531664f2-5 hash 84d57d787cb5dfa491539f51ff13e758cd2b9e9ac7e31388eb057a9ea401643d (surgery, chemo, radio)",
+   "modality_setting": "chemotherapy in offered scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-033",
+   "review_id": "C19-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "batch-01 RET-032 eligible hash 5dbd24e1580be5993512f91885c06d9b2ce394dd14ae26c1b59724b9c55123a4 (surgery, radio, chemo, immuno; owner-approved)",
+   "modality_setting": "chemotherapy in offered scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-035",
+   "review_id": "C20-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "200-row C20-R06 P-e8d998cadcdfc0d12641-6 hash be165a701637f0d47c8102e8b618a907f714c6e5949a069690fc3015f7519b70 (surgery, radio, hormones, chemo, targeted, immuno)",
+   "modality_setting": "chemotherapy in offered scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-036",
+   "review_id": "C21-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "retained P-eef3371704c3db0b252d-28 hash 893684491a57505be597e43938b97a3fced47718110ff289d7da4726af2359de (chemo listed under low-grade only)",
+   "modality_setting": "low-grade-only chemo scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "low-grade-only chemo scope"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-040",
+   "review_id": "C24-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "200-row C24-R06 P-79f2cac4874c672fc479-5 hash 4bbe47f542f83c75fa9353e0d7e0750d937d9e015def6d5efc1c7ad8d281bc54 (surgery, radio, chemo, hormones)",
+   "modality_setting": "chemotherapy in offered scope",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "SUP-020",
+   "review_id": "C22-R07",
+   "companion_id": "COMP-GEN-CHEMO-01-eligible",
+   "companion_original_hash": "7e2b670a0513fec176f6aaae24409ee8aad4f1c3cb0e7a1e79f41dee6d65d6b2",
+   "companion_eligible_hash": "136440f3d6d9a7eca33ab12e19ab0ae36623ee82db54388d4f515712bf4b01a3",
+   "companion_bytes": 904,
+   "applicability_evidence": "QUILL item C22-R06 P-528b402bdefc2751a82d-1 hash e02380e2bc469deca9121afe85bdfe78796e592e05dbcc0b96da25a9958642cd (surgery, chemo, radio, targeted)",
+   "modality_setting": "breadth supplement; core cell state unchanged by this",
+   "labels_required": [
+    "adult",
+    "general chemotherapy text: companion only, never cancer-specific evidence",
+    "fatigue-preparation scope (transport/rest/meals-childcare help)",
+    "US source (NCI)",
+    "breadth supplement; core cell state unchanged by this"
+   ],
+   "practical_scope_satisfied": "chemo fatigue preparation with concrete steps",
+   "broader_scope_still_open": "disease-specific and general symptom-management coverage",
+   "verdict": "narrow general companion recorded; supportive minimum still unmet"
+  },
+  {
+   "request_id": "RET-012",
+   "review_id": "C07-R07",
+   "companion_id": null,
+   "verdict": "not applied by implication",
+   "reason": "RCC-III scope is surgery/embolization/immuno/targeted/palliative-radio; no systemic chemo offered"
+  },
+  {
+   "request_id": "RET-015",
+   "review_id": "C09-R07",
+   "companion_id": null,
+   "verdict": "not applied by implication",
+   "reason": "stage-I scope is surgery + internal/external radio; no chemo offered"
+  },
+  {
+   "request_id": "RET-017",
+   "review_id": "C10-R07",
+   "companion_id": null,
+   "verdict": "not applied by implication",
+   "reason": "embolization/ablation/surveillance scope; no systemic chemo or radio offered"
+  },
+  {
+   "request_id": "RET-042",
+   "review_id": "C25-R07",
+   "companion_id": null,
+   "verdict": "not applied by implication",
+   "reason": "stage-I scope is surgery + internal/external radio; no chemo demonstrated"
+  },
+  {
+   "request_id": "SUP-016",
+   "review_id": "C15-R07",
+   "companion_id": null,
+   "verdict": "not applied by implication",
+   "reason": "BCC/SCC scope is surgery/radio/topical; topical chemo is not systemic"
+  },
+  {
+   "request_id": "SUP-022",
+   "review_id": "C23-R07",
+   "companion_id": null,
+   "verdict": "not applied by implication",
+   "reason": "stage-IV papillary/follicular scope; chemo appears trial-only, not offered therapy"
+  }
+ ]
+}

@@ -1,0 +1,3486 @@
+{
+ "title": "L012 retrieval batch plan",
+ "date": "2026-11-15",
+ "status": "planning only; no fetching authorized",
+ "counts": {
+  "request_records": 62,
+  "core": 43,
+  "breadth": 19,
+  "groups": 9
+ },
+ "groups": [
+  {
+   "id": "G-DX-CORE",
+   "topic": "Diagnosis",
+   "kind": "core",
+   "priority": "P1a",
+   "dependency": "none; first batch",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "RET-003",
+    "RET-031"
+   ]
+  },
+  {
+   "id": "G-TX-CORE",
+   "topic": "Treatment",
+   "kind": "core",
+   "priority": "P1a",
+   "dependency": "none; first batch",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "RET-004",
+    "RET-032"
+   ]
+  },
+  {
+   "id": "G-TX-B",
+   "topic": "Treatment breadth",
+   "kind": "breadth",
+   "priority": "P1b",
+   "dependency": "P1a triage complete; shared source pages may serve both",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "SUP-002",
+    "SUP-007",
+    "SUP-009",
+    "SUP-011",
+    "SUP-013",
+    "SUP-015",
+    "SUP-019",
+    "SUP-021",
+    "SUP-024"
+   ]
+  },
+  {
+   "id": "G-DX-B",
+   "topic": "Diagnosis breadth",
+   "kind": "breadth",
+   "priority": "P1b",
+   "dependency": "P1a triage complete; shared source pages may serve both",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "SUP-010",
+    "SUP-012",
+    "SUP-014"
+   ]
+  },
+  {
+   "id": "G-RISK-B",
+   "topic": "Risk breadth",
+   "kind": "breadth",
+   "priority": "P1b",
+   "dependency": "P1a triage complete",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "SUP-004",
+    "SUP-023"
+   ]
+  },
+  {
+   "id": "G-SUP-CORE",
+   "topic": "Supportive care",
+   "kind": "core",
+   "priority": "P2a",
+   "dependency": "P1a complete",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "RET-001",
+    "RET-006",
+    "RET-007",
+    "RET-009",
+    "RET-011",
+    "RET-012",
+    "RET-014",
+    "RET-015",
+    "RET-017",
+    "RET-019",
+    "RET-021",
+    "RET-023",
+    "RET-025",
+    "RET-027",
+    "RET-029",
+    "RET-033",
+    "RET-035",
+    "RET-036",
+    "RET-040",
+    "RET-042"
+   ]
+  },
+  {
+   "id": "G-SUP-B",
+   "topic": "Supportive breadth",
+   "kind": "breadth",
+   "priority": "P2b",
+   "dependency": "P2a triage complete",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "SUP-016",
+    "SUP-020",
+    "SUP-022"
+   ]
+  },
+  {
+   "id": "G-FX-CORE",
+   "topic": "Side effects",
+   "kind": "core",
+   "priority": "P3a",
+   "dependency": "P2a complete",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "RET-002",
+    "RET-005",
+    "RET-008",
+    "RET-010",
+    "RET-013",
+    "RET-016",
+    "RET-018",
+    "RET-020",
+    "RET-022",
+    "RET-024",
+    "RET-026",
+    "RET-028",
+    "RET-030",
+    "RET-034",
+    "RET-037",
+    "RET-038",
+    "RET-039",
+    "RET-041",
+    "RET-043"
+   ]
+  },
+  {
+   "id": "G-FX-B",
+   "topic": "Side effects breadth",
+   "kind": "breadth",
+   "priority": "P3b",
+   "dependency": "P3a triage complete",
+   "stop": "One bounded pass over named routes; if inadequate, documented gap plus owner decision, no indefinite searching.",
+   "request_ids": [
+    "SUP-003",
+    "SUP-018"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "request_id": "RET-001",
+   "review_id": "C01-R07",
+   "cancer": "Bladder cancer",
+   "slug": "bladder-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult bladder support text closes general symptom management?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Annex allows registry-dependent inclusion of in-situ or uncertain-behaviour bladder tumours.",
+    "current_review_boundary": "Signposting only. Coping alternates are practical but narrow; both sit in living with cancer, so use needs an explicit category equivalence record. General symptom management gap remains.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting plus two narrow coping companions verified usable (urostomy adjustment, self image and sexuality).",
+   "why_insufficient": "Signposting explains no usable help; narrow companions cover post surgical adjustment only, not general symptom management.",
+   "candidate_refs": [
+    "P-1a19eceb3ae82a3a58c9-1 (1a31c3fac925)",
+    "P-fefa2cb3ab84d08a1bf5-2 (5215d1ad2c61)",
+    "P-fefa2cb3ab84d08a1bf5-3 (a16adc127358)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/bladder/coping",
+     "https://www.nhs.uk/conditions/bladder-cancer/help-and-support/"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult bladder symptom or treatment effect support, coping steps, or functional needs (for example catheter, urostomy, or bladder changes) beyond team referral. Required labels: adult, bladder scope, source country, living with cancer equivalence only if coping sourced. Still open if the text only names teams, charities, trials, or referral.",
+   "labels_required": [
+    "adult",
+    "bladder scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-002",
+   "review_id": "C01-R08",
+   "cancer": "Bladder cancer",
+   "slug": "bladder-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult bladder treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Annex allows registry-dependent inclusion of in-situ or uncertain-behaviour bladder tumours.",
+    "current_review_boundary": "Sole side effects entry is childhood. No adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Sole side effects entry is childhood bladder late effects.",
+   "why_insufficient": "No adult evidence; childhood scope cannot serve a general profile.",
+   "candidate_refs": [
+    "P-be00f50562a76a33f43e-14 (443d0c1f4d75)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/treatment/side-effects",
+     "https://www.cancer.gov/types/bladder/childhood"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult bladder treatment side effects for offered therapies, acute versus late where the source distinguishes them, with modality labels. Still open if childhood only, pointer only, or screening adverse effects.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-003",
+   "review_id": "C02-R04",
+   "cancer": "Brain and central nervous system cancers",
+   "slug": "brain-cns-cancer",
+   "topic": "Diagnosis",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-DX-CORE",
+   "priority": "P1a",
+   "remaining_question": "What adult primary CNS diagnostic pathway text closes this cell?",
+   "scope": {
+    "requested_evidence": "An adult diagnostic pathway with actual examinations/tests and tissue or other confirmation steps where the authoritative source describes them. A second-opinion paragraph alone does not close this gap.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Malignant primary disease group, not benign brain tumours or brain metastases; preserve subtype/age distinctions.",
+    "current_review_boundary": "Sole diagnosis entry is childhood glioma surgery. No adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Sole diagnosis entry is childhood glioma surgery.",
+   "why_insufficient": "No adult evidence; childhood scope excluded.",
+   "candidate_refs": [
+    "P-5b3ff215df37fc8b206b-8 (54b9a5f7a2fe)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
+     "https://www.cancer.gov/types/brain/patient/diffuse-intrinsic-pontine-glioma",
+     "https://www.cancer.gov/types/brain/patient/childhood-glioma-astrocytoma"
+    ],
+    "route_scope": "Adult CNS summary also discusses benign tumours. Select malignant primary sections only for C70-C72; childhood material is subtype-specific. Do not force TNM staging.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must walk the adult diagnostic path: exams, imaging, tissue confirmation as the source describes them. Still open if childhood only or second opinion paragraph alone.",
+   "labels_required": [
+    "adult",
+    "primary malignant",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-004",
+   "review_id": "C02-R06",
+   "cancer": "Brain and central nervous system cancers",
+   "slug": "brain-cns-cancer",
+   "topic": "Treatment",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-TX-CORE",
+   "priority": "P1a",
+   "remaining_question": "What general adult primary malignant brain treatment text exists beyond subtype fragments?",
+   "scope": {
+    "requested_evidence": "A substantive adult treatment explanation for the named cancer and relevant subtypes/settings, identifying treatment approaches and their boundaries. Do not substitute a metastatic secondary-cancer passage or generic planning boilerplate.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Malignant primary disease group, not benign brain tumours or brain metastases; preserve subtype/age distinctions.",
+    "current_review_boundary": "Selected treats metastatic tumours in the brain, out of primary scope. Next: review by type primary passages (P-cad94c0a19cd75f834f0-38 to 51) or approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected metastatic scope rejected; 11 malignant by type companions recorded (glioblastoma -43 strongest); benign and no standard treatment passages excluded.",
+   "why_insufficient": "Subtype fragments exist but no general primary treatment passage.",
+   "candidate_refs": [
+    "P-cad94c0a19cd75f834f0-54 (2300bc8e05ea)",
+    "P-cad94c0a19cd75f834f0-43 (a1b16b3c79b8)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
+     "https://www.cancer.gov/types/brain/patient/diffuse-intrinsic-pontine-glioma",
+     "https://www.cancer.gov/types/brain/patient/child-cns-atrt-treatment-pdq",
+     "https://www.cancer.gov/types/brain/patient/child-cns-embryonal-treatment-pdq",
+     "https://www.cancer.gov/types/brain/patient/childhood-ependymoma",
+     "https://www.cancer.gov/types/brain/patient/childhood-glioma-astrocytoma"
+    ],
+    "route_scope": "Adult CNS summary also discusses benign tumours. Select malignant primary sections only for C70-C72; childhood material is subtype-specific. Do not force TNM staging.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult primary malignant brain treatment approaches with subtype boundaries, or a general primary overview. Still open if metastatic to brain scope, benign scope, or planning boilerplate without types.",
+   "labels_required": [
+    "adult",
+    "primary malignant",
+    "subtype per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-005",
+   "review_id": "C02-R08",
+   "cancer": "Brain and central nervous system cancers",
+   "slug": "brain-cns-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult brain treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Malignant primary disease group, not benign brain tumours or brain metastases; preserve subtype/age distinctions.",
+    "current_review_boundary": "No substantive adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Childhood ependymoma substantive; adult alternate is a pointer.",
+   "why_insufficient": "No substantive adult evidence.",
+   "candidate_refs": [
+    "P-84382731b48d04465c3b-17 (9145065bdf4e)",
+    "P-cad94c0a19cd75f834f0-33 (pointer)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
+     "https://www.cancer.gov/types/brain/patient/child-cns-atrt-treatment-pdq",
+     "https://www.cancer.gov/types/brain/patient/childhood-ependymoma",
+     "https://www.cancer.gov/types/brain/patient/childhood-glioma-astrocytoma"
+    ],
+    "route_scope": "Adult CNS summary also discusses benign tumours. Select malignant primary sections only for C70-C72; childhood material is subtype-specific. Do not force TNM staging.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult brain treatment side effects for offered therapies with modality labels. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-006",
+   "review_id": "C03-R07",
+   "cancer": "Breast Cancer",
+   "slug": "breast-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult breast support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "This statistical series is female breast cancer. Male breast content needs separately labelled statistics.",
+    "current_review_boundary": "Signposting only. Coping alternate is brief reassurance. Next: approved source retrieval of practical symptom management.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; nearest coping alternate verified thin reassurance.",
+   "why_insufficient": "Nothing practical and substantive in retained set.",
+   "candidate_refs": [
+    "P-fb0df4e60909ed02b039-1 (d709bb8fd91b)",
+    "P-12ec1f14d791f3d9f4d7-2 (4eebde90b09b)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/breast/breast-cancer-survivorship",
+     "https://www.cancer.gov/types/breast/breast-cancer-during-pregnancy",
+     "https://www.nhs.uk/conditions/breast-cancer-in-women/help-and-support-for-breast-cancer-in-women/",
+     "https://www.nhs.uk/conditions/breast-cancer-in-men/help-and-support-for-breast-cancer-in-men/"
+    ],
+    "route_scope": "Education may include men and children; reviewed GCO breast statistics are female. Do not apply a female series to all breast cancer.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult breast symptom or treatment effect support or coping needs. Still open if signposting, trial pointer, or brief reassurance alone.",
+   "labels_required": [
+    "adult",
+    "breast scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-007",
+   "review_id": "C04-R07",
+   "cancer": "Cervical Cancer",
+   "slug": "cervical-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What cervical physical symptom management text exists beyond the recorded coping companions?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Separate cervical from corpus uterine and vaginal cancers.",
+    "current_review_boundary": "Signposting only. Fertility, sexual, stigma, financial subsections exist unreviewed and could be queued, but the intro alone is thin. Next: retrieval or subsection review.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Four narrow coping companions recorded (fertility, sexual, stigma, financial); intro thin.",
+   "why_insufficient": "Coping needs covered narrowly; physical symptom management absent.",
+   "candidate_refs": [
+    "P-995c228b5aa690f5c39a-1 (b8f991710d2b)",
+    "P-7182732a44576ebf76af-2 (df294285dde2)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/cervical/coping",
+     "https://www.nhs.uk/conditions/cervical-cancer/help-and-support/"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult cervical physical symptom or treatment effect management. Narrow coping companions already recorded. Still open if signposting or trial pointer alone.",
+   "labels_required": [
+    "adult",
+    "cervical scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-008",
+   "review_id": "C04-R08",
+   "cancer": "Cervical Cancer",
+   "slug": "cervical-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult cervical treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Separate cervical from corpus uterine and vaginal cancers.",
+    "current_review_boundary": "Sole entry is childhood. No adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Sole entry is childhood cervical and vaginal late effects.",
+   "why_insufficient": "No adult evidence.",
+   "candidate_refs": [
+    "P-a4dd4aa09a5e4f42fe1f-17 (e68dea531f6f)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/treatment/side-effects",
+     "https://www.cancer.gov/types/cervical/childhood-cervical-vaginal-cancer"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult cervical treatment side effects with modality labels. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-009",
+   "review_id": "C05-R07",
+   "cancer": "Colorectal Cancer",
+   "slug": "colorectal-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult colorectal support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "GLOBOCAN 2024 paper combines colon, rectum and anus. Do not present C18-C21 as colon/rectum-only data. Keep anal cancer as a distinct clinical entity.",
+    "current_review_boundary": "Direct label gap item. Clinical trial pointer is not patient care. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Direct label gap; proposed passage is a clinical trial pointer; only childhood coping besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-9f6880ab1d564e69de0c-20 (c08489ac0f28)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Colon and rectal educational sources are distinct. GCO C18-C21 includes anus; these pages do not supply anal-cancer treatment coverage.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult colorectal symptom or treatment effect support or coping needs, keeping anal entity distinct. Still open if trial pointer or signposting alone.",
+   "labels_required": [
+    "adult",
+    "colorectal scope, anal distinct",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-010",
+   "review_id": "C05-R08",
+   "cancer": "Colorectal Cancer",
+   "slug": "colorectal-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult colorectal treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "GLOBOCAN 2024 paper combines colon, rectum and anus. Do not present C18-C21 as colon/rectum-only data. Keep anal cancer as a distinct clinical entity.",
+    "current_review_boundary": "No substantive adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Childhood substantive; adult colon and rectal alternates are pointers.",
+   "why_insufficient": "No substantive adult evidence.",
+   "candidate_refs": [
+    "P-bf0265e47b96f6724db5-24 (40dc2a12a1f3)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq",
+     "https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
+     "https://www.cancer.gov/types/colorectal/patient/child-colorectal-treatment-pdq"
+    ],
+    "route_scope": "Colon and rectal educational sources are distinct. GCO C18-C21 includes anus; these pages do not supply anal-cancer treatment coverage.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult colorectal treatment side effects with modality labels. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-011",
+   "review_id": "C06-R07",
+   "cancer": "Hodgkin lymphoma",
+   "slug": "hodgkin-lymphoma",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult Hodgkin support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "RARECARE/SEER lists classical and nodular lymphocyte-predominance forms. Preserve current nomenclature and histology.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; only childhood coping besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-7b9c33ea454bfc0f225c-1 (f799a1fe814b)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/hodgkin-lymphoma/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult Hodgkin symptom or treatment effect support or coping needs. Still open if signposting or trial pointer alone.",
+   "labels_required": [
+    "adult",
+    "Hodgkin scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-012",
+   "review_id": "C07-R07",
+   "cancer": "Kidney cancer",
+   "slug": "kidney-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult kidney support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Paper includes renal pelvis but annex/table says C64. Resolve scope before using the series for RCC-only claims.",
+    "current_review_boundary": "Direct label gap item. Trial pointer, childhood framed. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Direct label gap; proposed passage is a childhood framed trial pointer.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-aa72bfed82291a8f4d2d-21 (7a2208104811)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/kidney/patient/wilms-treatment-pdq"
+    ],
+    "route_scope": "Renal cell educational material is C64-compatible but not all kidney histologies. Renal pelvis/ureter excluded from this map; childhood Wilms material is separately labelled.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult kidney (RCC compatible) symptom or treatment effect support or coping needs. Still open if childhood framed or trial pointer alone.",
+   "labels_required": [
+    "adult",
+    "kidney scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-013",
+   "review_id": "C07-R08",
+   "cancer": "Kidney cancer",
+   "slug": "kidney-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult kidney treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Paper includes renal pelvis but annex/table says C64. Resolve scope before using the series for RCC-only claims.",
+    "current_review_boundary": "Substantive but childhood only. No adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Wilms substantive childhood; adult RCC alternate is a pointer.",
+   "why_insufficient": "No substantive adult evidence.",
+   "candidate_refs": [
+    "P-aa72bfed82291a8f4d2d-30 (a05f860a6b0d)",
+    "P-3f94222f5d8c27afcbc2-18 (pointer)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+     "https://www.cancer.gov/types/kidney/patient/wilms-treatment-pdq",
+     "https://www.cancer.gov/types/kidney/patient/childhood-kidney-cancer"
+    ],
+    "route_scope": "Renal cell educational material is C64-compatible but not all kidney histologies. Renal pelvis/ureter excluded from this map; childhood Wilms material is separately labelled.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult kidney treatment side effects with modality labels. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-014",
+   "review_id": "C08-R07",
+   "cancer": "Leukaemia",
+   "slug": "leukaemia",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult leukaemia support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Retain ALL/AML/CLL/CML and age-specific distinctions; no blended treatment or survival claims.",
+    "current_review_boundary": "Selected is ALL signposting. Nearest practical alternate is childhood AML (transfusion, antifungal, leukapheresis). Adult general gap remains.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected ALL signposting; nearest practical alternate is childhood AML supportive care.",
+   "why_insufficient": "No practical adult evidence; childhood AML not transferable.",
+   "candidate_refs": [
+    "P-9ab1f2317b837fc428ca-1 (58e1ae680538)",
+    "P-75c987b666710f933145-24 (fc94c0cfad77)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/leukemia/patient/adult-aml-treatment-pdq",
+     "https://www.cancer.gov/types/leukemia/patient/child-aml-treatment-pdq",
+     "https://www.nhs.uk/conditions/acute-lymphoblastic-leukaemia/help-and-support/",
+     "https://www.nhs.uk/conditions/chronic-myeloid-leukaemia/help-and-support/"
+    ],
+    "route_scope": "ALL, AML, CLL, CML and hairy cell pages are subtype routes; adult and child pages differ. No universal stage I-IV schema.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult leukaemia support within stated subtype boundaries (ALL, AML, CLL, CML), without blended claims. Still open if signposting or childhood only.",
+   "labels_required": [
+    "adult",
+    "subtype per passage",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-015",
+   "review_id": "C09-R07",
+   "cancer": "Lip and oral cavity cancer",
+   "slug": "lip-oral-cavity-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult lip oral support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Mouth/head-and-neck aliases require disambiguation; do not include pharyngeal or major salivary-gland totals.",
+    "current_review_boundary": "Direct label gap item. Trial pointer is not patient care. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Direct label gap; proposed passage is a trial pointer; only childhood coping besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-687f3d03396cb96a3991-17 (df89c78c35ab)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult lip and oral cavity symptom or treatment effect support or coping needs, pharynx and salivary excluded. Still open if trial pointer alone.",
+   "labels_required": [
+    "adult",
+    "lip oral scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-016",
+   "review_id": "C09-R08",
+   "cancer": "Lip and oral cavity cancer",
+   "slug": "lip-oral-cavity-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult lip oral treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Mouth/head-and-neck aliases require disambiguation; do not include pharyngeal or major salivary-gland totals.",
+    "current_review_boundary": "Direct label gap item. Treatment planning mention only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Direct label gap; proposed passage is a treatment planning mention; no side effects entries exist.",
+   "why_insufficient": "No side effects evidence at all.",
+   "candidate_refs": [
+    "P-687f3d03396cb96a3991-12 (9f12200d190f)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/treatment/side-effects"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult lip oral treatment side effects with modality labels. Still open if planning mention only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-017",
+   "review_id": "C10-R07",
+   "cancer": "Liver cancer",
+   "slug": "liver-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult liver support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Source includes intrahepatic bile duct cancers. Do not label the total as hepatocellular carcinoma alone; exclude liver metastases.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; charity blocks only besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-e84e926f0102184e7d0e-1 (d9c06ecca686)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/liver-cancer/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. C22 statistical group includes intrahepatic bile ducts. Liver and bile-duct educational routes must stay separate; exclude extrahepatic bile-duct material from C22-derived scope.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult liver symptom or treatment effect support or coping needs, HCC and bile duct context kept distinct. Still open if signposting alone.",
+   "labels_required": [
+    "adult",
+    "liver scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-018",
+   "review_id": "C10-R08",
+   "cancer": "Liver cancer",
+   "slug": "liver-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult liver treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Source includes intrahepatic bile duct cancers. Do not label the total as hepatocellular carcinoma alone; exclude liver metastases.",
+    "current_review_boundary": "Direct label gap item. Radiation explainer that only points to a side effects page. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Direct label gap; proposed passage is a radiation explainer pointing to a side effects page; no side effects entries exist.",
+   "why_insufficient": "No side effects evidence at all.",
+   "candidate_refs": [
+    "P-822fa403eb449a5e2fb1-9 (e897804bb7db)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/treatment/side-effects"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. C22 statistical group includes intrahepatic bile ducts. Liver and bile-duct educational routes must stay separate; exclude extrahepatic bile-duct material from C22-derived scope.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult liver treatment side effects with modality labels. Still open if explainer that only points elsewhere.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-019",
+   "review_id": "C11-R07",
+   "cancer": "Lung Cancer",
+   "slug": "lung-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult lung support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Aggregate lung, trachea and bronchus series; retain NSCLC/SCLC distinctions in educational records.",
+    "current_review_boundary": "Direct label gap item. Stage IIIA treatment list is not supportive care. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Direct label gap; proposed passage is the stage IIIA treatment list; only childhood coping besides.",
+   "why_insufficient": "Treatment list is not supportive care; no practical adult evidence.",
+   "candidate_refs": [
+    "P-b7ed15f93d44e0698db5-32 (23116e1d40fe)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/lung/patient/child-pleuropulmonary-blastoma-treatment-pdq"
+    ],
+    "route_scope": "Separate NSCLC, SCLC and childhood histologies; C33-C34 statistics are a broader source group.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult lung symptom or treatment effect support or coping needs, NSCLC and SCLC kept distinct. Still open if treatment list or signposting alone.",
+   "labels_required": [
+    "adult",
+    "NSCLC versus SCLC",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-020",
+   "review_id": "C11-R08",
+   "cancer": "Lung Cancer",
+   "slug": "lung-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult lung treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Aggregate lung, trachea and bronchus series; retain NSCLC/SCLC distinctions in educational records.",
+    "current_review_boundary": "No substantive adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Childhood PPB substantive; adult SCLC and NSCLC alternates are pointers.",
+   "why_insufficient": "No substantive adult evidence.",
+   "candidate_refs": [
+    "P-b41542eaf3aad19fb5a8-21 (c7f303c8d763)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/lung/patient/child-pleuropulmonary-blastoma-treatment-pdq",
+     "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
+     "https://www.cancer.gov/types/lung/patient/small-cell-lung-treatment-pdq",
+     "https://www.cancer.gov/types/lung/patient/child-tracheobronchial-treatment-pdq"
+    ],
+    "route_scope": "Separate NSCLC, SCLC and childhood histologies; C33-C34 statistics are a broader source group.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult lung treatment side effects with modality labels. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-021",
+   "review_id": "C12-R07",
+   "cancer": "Melanoma of skin",
+   "slug": "melanoma-of-skin",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult melanoma support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Exclude ocular and mucosal melanoma from the C43 statistical series.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; charity blocks only besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-51fb2062889a9e2f21ab-1 (6ba55d1611af)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/melanoma-skin-cancer/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Use cutaneous melanoma material; skin prevention/screening pages are shared-site context, not ocular or mucosal melanoma.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult melanoma symptom or treatment effect support or coping needs, cutaneous scope. Still open if signposting alone.",
+   "labels_required": [
+    "adult",
+    "cutaneous melanoma",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-022",
+   "review_id": "C12-R08",
+   "cancer": "Melanoma of skin",
+   "slug": "melanoma-of-skin",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult melanoma treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Exclude ocular and mucosal melanoma from the C43 statistical series.",
+    "current_review_boundary": "Pointer only. No substantive evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected pointer; other entry is a childhood pointer.",
+   "why_insufficient": "No substantive evidence at all.",
+   "candidate_refs": [
+    "P-6a4e243642f51d41324b-25 (71a12d961278)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+     "https://www.cancer.gov/types/skin/patient/child-melanoma-treatment-pdq"
+    ],
+    "route_scope": "Use cutaneous melanoma material; skin prevention/screening pages are shared-site context, not ocular or mucosal melanoma.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult melanoma treatment side effects with modality labels. Still open if pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-023",
+   "review_id": "C13-R07",
+   "cancer": "Malignant mesothelioma",
+   "slug": "mesothelioma",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult mesothelioma support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Aggregate includes mesothelioma at multiple sites; do not call the full total pleural mesothelioma.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; charity blocks only besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-01976481dc06725dab40-1 (dc7d4e8cbac4)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/mesothelioma/help-and-support-for-mesothelioma/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult mesothelioma symptom or treatment effect support or coping needs, multi site scope kept honest. Still open if signposting alone.",
+   "labels_required": [
+    "adult",
+    "mesothelioma scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-024",
+   "review_id": "C13-R08",
+   "cancer": "Malignant mesothelioma",
+   "slug": "mesothelioma",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult mesothelioma treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Aggregate includes mesothelioma at multiple sites; do not call the full total pleural mesothelioma.",
+    "current_review_boundary": "No substantive adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Childhood substantive; adult alternate is a pointer.",
+   "why_insufficient": "No substantive adult evidence.",
+   "candidate_refs": [
+    "P-33ec7da3fe2dd9706bec-17 (227ec237a2e5)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/mesothelioma/treatment",
+     "https://www.cancer.gov/types/mesothelioma/childhood"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "Prior specified NCI-authored text use approval retained; extraction and category checks pending; exclude assets/third-party content",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult mesothelioma treatment side effects with modality labels. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-025",
+   "review_id": "C14-R07",
+   "cancer": "Non-Hodgkin lymphoma",
+   "slug": "non-hodgkin-lymphoma",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult NHL support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Family-level entry; individual lymphoma subtypes may be rare. Exact coding conflict must be resolved before statistics ingestion.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; charity blocks only besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-33ab0f8ce17793fd183b-1 (38f46c0c6911)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Adult and childhood NHL pages retain subtype scope; educational classification does not reconcile GCO C88/C96 statistical conflict.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult NHL symptom or treatment effect support or coping needs. Still open if signposting alone.",
+   "labels_required": [
+    "adult",
+    "NHL scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-026",
+   "review_id": "C15-R08",
+   "cancer": "Non-melanoma skin cancer",
+   "slug": "non-melanoma-skin-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult NMSC treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Incidence excludes basal cell carcinoma; mortality includes all NMSC under the annex. It is not a total for every non-melanoma skin cancer.",
+    "current_review_boundary": "Pointer only. No substantive evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Sole entry is a pointer.",
+   "why_insufficient": "No substantive evidence at all.",
+   "candidate_refs": [
+    "P-b6d090659564a8c3e1b2-32 (d22179bbebf8)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq"
+    ],
+    "route_scope": "Skin summary includes basal cell carcinoma and actinic keratosis. Precancer is not invasive cancer; educational BCC coverage is broader than GCO incidence, which excludes BCC.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult NMSC treatment side effects with modality labels. Still open if pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-027",
+   "review_id": "C16-R07",
+   "cancer": "Oesophageal cancer",
+   "slug": "oesophageal-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult oesophageal support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Keep squamous and adenocarcinoma evidence labelled.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; only childhood coping besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-edb557140814fe192220-1 (5dad245acc74)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/oesophageal-cancer/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult oesophageal symptom or treatment effect support or coping needs, SCC and adeno kept labelled. Still open if signposting alone.",
+   "labels_required": [
+    "adult",
+    "SCC versus adeno",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-028",
+   "review_id": "C16-R08",
+   "cancer": "Oesophageal cancer",
+   "slug": "oesophageal-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult oesophageal treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Keep squamous and adenocarcinoma evidence labelled.",
+    "current_review_boundary": "No substantive adult treatment side effects evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Childhood substantive; adult alternate is a pointer; screening effects entry refused as wrong topic.",
+   "why_insufficient": "No substantive adult treatment evidence.",
+   "candidate_refs": [
+    "P-f8d982e2c689357d4f68-18 (e71251a8d31d)",
+    "P-81b756211cdd3bdb466d-11 (screening scope, refused)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/esophageal/screening",
+     "https://www.cancer.gov/types/esophageal/treatment",
+     "https://www.cancer.gov/types/esophageal/childhood"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult oesophageal treatment side effects with modality labels. Screening adverse effects do not qualify. Still open if childhood only, pointer only, or screening scope.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-029",
+   "review_id": "C17-R07",
+   "cancer": "Ovarian cancer",
+   "slug": "ovarian-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult ovarian support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Do not silently combine fallopian-tube or primary peritoneal cancer statistics.",
+    "current_review_boundary": "The R01 example. Signposting only under the practical standard the owner confirmed. Next: approved source retrieval. Nine withheld records exist as a review queue, not evidence.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting (the R01 example); charity blocks plus childhood coping only. Nine withheld records are a review queue, not evidence.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-fc81a259136f73fdd56b-1 (fba90a48c7f6)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/ovarian-cancer/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Epithelial summary includes fallopian tube and primary peritoneal cancers beyond C56; extract ovarian sections only. Germ cell and childhood pages retain subtype/age labels; borderline tumours excluded.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult ovarian symptom or treatment effect support or coping needs, epithelial scope per boundary. Still open if signposting or trial pointer alone.",
+   "labels_required": [
+    "adult",
+    "ovarian scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-030",
+   "review_id": "C17-R08",
+   "cancer": "Ovarian cancer",
+   "slug": "ovarian-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult ovarian treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Do not silently combine fallopian-tube or primary peritoneal cancer statistics.",
+    "current_review_boundary": "No substantive adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Childhood substantive; adult epithelial and germ cell alternates are pointers.",
+   "why_insufficient": "No substantive adult evidence.",
+   "candidate_refs": [
+    "P-a37b69275befa3529395-31 (6b398fbb5b3d)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/ovarian/patient/ovarian-epithelial-treatment-pdq",
+     "https://www.cancer.gov/types/ovarian/patient/ovarian-germ-cell-treatment-pdq",
+     "https://www.cancer.gov/types/ovarian/patient/child-ovarian-treatment-pdq"
+    ],
+    "route_scope": "Epithelial summary includes fallopian tube and primary peritoneal cancers beyond C56; extract ovarian sections only. Germ cell and childhood pages retain subtype/age labels; borderline tumours excluded.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult ovarian treatment side effects with modality labels. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-031",
+   "review_id": "C19-R04",
+   "cancer": "Penile cancer",
+   "slug": "penile-cancer",
+   "topic": "Diagnosis",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-DX-CORE",
+   "priority": "P1a",
+   "remaining_question": "What adult penile diagnostic test text closes this cell?",
+   "scope": {
+    "requested_evidence": "An adult diagnostic pathway with actual examinations/tests and tissue or other confirmation steps where the authoritative source describes them. A second-opinion paragraph alone does not close this gap.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Rarity evidence concerns epithelial tumours; preserve histology instead of treating all genital malignancies as one condition.",
+    "current_review_boundary": "Second opinion only. No diagnostic test evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Sole diagnosis entry is a second opinion paragraph; no alternate exists.",
+   "why_insufficient": "No diagnostic test evidence at all.",
+   "candidate_refs": [
+    "P-459a38d4b44315a78caf-2 (169e42ff9889)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/penile/diagnosis-prognosis"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must walk the adult penile diagnostic path: exams, biopsy, confirmation as the source describes them. Still open if second opinion paragraph alone.",
+   "labels_required": [
+    "adult",
+    "penile scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-032",
+   "review_id": "C19-R06",
+   "cancer": "Penile cancer",
+   "slug": "penile-cancer",
+   "topic": "Treatment",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-TX-CORE",
+   "priority": "P1a",
+   "remaining_question": "What adult penile treatment text names real modalities?",
+   "scope": {
+    "requested_evidence": "A substantive adult treatment explanation for the named cancer and relevant subtypes/settings, identifying treatment approaches and their boundaries. Do not substitute a metastatic secondary-cancer passage or generic planning boilerplate.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Rarity evidence concerns epithelial tumours; preserve histology instead of treating all genital malignancies as one condition.",
+    "current_review_boundary": "Generic planning; names no treatment types. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected generic planning names no types; only palliative and creams entries exist.",
+   "why_insufficient": "No substantive treatment evidence.",
+   "candidate_refs": [
+    "P-f683ebd3ee16a6c0fd22-1 (a02618cb7608)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/penile/treatment",
+     "https://www.nhs.uk/conditions/penile-cancer/treatment/"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "Prior specified NCI-authored text use approval retained; extraction and category checks pending; exclude assets/third-party content",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must name and explain adult penile treatment approaches with boundaries. Still open if planning boilerplate without types.",
+   "labels_required": [
+    "adult",
+    "penile scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-033",
+   "review_id": "C19-R07",
+   "cancer": "Penile cancer",
+   "slug": "penile-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult penile support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Rarity evidence concerns epithelial tumours; preserve histology instead of treating all genital malignancies as one condition.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; charity blocks only besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-4d9b05474680bc54cd38-1 (fe80aba582d5)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/penile-cancer/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult penile symptom or treatment effect support or coping needs. Still open if signposting alone.",
+   "labels_required": [
+    "adult",
+    "penile scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-034",
+   "review_id": "C19-R08",
+   "cancer": "Penile cancer",
+   "slug": "penile-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult penile treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Rarity evidence concerns epithelial tumours; preserve histology instead of treating all genital malignancies as one condition.",
+    "current_review_boundary": "Pointer only. No substantive evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Sole entry is a pointer.",
+   "why_insufficient": "No substantive evidence at all.",
+   "candidate_refs": [
+    "P-f683ebd3ee16a6c0fd22-7 (3aa801de2cd7)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/penile/treatment"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "Prior specified NCI-authored text use approval retained; extraction and category checks pending; exclude assets/third-party content",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult penile treatment side effects with modality labels. Still open if pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-035",
+   "review_id": "C20-R07",
+   "cancer": "Prostate Cancer",
+   "slug": "prostate-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult prostate support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Primary prostate cancer; keep rare histologies separate.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; charity blocks only besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-edc9798ca647c653aa47-1 (0188d6db6b3d)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/prostate-cancer/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult prostate symptom or treatment effect support or coping needs. Still open if signposting alone.",
+   "labels_required": [
+    "adult",
+    "prostate scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-036",
+   "review_id": "C21-R07",
+   "cancer": "Major salivary gland cancer",
+   "slug": "salivary-gland-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult salivary support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "GCO covers major salivary glands. Minor salivary-gland tumours map to other sites; RARECARE epithelial groups are morphology-specific.",
+    "current_review_boundary": "Direct label gap item. Childhood trial pointer. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Direct label gap; proposed passage is a childhood trial pointer; only childhood coping besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-668864d19eeed5a95022-10 (61af4a260315)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. GCO C07-C08 is major salivary glands. NCI pages also cover minor glands; select major-gland sections for direct statistical alignment.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult salivary symptom or treatment effect support or coping needs, major gland scope. Still open if childhood framed or trial pointer alone.",
+   "labels_required": [
+    "adult",
+    "major salivary scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-037",
+   "review_id": "C21-R08",
+   "cancer": "Major salivary gland cancer",
+   "slug": "salivary-gland-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult salivary treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "GCO covers major salivary glands. Minor salivary-gland tumours map to other sites; RARECARE epithelial groups are morphology-specific.",
+    "current_review_boundary": "Substantive but childhood only. No adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Childhood substantive; adult alternate is a pointer.",
+   "why_insufficient": "No substantive adult evidence.",
+   "candidate_refs": [
+    "P-668864d19eeed5a95022-12 (551c4bd47045)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/head-and-neck/patient/adult/salivary-gland-treatment-pdq",
+     "https://www.cancer.gov/types/head-and-neck/patient/child/salivary-gland-treatment-pdq"
+    ],
+    "route_scope": "GCO C07-C08 is major salivary glands. NCI pages also cover minor glands; select major-gland sections for direct statistical alignment.",
+    "route_rights_note": "Prior specified NCI-authored text use approval retained; extraction and category checks pending; exclude assets/third-party content",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult salivary treatment side effects with modality labels. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-038",
+   "review_id": "C22-R08",
+   "cancer": "Stomach cancer",
+   "slug": "stomach-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult stomach treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Retain gastric site and subtype context.",
+    "current_review_boundary": "No adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Sole entry is childhood.",
+   "why_insufficient": "No adult evidence.",
+   "candidate_refs": [
+    "P-5b68297e457797534d0f-15 (325ed36cf14e)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/treatment/side-effects",
+     "https://www.cancer.gov/types/stomach/childhood"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult stomach treatment side effects with modality labels. Still open if childhood only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-039",
+   "review_id": "C23-R08",
+   "cancer": "Thyroid cancer",
+   "slug": "thyroid-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult thyroid treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Do not generalize across differentiated, medullary and anaplastic disease.",
+    "current_review_boundary": "No substantive adult evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Childhood substantive; adult alternate is a pointer.",
+   "why_insufficient": "No substantive adult evidence.",
+   "candidate_refs": [
+    "P-2f0263d25605076d3a08-26 (d7cf72969541)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+     "https://www.cancer.gov/types/thyroid/patient/child-thyroid-treatment-pdq"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult thyroid treatment side effects with modality labels, subtype boundaries kept. Still open if childhood only or pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-040",
+   "review_id": "C24-R07",
+   "cancer": "Uterine corpus cancer",
+   "slug": "uterine-corpus-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult uterine support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Endometrial cancer is not an exact synonym for every corpus cancer; retain sarcoma and histology distinctions.",
+    "current_review_boundary": "Direct label gap item. Trial pointer. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Direct label gap; trial pointer; no supportive or coping entries exist at all.",
+   "why_insufficient": "No supportive evidence at all.",
+   "candidate_refs": [
+    "P-9d3bd2109ae2c704248f-7 (8a9d4312af87)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Endometrial and uterine sarcoma pages are distinct routes; no single endometrial profile represents all C54 disease.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult uterine support needs, endometrial and sarcoma kept distinct. Still open if trial pointer alone.",
+   "labels_required": [
+    "adult",
+    "corpus scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-041",
+   "review_id": "C24-R08",
+   "cancer": "Uterine corpus cancer",
+   "slug": "uterine-corpus-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult uterine treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Endometrial cancer is not an exact synonym for every corpus cancer; retain sarcoma and histology distinctions.",
+    "current_review_boundary": "No treatment side effects evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected and sarcoma alternate are pointers; screening effects entry refused as wrong topic.",
+   "why_insufficient": "No treatment side effects evidence.",
+   "candidate_refs": [
+    "P-9d3bd2109ae2c704248f-8 (ad8437175b9e)",
+    "P-344009f9656dbdb3ea51-10 (screening scope, refused)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/uterine/endometrial/screening",
+     "https://www.cancer.gov/types/uterine/endometrial/treatment",
+     "https://www.cancer.gov/types/uterine/sarcoma/treatment"
+    ],
+    "route_scope": "Endometrial and uterine sarcoma pages are distinct routes; no single endometrial profile represents all C54 disease.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult uterine treatment side effects with modality labels. Screening adverse effects do not qualify. Still open if pointer only or screening scope.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-042",
+   "review_id": "C25-R07",
+   "cancer": "Vaginal cancer",
+   "slug": "vaginal-cancer",
+   "topic": "Supportive care",
+   "kind": "core",
+   "original_verdict": "Insufficient",
+   "group": "G-SUP-CORE",
+   "priority": "P2a",
+   "remaining_question": "What practical adult vaginal support text closes this cell?",
+   "scope": {
+    "requested_evidence": "Practical adult supportive-care material that explains symptom/treatment-effect support, coping or functional needs; not charity navigation, trial enrolment or a referral pointer alone. State any advanced-only, subtype, treatment or country limit.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Primary vaginal cancer is separate from cervix/vulva and secondary spread. RARECARE epithelial mapping must retain site and morphology.",
+    "current_review_boundary": "Signposting only. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Selected signposting; charity blocks only besides.",
+   "why_insufficient": "No practical adult evidence.",
+   "candidate_refs": [
+    "P-84757a172ef0c6900b1f-1 (d83f2714a744)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping",
+     "https://www.nhs.uk/conditions/vaginal-cancer/help-and-support/"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable adult vaginal symptom or treatment effect support or coping needs. Still open if signposting alone.",
+   "labels_required": [
+    "adult",
+    "vaginal scope",
+    "source country"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "RET-043",
+   "review_id": "C25-R08",
+   "cancer": "Vaginal cancer",
+   "slug": "vaginal-cancer",
+   "topic": "Side effects",
+   "kind": "core",
+   "original_verdict": "Not demonstrated",
+   "group": "G-FX-CORE",
+   "priority": "P3a",
+   "remaining_question": "What adult vaginal treatment side effects text exists?",
+   "scope": {
+    "requested_evidence": "Substantive adult treatment-side-effect explanation matched to the therapies/profile scope being offered. A complete concise explanation can qualify; a childhood passage, screening-test adverse effects or link-only text cannot. Distinguish acute and late effects and label treatment modality.",
+    "adult_scope": "Adult/general profile; childhood-only evidence does not qualify. Any paediatric source is separate and labelled.",
+    "cancer_and_subtype_scope": "Primary vaginal cancer is separate from cervix/vulva and secondary spread. RARECARE epithelial mapping must retain site and morphology.",
+    "current_review_boundary": "Pointer only. No substantive evidence. Next: approved source retrieval.",
+    "jurisdiction": "Retain actual source jurisdiction; do not turn UK/NZ/global context into universal local clinical policy."
+   },
+   "retained_evidence_reviewed": "Sole entry is a pointer.",
+   "why_insufficient": "No substantive evidence at all.",
+   "candidate_refs": [
+    "P-dae34a8a63c551912f77-21 (74f60557e7ea)"
+   ],
+   "approved_source_families": [
+    "US01 NCI patient information",
+    "US02 NCI PDQ where appropriate",
+    "US04 MedlinePlus own summaries",
+    "UK01 NHS unchanged eligible text route",
+    "NZ01 Te Aho o Te Kahu where relevant"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/vaginal/patient/vaginal-treatment-pdq"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "Prior specified NCI-authored text use approval retained; extraction and category checks pending; exclude assets/third-party content",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain adult vaginal treatment side effects with modality labels. Still open if pointer only.",
+   "labels_required": [
+    "adult",
+    "treatment modality",
+    "acute versus late"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-002",
+   "review_id": "C05-R06",
+   "cancer": "Colorectal Cancer",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What colon and broader rectal treatment text exists?",
+   "scope_needed": "Add colon treatment and the broader rectal settings missing from the accepted stage-IV/recurrent rectal passage.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Stage IV rectal accepted with limits; colon and rectal overviews verified as boilerplate.",
+   "why_insufficient": "No substantive broader treatment evidence.",
+   "candidate_refs": [
+    "P-cfb735fd736c8439924a-28 (e51f5a3a6c54c)",
+    "P-9f6880ab1d564e69de0c-14 (e0187f1e6d5f, boilerplate)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq",
+     "https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
+     "https://www.cancer.gov/types/colorectal/patient/colorectal-prevention-pdq",
+     "https://www.cancer.gov/types/colorectal/research",
+     "https://www.cancer.gov/types/colorectal/patient/child-colorectal-treatment-pdq",
+     "https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer"
+    ],
+    "route_scope": "Colon and rectal educational sources are distinct. GCO C18-C21 includes anus; these pages do not supply anal-cancer treatment coverage.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain colon treatment settings and broader rectal settings beyond stage IV and recurrent disease. Accepted stage IV rectal passage keeps its limit. Still open if boilerplate without types.",
+   "labels_required": [
+    "adult",
+    "colon versus rectal",
+    "stage per passage"
+   ],
+   "lead_restrictions": {
+    "https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer": "noncommercial-only; excluded from commercial use. Existing WHO noncommercial approval and commercial exclusion preserved; no new grant."
+   },
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-003",
+   "review_id": "C06-R08",
+   "cancer": "Hodgkin lymphoma",
+   "topic": "Side effects",
+   "kind": "breadth",
+   "original_verdict": "Accept",
+   "group": "G-FX-B",
+   "priority": "P3b",
+   "remaining_question": "What acute Hodgkin treatment effects text exists?",
+   "scope_needed": "Accepted adult late-effects text does not explain acute treatment effects; supplement if that is part of the offered side-effects scope.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Adult late effects accepted; no acute effects passage in retained set.",
+   "why_insufficient": "Acute scope absent.",
+   "candidate_refs": [
+    "P-d4e471f00889494c452f-18 (5b091ceffe04)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/lymphoma/patient/adult-hodgkin-treatment-pdq",
+     "https://www.cancer.gov/types/lymphoma/patient/child-hodgkin-treatment-pdq"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "Prior specified NCI-authored text use approval retained; extraction and category checks pending; exclude assets/third-party content",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain acute Hodgkin treatment effects for offered therapies. Late effects acceptance stands. Still open if late effects only or pointer only.",
+   "labels_required": [
+    "adult",
+    "acute effects",
+    "treatment modality"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-004",
+   "review_id": "C08-R03",
+   "cancer": "Leukaemia",
+   "topic": "Risk factors",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-RISK-B",
+   "priority": "P1b",
+   "remaining_question": "What general leukaemia risk text exists?",
+   "scope_needed": "Provide general leukaemia risk coverage or labelled subtype-specific sections beyond the accepted AML-only passage.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "AML risk accepted with limits; general alternate verified as a 210 char pointer.",
+   "why_insufficient": "No substantive general risk evidence.",
+   "candidate_refs": [
+    "P-4cb3c0e928c3197a5e87-4 (9f6886e44fee)",
+    "P-82829b194b8d4803d5e7-4 (4c22d3001ef2, thin)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/leukemia/patient/adult-all-treatment-pdq",
+     "https://www.cancer.gov/types/leukemia/patient/adult-aml-treatment-pdq",
+     "https://www.cancer.gov/types/leukemia/patient/child-all-treatment-pdq",
+     "https://www.cancer.gov/types/leukemia/patient/child-aml-treatment-pdq",
+     "https://medlineplus.gov/leukemia.html"
+    ],
+    "route_scope": "ALL, AML, CLL, CML and hairy cell pages are subtype routes; adult and child pages differ. No universal stage I-IV schema.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must list general leukaemia risk factors or labeled subtype sections beyond AML. AML passage keeps its limit. Still open if thin pointer alone.",
+   "labels_required": [
+    "adult",
+    "general or per subtype"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-007",
+   "review_id": "C09-R06",
+   "cancer": "Lip and oral cavity cancer",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What broader adult lip oral treatment text exists?",
+   "scope_needed": "Provide a broader adult lip/oral-cavity treatment overview beyond the accepted stage-I subsite passage.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Stage I by subsite accepted with limits; overview verified as boilerplate.",
+   "why_insufficient": "No broader treatment evidence.",
+   "candidate_refs": [
+    "P-687f3d03396cb96a3991-19 (77d90208e002)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/head-and-neck/patient/adult/lip-mouth-treatment-pdq",
+     "https://www.cancer.gov/types/head-and-neck/patient/child/oral-cavity-treatment-pdq",
+     "https://medlineplus.gov/oralcancer.html"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain broader adult lip oral treatment beyond stage I subsite detail. Stage I passage keeps its limit. Still open if boilerplate without types.",
+   "labels_required": [
+    "adult",
+    "setting per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-009",
+   "review_id": "C11-R06",
+   "cancer": "Lung Cancer",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What broader lung treatment text exists?",
+   "scope_needed": "Broader lung treatment coverage beyond stage-IIIA NSCLC; preserve NSCLC/SCLC and stage boundaries.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Stage IIIA NSCLC accepted with limits; overview verified as boilerplate.",
+   "why_insufficient": "No broader treatment evidence.",
+   "candidate_refs": [
+    "P-b7ed15f93d44e0698db5-32 (23116e1d40fe)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/lung/patient/child-pleuropulmonary-blastoma-treatment-pdq",
+     "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
+     "https://www.cancer.gov/types/lung/patient/small-cell-lung-treatment-pdq",
+     "https://www.cancer.gov/types/lung/research",
+     "https://www.cancer.gov/types/lung/patient/child-tracheobronchial-treatment-pdq",
+     "https://medlineplus.gov/lungcancer.html"
+    ],
+    "route_scope": "Separate NSCLC, SCLC and childhood histologies; C33-C34 statistics are a broader source group.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain broader lung treatment beyond stage IIIA NSCLC with NSCLC and SCLC boundaries kept. Stage IIIA passage keeps its limit. Still open if boilerplate without types.",
+   "labels_required": [
+    "adult",
+    "NSCLC versus SCLC",
+    "stage per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-010",
+   "review_id": "C12-R04",
+   "cancer": "Melanoma of skin",
+   "topic": "Diagnosis",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-DX-B",
+   "priority": "P1b",
+   "remaining_question": "What melanoma biopsy pathway text exists?",
+   "scope_needed": "Add the missing diagnostic confirmation/biopsy pathway; preserve the accepted skin-examination/dermoscopy/photo scope.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Exam, dermoscope, photo accepted with limits; sole entry, no alternate.",
+   "why_insufficient": "Biopsy pathway absent.",
+   "candidate_refs": [
+    "P-d44abd3a6c8a5dcff49d-5 (d489642d0d30)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+     "https://teaho.govt.nz/index.php/cancer-information/types-cancer/melanoma-cancer"
+    ],
+    "route_scope": "Use cutaneous melanoma material; skin prevention/screening pages are shared-site context, not ocular or mucosal melanoma.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must walk melanoma diagnostic confirmation including biopsy. Exam only passage keeps its limit. Still open if exam description alone.",
+   "labels_required": [
+    "adult",
+    "cutaneous melanoma"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-011",
+   "review_id": "C12-R06",
+   "cancer": "Melanoma of skin",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What broader melanoma treatment text exists?",
+   "scope_needed": "Broader melanoma treatment context beyond unresectable stage III, stage IV and recurrence.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Advanced settings accepted with limits; overview verified as boilerplate.",
+   "why_insufficient": "No broader treatment evidence.",
+   "candidate_refs": [
+    "P-6a4e243642f51d41324b-31 (5dfca9bfab6b)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+     "https://www.cancer.gov/types/skin/patient/skin-prevention-pdq",
+     "https://www.cancer.gov/types/skin/patient/child-melanoma-treatment-pdq",
+     "https://teaho.govt.nz/index.php/cancer-information/types-cancer/melanoma-cancer",
+     "https://www.nhs.uk/conditions/melanoma-skin-cancer/treatment/"
+    ],
+    "route_scope": "Use cutaneous melanoma material; skin prevention/screening pages are shared-site context, not ocular or mucosal melanoma.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain broader melanoma treatment beyond unresectable stage III, stage IV, and recurrence. Advanced passage keeps its limit. Still open if boilerplate without types.",
+   "labels_required": [
+    "adult",
+    "stage per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-012",
+   "review_id": "C13-R04",
+   "cancer": "Malignant mesothelioma",
+   "topic": "Diagnosis",
+   "kind": "breadth",
+   "original_verdict": "Insufficient",
+   "group": "G-DX-B",
+   "priority": "P1b",
+   "remaining_question": "What mesothelioma diagnostic modality text exists?",
+   "scope_needed": "The proposed diagnosis swap is intro-level; supplement modality detail if required for the offered diagnostic scope.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Intro workup confirmed with limits; further modality text unverified in retained set.",
+   "why_insufficient": "Modality detail absent.",
+   "candidate_refs": [
+    "P-e6ad0500ae3a5978cc90-1 (2a75858d541b)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/mesothelioma/diagnosis-prognosis",
+     "https://www.cancer.gov/types/mesothelioma/childhood"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must name mesothelioma diagnostic test modalities beyond the intro workup. Intro passage keeps its limit. Still open if second opinion or intro paragraph alone.",
+   "labels_required": [
+    "adult",
+    "mesothelioma scope"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-013",
+   "review_id": "C14-R06",
+   "cancer": "Non-Hodgkin lymphoma",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What aggressive NHL treatment text exists?",
+   "scope_needed": "Aggressive NHL treatment is outside the accepted indolent-only passage; retain subtype distinctions.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Indolent NHL accepted with limits; 61 direct candidates exist unreviewed as leads only.",
+   "why_insufficient": "Aggressive scope absent from reviewed evidence.",
+   "candidate_refs": [
+    "P-4c31ab90ac8edff8f1bf-31 (1e8a3b2c22a5)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/lymphoma/patient/adult-nhl-treatment-pdq",
+     "https://www.cancer.gov/types/lymphoma/patient/aids-related-treatment-pdq",
+     "https://www.cancer.gov/types/lymphoma/patient/mycosis-fungoides-treatment-pdq",
+     "https://www.cancer.gov/types/lymphoma/patient/child-nhl-treatment-pdq",
+     "https://teaho.govt.nz/index.php/cancer-information/types-cancer/lymphoma",
+     "https://www.nhs.uk/conditions/non-hodgkin-lymphoma/treatment/"
+    ],
+    "route_scope": "Adult and childhood NHL pages retain subtype scope; educational classification does not reconcile GCO C88/C96 statistical conflict.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain aggressive NHL treatment with subtype distinctions kept. Indolent passage keeps its limit. Still open if indolent only.",
+   "labels_required": [
+    "adult",
+    "aggressive versus indolent"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-014",
+   "review_id": "C15-R04",
+   "cancer": "Non-melanoma skin cancer",
+   "topic": "Diagnosis",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-DX-B",
+   "priority": "P1b",
+   "remaining_question": "What NMSC biopsy pathway text exists?",
+   "scope_needed": "Add a genuine diagnostic test/biopsy pathway; preserve acceptance of the SCC appearance description only for that limited content, not full diagnosis.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "SCC appearance accepted with narrow limits; all three entries share the staging context pattern.",
+   "why_insufficient": "Test and biopsy pathway absent.",
+   "candidate_refs": [
+    "P-b6d090659564a8c3e1b2-20 (2ff14088e7b9)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq"
+    ],
+    "route_scope": "Skin summary includes basal cell carcinoma and actinic keratosis. Precancer is not invasive cancer; educational BCC coverage is broader than GCO incidence, which excludes BCC.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must walk NMSC diagnostic confirmation including biopsy. SCC appearance passage keeps its narrow limit. Still open if lesion description alone.",
+   "labels_required": [
+    "adult",
+    "NMSC scope"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-015",
+   "review_id": "C15-R06",
+   "cancer": "Non-melanoma skin cancer",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What SCC treatment text exists?",
+   "scope_needed": "SCC treatment is missing from the accepted BCC-only passage.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "BCC local, metastatic, and recurrent accepted with limits.",
+   "why_insufficient": "SCC scope absent.",
+   "candidate_refs": [
+    "P-b6d090659564a8c3e1b2-36 (b7551ab33383)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/skin/patient/skin-treatment-pdq",
+     "https://www.cancer.gov/types/skin/patient/skin-prevention-pdq",
+     "https://www.cancer.gov/types/skin/patient/child-skin-treatment-pdq",
+     "https://www.nhs.uk/conditions/non-melanoma-skin-cancer/treatment/"
+    ],
+    "route_scope": "Skin summary includes basal cell carcinoma and actinic keratosis. Precancer is not invasive cancer; educational BCC coverage is broader than GCO incidence, which excludes BCC.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain SCC treatment. BCC passage keeps its limit. Still open if BCC only.",
+   "labels_required": [
+    "adult",
+    "SCC scope"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-016",
+   "review_id": "C15-R07",
+   "cancer": "Non-melanoma skin cancer",
+   "topic": "Supportive care",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-SUP-B",
+   "priority": "P2b",
+   "remaining_question": "What disease specific NMSC support text exists?",
+   "scope_needed": "The accepted passage is general palliative context; disease-specific supportive coverage remains open and must not be counted as newly demonstrated.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "General palliative context accepted with explicit general only label.",
+   "why_insufficient": "Disease specific care not demonstrated.",
+   "candidate_refs": [
+    "P-7240edfc372997bfc357-3 (4b7012a55aff)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Skin summary includes basal cell carcinoma and actinic keratosis. Precancer is not invasive cancer; educational BCC coverage is broader than GCO incidence, which excludes BCC.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable disease specific NMSC support needs. General palliative acceptance stands separately. Still open if general context or signposting alone.",
+   "labels_required": [
+    "adult",
+    "NMSC specific"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-018",
+   "review_id": "C20-R08",
+   "cancer": "Prostate Cancer",
+   "topic": "Side effects",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-FX-B",
+   "priority": "P3b",
+   "remaining_question": "What non hormone prostate treatment effects text exists?",
+   "scope_needed": "Preserve hormone-therapy effects and the reviewed pair; other treatment effects remain outside that limit if the broader profile promises them.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Hormone list plus management pair preserved; other modalities not in retained set.",
+   "why_insufficient": "Non hormone modality effects absent.",
+   "candidate_refs": [
+    "P-29c573bcdb6b20f1cb04-8 (88c520b79d03)",
+    "P-29c573bcdb6b20f1cb04-9 (26203eecc2c5)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq",
+     "https://www.cancer.gov/types/prostate/prostate-hormone-therapy-fact-sheet",
+     "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain prostate treatment effects beyond hormone therapy for offered modalities. Hormone pair keeps its limit. Still open if hormone scope only.",
+   "labels_required": [
+    "adult",
+    "modality per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-019",
+   "review_id": "C21-R06",
+   "cancer": "Major salivary gland cancer",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What broader salivary treatment text exists?",
+   "scope_needed": "Broader adult major-salivary treatment overview beyond the accepted stage-III low/high-grade setting.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Stage III accepted with limits; overview verified as boilerplate.",
+   "why_insufficient": "No broader treatment evidence.",
+   "candidate_refs": [
+    "P-eef3371704c3db0b252d-28 (893684491a57)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/head-and-neck/patient/adult/salivary-gland-treatment-pdq",
+     "https://www.cancer.gov/types/head-and-neck/patient/child/salivary-gland-treatment-pdq"
+    ],
+    "route_scope": "GCO C07-C08 is major salivary glands. NCI pages also cover minor glands; select major-gland sections for direct statistical alignment.",
+    "route_rights_note": "Prior specified NCI-authored text use approval retained; extraction and category checks pending; exclude assets/third-party content",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain broader adult major salivary treatment beyond stage III low and high grade settings. Stage III passage keeps its limit. Still open if boilerplate without types.",
+   "labels_required": [
+    "adult",
+    "major salivary",
+    "setting per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-020",
+   "review_id": "C22-R07",
+   "cancer": "Stomach cancer",
+   "topic": "Supportive care",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-SUP-B",
+   "priority": "P2b",
+   "remaining_question": "What general stomach support text exists beyond advanced context?",
+   "scope_needed": "Advanced/uncurable UK palliative context remains accepted; broader practical support outside that setting is not demonstrated.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Advanced UK palliative passage plus coping companions accepted with limits.",
+   "why_insufficient": "General physical management not demonstrated.",
+   "candidate_refs": [
+    "P-528b402bdefc2751a82d-12 (e921e43813e3)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/stomach/coping"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable stomach support outside the advanced and uncurable setting. Advanced acceptance plus coping companions stand. Still open if advanced context or signposting alone.",
+   "labels_required": [
+    "adult",
+    "setting per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-021",
+   "review_id": "C23-R06",
+   "cancer": "Thyroid cancer",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Insufficient",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What broader thyroid treatment text exists?",
+   "scope_needed": "Proposed thyroid treatment swap is stage-IV papillary/follicular only; broader treatment settings/subtypes remain outside it.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Stage IV papillary and follicular swap confirmed with limits.",
+   "why_insufficient": "Other settings and subtypes absent.",
+   "candidate_refs": [
+    "P-145394186a7f8cdbacc0-27 (97869b804c51)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+     "https://www.cancer.gov/types/thyroid/research",
+     "https://www.cancer.gov/types/thyroid/patient/child-thyroid-treatment-pdq",
+     "https://medlineplus.gov/thyroidcancer.html",
+     "https://teaho.govt.nz/index.php/cancer-information/types-cancer/thyroid-cancer",
+     "https://www.nhs.uk/conditions/thyroid-cancer/treatment/"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain broader thyroid treatment beyond stage IV papillary and follicular disease. Swap keeps its narrow limit. Still open if research scope or boilerplate alone.",
+   "labels_required": [
+    "adult",
+    "subtype and stage per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-022",
+   "review_id": "C23-R07",
+   "cancer": "Thyroid cancer",
+   "topic": "Supportive care",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-SUP-B",
+   "priority": "P2b",
+   "remaining_question": "What general thyroid support text exists beyond advanced context?",
+   "scope_needed": "Advanced/uncurable UK palliative context remains accepted; broader symptom-support coverage remains thin.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Advanced UK palliative passage accepted with limits; only childhood coping besides.",
+   "why_insufficient": "Broader symptom support thin.",
+   "candidate_refs": [
+    "P-5ba7e0f4e59f439679a2-8 (125df8715812)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/about-cancer/coping"
+    ],
+    "route_scope": "No cancer-specific category passage verified in the selected source set. General explanation only; do not present as disease-specific evidence. Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "NCI text candidate; component review required",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain usable thyroid support beyond the advanced setting. Advanced acceptance stands. Still open if signposting or childhood only.",
+   "labels_required": [
+    "adult",
+    "setting per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-023",
+   "review_id": "C24-R03",
+   "cancer": "Uterine corpus cancer",
+   "topic": "Risk factors",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-RISK-B",
+   "priority": "P1b",
+   "remaining_question": "What general uterine risk text exists?",
+   "scope_needed": "General risk context beyond the accepted estrogen-exposure/endometrial-only factors remains a gap.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Estrogen exposure factors accepted with limits; no general list in retained set.",
+   "why_insufficient": "General risk context absent.",
+   "candidate_refs": [
+    "P-e460f4a1c7a107dc4204-3 (f89c408b5bde)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/uterine/endometrial/causes-risks-prevention",
+     "https://www.cancer.gov/types/uterine/sarcoma",
+     "https://medlineplus.gov/uterinecancer.html",
+     "https://teaho.govt.nz/index.php/cancer-information/types-cancer/uterine-cancer"
+    ],
+    "route_scope": "Endometrial and uterine sarcoma pages are distinct routes; no single endometrial profile represents all C54 disease.",
+    "route_rights_note": "NCI text candidate; exclude assets/third-party content; verify extracted components before loading",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain general endometrial and corpus risk factors beyond estrogen exposure. Estrogen passage keeps its limit. Still open if single factor area alone.",
+   "labels_required": [
+    "adult",
+    "endometrial scope"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  },
+  {
+   "request_id": "SUP-024",
+   "review_id": "C25-R06",
+   "cancer": "Vaginal cancer",
+   "topic": "Treatment",
+   "kind": "breadth",
+   "original_verdict": "Accept with limits",
+   "group": "G-TX-B",
+   "priority": "P1b",
+   "remaining_question": "What broader vaginal treatment text exists?",
+   "scope_needed": "Broader adult vaginal treatment context beyond accepted stage-I settings.",
+   "condition": "Required only to the extent needed for the retained broad profile offer; label-only country/briefness restrictions are not all automatically retrieval defects. No accepted review is revoked.",
+   "retained_evidence_reviewed": "Stage I accepted with limits; overview verified as boilerplate.",
+   "why_insufficient": "No broader treatment evidence.",
+   "candidate_refs": [
+    "P-dae34a8a63c551912f77-26 (890294dee285)"
+   ],
+   "historical_leads_unverified": {
+    "previously_recorded_urls": [
+     "https://www.cancer.gov/types/vaginal/patient/vaginal-treatment-pdq",
+     "https://medlineplus.gov/vaginalcancer.html",
+     "https://www.nhs.uk/conditions/vaginal-cancer/treatment/"
+    ],
+    "route_scope": "Preserve exact cancer, subtype, age and jurisdiction. A source route is not a clinical recommendation.",
+    "route_rights_note": "Prior specified NCI-authored text use approval retained; extraction and category checks pending; exclude assets/third-party content",
+    "important": "These are existing routing leads, not fresh verification that the linked page contains adequate replacement text. No new pages fetched."
+   },
+   "acceptance_test": "A future passage must explain broader adult vaginal treatment beyond stage I settings. Stage I passage keeps its limit. Still open if boilerplate without types.",
+   "labels_required": [
+    "adult",
+    "stage per passage"
+   ],
+   "future_evidence": {
+    "source_url": null,
+    "document": null,
+    "retained_text": null,
+    "candidate_hash": null,
+    "retrieval_date": null,
+    "publisher_date": null,
+    "scope": null,
+    "rights_decision_ref": null,
+    "review_outcome": null
+   }
+  }
+ ]
+}

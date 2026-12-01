@@ -1,0 +1,3504 @@
+{
+ "ledger": "reconciled",
+ "date": "2026-11-22",
+ "worker": "reconciliation",
+ "scope": "58 requests + 125 conditionals; before snapshot preserved, after derived from explicit reconciliations",
+ "counts": {
+  "request_outcomes_total": 58,
+  "original_verdicts_preserved": {
+   "Suitable with exact limits": 19,
+   "Insufficient": 39
+  },
+  "insufficient_split": {
+   "core": 35,
+   "breadth": 4
+  },
+  "source_split_corrected": {
+   "NCI": 25,
+   "NHS": 4,
+   "MedlinePlus": 3,
+   "was_reported": "27/4/3 in OD-01 prose (wrong; sums to 34)"
+  },
+  "companion_states": {
+   "disease_specific_evidence": 15,
+   "narrow_companions_accepted": 4,
+   "new_general_companions": 19,
+   "no_companion": 20
+  },
+  "broader_gaps_open": 39,
+  "broader_depth_notes_on_accepted": 4,
+  "candidates_original": 32,
+  "candidates_new_companions": 2,
+  "eligible_versions": 34,
+  "conditional_dispositions_total": 125,
+  "conditional_by_disposition": {
+   "Supported with stated scope": 51,
+   "Supported with limits": 30,
+   "Insufficient": 2,
+   "Not demonstrated": 42
+  },
+  "shared_companion_applications": 19,
+  "overlaps_preserved": 3,
+  "proposed_new_requests": 0,
+  "owner_decisions": 1
+ },
+ "request_outcomes": [
+  {
+   "request_id": "RET-001",
+   "review_id": "C01-R07",
+   "batch": "B04",
+   "topic": "bladder supportive care",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "narrow companions accepted (2 new + urostomy/self-image retained)",
+   "broader_gap_state": "OPEN: general symptom-management coverage beyond coping/cost/adjustment",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "RET-001-C01",
+     "file": "B04/passages/RET-001-C01-bladder-NCI-followup-stress.txt",
+     "sha256": "c0e2162ec93c1eb6447da140e7f62d226e3ecb46a392a22adc95ed3ce36ad43a",
+     "bytes": 1099,
+     "source_family": "US01 NCI patient information",
+     "publisher_date": "Updated: April 27, 2023 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Narrow coping companion (follow-up burden plus fear of recurrence); living-with-cancer category equivalence recorded for supportive use.",
+      "Recorded companions keep their limits: urostomy adjustment and self-image/sexuality (post-surgical scope).",
+      "Day-to-day symptom management (incontinence routines, catheter care steps) still not demonstrated beyond post-surgical adjustment; recorded as a limit, not a silent widening."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "RET-001-C02",
+     "file": "B04/passages/RET-001-C02-bladder-NCI-cost.txt",
+     "sha256": "87b5b20500543313191fdb306dd986b038915c3aabb854ce2dd2ab6e3f1530eb",
+     "bytes": 771,
+     "source_family": "US01 NCI patient information",
+     "publisher_date": "Updated: April 27, 2023 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Narrow coping companion (financial toxicity); living-with-cancer category equivalence recorded for supportive use.",
+      "US cost context (insurance, copays, bills); must not be read as universal local clinical or coverage policy."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "Two narrow NCI coping companions (follow-up stress incl. fear of recurrence; financial toxicity) with living-with-cancer equivalence. Day-to-day symptom management still thin (recorded limit)."
+  },
+  {
+   "request_id": "RET-002",
+   "review_id": "C01-R08",
+   "batch": "B06",
+   "topic": "bladder side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | bladder chemo/radio offered; general paragraphs",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI treatment page pointer-only; NHS template signposting; MedlinePlus and Te Aho carry no side-effect content; childhood lead excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-005",
+   "review_id": "C02-R08",
+   "batch": "B06",
+   "topic": "brain side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | brain chemo/radio offered; Brain area row matched",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Adult brain PDQ pointer boilerplate; NHS route resolved through correct malignant-treatment page (template signposting); MedlinePlus and Te Aho none; 3 childhood leads excluded. Malignant-primary scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-006",
+   "review_id": "C03-R07",
+   "batch": "B04",
+   "topic": "breast supportive care",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific supportive accepted (coping/follow-up/fear-of-recurrence + named effects)",
+   "broader_gap_state": "NARROWED: day-to-day physical symptom management thin beyond named effects",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "RET-006-C01",
+     "file": "B04/passages/RET-006-C01-breast-NCI-coping-followup.txt",
+     "sha256": "2caa736b3c38d1c2aa0c6f755a01473cf6866b0e17b2cd6f413aa731cd6908dd",
+     "bytes": 4306,
+     "source_family": "US01 NCI patient information",
+     "publisher_date": "Posted: December 2, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Survivorship, follow-up, and coping context; lymphedema, fertility, and body-image effects are named with pointers, not management guides.",
+      "Late-effects, getting-support, and caregiver sections read and excluded as pointer-thin.",
+      "Pregnancy-associated page excluded as a distinct clinical population (see lead disposition); general adult scope here carries no sex-specific statistics, and the reviewed female statistical series stays female.",
+      "iStock image and credit excluded from text use."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "NCI coping plus follow-up plus fear-of-recurrence block; survivorship context with named-effect limits. Pregnancy page excluded as distinct population."
+  },
+  {
+   "request_id": "RET-007",
+   "review_id": "C04-R07",
+   "batch": "B04",
+   "topic": "cervical supportive care",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "narrow follow-up companion accepted",
+   "broader_gap_state": "OPEN: physical symptom management (per retained check-5 precedent)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "RET-007-C01",
+     "file": "B04/passages/RET-007-C01-cervical-NCI-followup.txt",
+     "sha256": "0fce08cf81c7d9116c82892537e2365df6cc2ee863bb095f56c757543ddb51c3",
+     "bytes": 1587,
+     "source_family": "US01 NCI patient information",
+     "publisher_date": "Updated: April 3, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Follow-up and recurrence-vigilance context; treatment-page to supportive category equivalence recorded for this use.",
+      "Day-to-day symptom self-management still thin; recorded as a limit, not a silent widening.",
+      "Narrow coping companions (fertility, sexual, stigma, financial) keep their limits; cervix scope only, corpus uterine and vaginal excluded."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "NCI cervical follow-up/recurrence-vigilance block with treatment-page equivalence. Day-to-day symptom self-management still thin (recorded limit)."
+  },
+  {
+   "request_id": "RET-008",
+   "review_id": "C04-R08",
+   "batch": "B06",
+   "topic": "cervical side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | cervical chemo/radio offered; cancer-treatment portion only",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI cervical page pointer-only (fertility pointer and late-effects monitoring note too thin); NHS template; MedlinePlus and Te Aho none; childhood lead excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-009",
+   "review_id": "C05-R07",
+   "batch": "B04",
+   "topic": "colorectal supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "No practical disease-specific supportive text in approved sources checked. Next action: re-retrieve if NCI adds a colorectal coping page or NHS adds bowel support content; any general coping/ostomy use needs an explicit general-to-supportive equivalence decision first."
+  },
+  {
+   "request_id": "RET-010",
+   "review_id": "C05-R08",
+   "batch": "B06",
+   "topic": "colorectal side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | colon+rectal chemo offered; radio adjuvant (colon) + rectal; Rectum row rectal-bounded",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Colon and rectal PDQs pointer boilerplate; NHS bowel template; MedlinePlus and Te Aho none; childhood lead excluded. Anal entity kept distinct. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-011",
+   "review_id": "C06-R07",
+   "batch": "B04",
+   "topic": "Hodgkin supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting; Hodgkin PDQ pointer-only; MedlinePlus/Te Aho carry no supportive text. Next action: re-retrieve if NCI adds a Hodgkin coping page or NHS substantively revises its support page."
+  },
+  {
+   "request_id": "RET-012",
+   "review_id": "C07-R07",
+   "batch": "B04",
+   "topic": "kidney supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Named Wilms route excluded by childhood boundary; RCC PDQ pointer-only; no NHS kidney support page; MedlinePlus/Te Aho carry no supportive text. Next action: re-retrieve if NCI adds a kidney coping page."
+  },
+  {
+   "request_id": "RET-013",
+   "review_id": "C07-R08",
+   "batch": "B06",
+   "topic": "kidney side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "radio companion only (no systemic chemo in RCC-III scope) | palliative/setting-bounded external-beam; general paragraphs",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Renal-cell PDQ pointer boilerplate; NHS template; MedlinePlus and Te Aho none; Wilms/childhood leads excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-014",
+   "review_id": "C08-R07",
+   "batch": "B04",
+   "topic": "leukaemia supportive care",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "AML-only supportive accepted",
+   "broader_gap_state": "OPEN: broader leukaemia support beyond AML induction setting",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "RET-014-C01",
+     "file": "B04/passages/RET-014-C01-AML-NCI-supportive.txt",
+     "sha256": "902f0017e489f85f0954589050cc35e64be0bda1396fa0020d34abaf428a51c6",
+     "bytes": 1885,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Adult AML induction-phase scope only; ALL, CLL, CML, and childhood scopes sit outside this passage; no blended leukaemia claims.",
+      "PDQ excerpt must not be presented or labeled as a complete NCI PDQ summary (per PDQ Permission terms on page); image assets excluded from text use."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "Adult AML induction supportive care (monitoring, myelosuppression, transfusions, antimicrobials); AML-only limit, no blended claims."
+  },
+  {
+   "request_id": "RET-015",
+   "review_id": "C09-R07",
+   "batch": "B04",
+   "topic": "lip/oral supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Lip-oral PDQ pointer-only; no NHS mouth support page; MedlinePlus/Te Aho carry no supportive text. Next action: re-retrieve if NCI adds a head-and-neck coping page or NHS adds mouth support content."
+  },
+  {
+   "request_id": "RET-016",
+   "review_id": "C09-R08",
+   "batch": "B06",
+   "topic": "lip/oral side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "radio companion only (no chemo in stage-I scope) | internal/external radio offered; Head and Neck row matched",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Lip-oral PDQ has no side-effects section (planning mention only); NHS mouth template; MedlinePlus none; no Te Aho page. Pharynx/salivary exclusions preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-017",
+   "review_id": "C10-R07",
+   "batch": "B04",
+   "topic": "liver supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "No NHS liver support page; NCI liver treatment page pointer-only; MedlinePlus/Te Aho carry no supportive text. Next action: re-retrieve if NCI adds a liver coping page."
+  },
+  {
+   "request_id": "RET-018",
+   "review_id": "C10-R08",
+   "batch": "B06",
+   "topic": "liver side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (embolization/ablation/surveillance scope; no systemic chemo or radio) | honest gap; unmet: disease-specific liver side-effects explanation",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI liver treatment page (PDQ URL redirect) pointer-only; NHS template; MedlinePlus and Te Aho none. HCC/bile-duct scope kept distinct. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-019",
+   "review_id": "C11-R07",
+   "batch": "B04",
+   "topic": "lung supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Named childhood route excluded by boundary; NSCLC/SCLC PDQs pointer-only (NSCLC supportive pointers go to general PDQs, excluded); no NHS lung support page; MedlinePlus/Te Aho carry no supportive text. Next action: re-retrieve if NCI adds a lung coping page."
+  },
+  {
+   "request_id": "RET-020",
+   "review_id": "C11-R08",
+   "batch": "B06",
+   "topic": "lung side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | NSCLC-IIIA chemo/radio offered; Chest row matched",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NSCLC and SCLC PDQs pointer boilerplate; NHS lung template; MedlinePlus none (external link only); Te Aho none; 2 childhood leads excluded. NSCLC/SCLC distinction preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-021",
+   "review_id": "C12-R07",
+   "batch": "B04",
+   "topic": "melanoma supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting; melanoma PDQ pointer-only; MedlinePlus/Te Aho carry no supportive text. Next action: re-retrieve if NCI adds a melanoma coping page or NHS substantively revises its support page."
+  },
+  {
+   "request_id": "RET-022",
+   "review_id": "C12-R08",
+   "batch": "B06",
+   "topic": "melanoma side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions, palliative bounds | advanced melanoma palliative chemo/radio offered; general paragraphs",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Melanoma PDQ pointer boilerplate; NHS template; MedlinePlus and Te Aho none; childhood lead excluded. Cutaneous scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-023",
+   "review_id": "C13-R07",
+   "batch": "B04",
+   "topic": "mesothelioma supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting; NCI mesothelioma page pointer-only; no MedlinePlus/Te Aho mesothelioma routes. Next action: re-retrieve if NCI adds mesothelioma coping content."
+  },
+  {
+   "request_id": "RET-024",
+   "review_id": "C13-R08",
+   "batch": "B06",
+   "topic": "mesothelioma side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo (advanced) + radio (palliative) companions | combo chemo + palliative radio offered; setting labels required",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI meso page pointer-only; NHS route resolved through correct treatment-for-mesothelioma page (template); MedlinePlus none; no Te Aho page; childhood lead excluded. Multi-site scope kept honest. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-025",
+   "review_id": "C14-R07",
+   "batch": "B04",
+   "topic": "NHL supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting; NHL PDQ pointer-only; no MedlinePlus NHL topic; Te Aho lymphoma family-level with no supportive section. Next action: re-retrieve if NCI adds NHL coping content."
+  },
+  {
+   "request_id": "RET-026",
+   "review_id": "C15-R08",
+   "batch": "B06",
+   "topic": "NMSC side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "radio companion only (topical chemo is not systemic) | BCC+SCC radio offered; general paragraphs",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Skin PDQ pointer boilerplate; NHS NMSC template; MedlinePlus none; no Te Aho page. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-027",
+   "review_id": "C16-R07",
+   "batch": "B04",
+   "topic": "oesophageal supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting (stale review date noted); NCI oesophageal page pointer-only; MedlinePlus one thin nutritional-support sentence; Te Aho none. Next action: re-retrieve if NCI adds oesophageal coping content or NHS revises its page."
+  },
+  {
+   "request_id": "RET-028",
+   "review_id": "C16-R08",
+   "batch": "B06",
+   "topic": "oesophageal side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | oesophageal chemo/radio offered; general paragraphs (no exact area row applied)",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI oesophageal SE section pointer-only (single narrowing mention too thin); NHS template; MedlinePlus none; Te Aho modality naming only; screening lead refused as wrong topic; childhood excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-029",
+   "review_id": "C17-R07",
+   "batch": "B04",
+   "topic": "ovarian supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting; ovarian-epithelial PDQ pointer-only; MedlinePlus/Te Aho carry no supportive text; retained 9-record queue inspected and resolved as no-evidence. Next action: re-retrieve if NCI adds an ovarian coping page."
+  },
+  {
+   "request_id": "RET-030",
+   "review_id": "C17-R08",
+   "batch": "B06",
+   "topic": "ovarian side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | ovarian chemo/radio offered; Pelvis row matched",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Epithelial and germ-cell PDQs pointer boilerplate; NHS ovarian template (fertility note too thin); MedlinePlus and Te Aho none; childhood excluded. Epithelial boundary preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-033",
+   "review_id": "C19-R07",
+   "batch": "B04",
+   "topic": "penile supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting; NCI penile page has no supportive explanation; no MedlinePlus/Te Aho penile routes. Next action: re-retrieve if NCI adds penile coping content."
+  },
+  {
+   "request_id": "RET-034",
+   "review_id": "C19-R08",
+   "batch": "B06",
+   "topic": "penile side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | penile chemo/radio offered; general paragraphs (no exact area row applied)",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI penile page pointer-only; NHS penile page has zero side-effect mentions (surgery-appearance note too thin); no MedlinePlus or Te Aho routes. Epithelial scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-035",
+   "review_id": "C20-R07",
+   "batch": "B04",
+   "topic": "prostate supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting; prostate PDQ pointer-only; MedlinePlus none; Te Aho effects list names effects without management (G-FX-adjacent, left for B06). Next action: re-retrieve if NCI adds prostate coping content."
+  },
+  {
+   "request_id": "RET-036",
+   "review_id": "C21-R07",
+   "batch": "B04",
+   "topic": "salivary supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Salivary PDQ pointer-only; MedlinePlus overview only; no Te Aho head-and-neck/salivary page; no NHS route. Next action: re-retrieve if NCI adds head-and-neck coping content."
+  },
+  {
+   "request_id": "RET-037",
+   "review_id": "C21-R08",
+   "batch": "B06",
+   "topic": "salivary side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo (low-grade only) + radio companions | salivary chemo low-grade-only + radio; Head and Neck row matched",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Adult salivary PDQ pointer boilerplate; MedlinePlus one-sentence summary; no NHS or Te Aho routes; childhood lead excluded. Major-gland scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-038",
+   "review_id": "C22-R08",
+   "batch": "B06",
+   "topic": "stomach side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | stomach chemo/radio offered; Stomach and Abdomen row matched",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI stomach treatment page (PDQ URL redirect) pointer-only; NHS template; MedlinePlus none (external link only); Te Aho none; childhood excluded. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-039",
+   "review_id": "C23-R08",
+   "batch": "B06",
+   "topic": "thyroid side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "radio companion only, iodine-negative external-beam setting (NOT radioactive iodine; chemo trial-only) | exact setting labels required; general paragraphs",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Thyroid PDQ pointer boilerplate; NHS template (radioiodine description names no effects); MedlinePlus and Te Aho none; childhood excluded. Subtype boundaries kept. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-040",
+   "review_id": "C24-R07",
+   "batch": "B04",
+   "topic": "uterine supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Endometrial page pointer-only; NHS womb signposting; MedlinePlus/Te Aho carry no supportive text. Next action: re-retrieve if NCI adds uterine coping content."
+  },
+  {
+   "request_id": "RET-041",
+   "review_id": "C24-R08",
+   "batch": "B06",
+   "topic": "uterine side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio companions | uterine chemo/radio offered; Pelvis row matched",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Endometrial and sarcoma NCI pages pointer boilerplate; NHS womb template (aftercare is follow-up signposting); MedlinePlus and Te Aho none; screening lead refused as wrong topic. Endometrial/sarcoma distinction preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "RET-042",
+   "review_id": "C25-R07",
+   "batch": "B04",
+   "topic": "vaginal supportive care",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NHS signposting; NCI vaginal page pointer-only; MedlinePlus none; no Te Aho vaginal page. Next action: re-retrieve if NCI adds vaginal coping content."
+  },
+  {
+   "request_id": "RET-043",
+   "review_id": "C25-R08",
+   "batch": "B06",
+   "topic": "vaginal side effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "radio companion only (no chemo demonstrated in stage-I scope) | internal/external radio offered; Pelvis row matched with label",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI vaginal treatment page (PDQ URL redirect) pointer-only; NHS vaginal template (aftercare is follow-up signposting); MedlinePlus none; no Te Aho page. Primary-vaginal scope preserved. Next action: re-retrieve if NCI publishes disease-specific adult side-effect text for this cancer (disease page or PDQ) or NHS substantively revises its treatment page with a side-effect explanation; any general-modality use needs an explicit general-to-disease equivalence decision first."
+  },
+  {
+   "request_id": "SUP-002",
+   "review_id": "C05-R06",
+   "batch": "B02",
+   "topic": "colon and rectal treatment breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-002-C01",
+     "file": "B02/passages/SUP-002-C01-colon-NCI-treatment.txt",
+     "sha256": "b8e2393e3aae2142aead9a19853ea4fad0f6c866d758b741b930e39d170ba697",
+     "bytes": 21818,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Colon scope only; rectal treatment sits in the companion candidate SUP-002-C02.",
+      "Stage IV/recurrent colon section outside the passage; stage 0\u2013III settings saved here.",
+      "Regional chemoembolization bounded to liver spread; liver transplant bounded to unresectable liver disease after chemotherapy.",
+      "Two PDQ image assets with captions retained verbatim (anastomosis, colostomy drawings); excluded from any text use.",
+      "Anal-cancer treatment not covered by this page per plan route scope."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-002-C02",
+     "file": "B02/passages/SUP-002-C02-rectal-NCI-treatment.txt",
+     "sha256": "8c364250761dc22363f7784a4ef189777a8633ede3fbe9a8593e026f894a5eb0",
+     "bytes": 24137,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Rectal scope only; colon treatment sits in the companion candidate SUP-002-C01.",
+      "Stage IV/recurrent rectal section outside the passage; stage 0\u2013III settings saved here.",
+      "Active surveillance bounded by the source test list; dostarlimab bounded to tumors with DNA repair gene defects.",
+      "One PDQ image asset with caption retained verbatim (rectal resection with anastomosis); excluded from any text use.",
+      "Anal-cancer treatment not covered by this page per plan route scope."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-003",
+   "review_id": "C06-R08",
+   "batch": "B07",
+   "topic": "Hodgkin acute effects",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "chemo + radio acute companions | Hodgkin chemo/radio offered; PDQ itself points at general effects for treatment-emergent effects; area rows by treatment site with labels",
+   "broader_gap_state": "OPEN: disease-specific depth (acute-vs-late per offered therapies)",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "Owner decision needed: authorize general-modality acute-effects text with explicit general-scope labels, narrow the offered side-effects scope to the accepted late effects, or approve an additional Hodgkin-specific source. No further searching is authorized under the G-FX-B stop rule."
+  },
+  {
+   "request_id": "SUP-004",
+   "review_id": "C08-R03",
+   "batch": "B03",
+   "topic": "leukaemia risk breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-004-C01",
+     "file": "B03/passages/SUP-004-C01-ALL-NCI-risk.txt",
+     "sha256": "b45e7b8dd9b8c26fc10aa5926a49995bcbd7dd171dba5bc5327e73883751ebaa",
+     "bytes": 1965,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 12, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Adult ALL scope only; AML, CLL, CML, hairy cell, and childhood ALL scopes sit outside this passage.",
+      "Accepted AML passage P-4cb3c0e928c3197a5e87-4 keeps its limit; this candidate adds a subtype section, it does not generalize to all leukaemia.",
+      "No universal stage I-IV or blended-subtype claim made."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-004-C02",
+     "file": "B03/passages/SUP-004-C02-CLL-MedlinePlus-risk.txt",
+     "sha256": "9e97e6b2bae4c9c3a715edc21ba90a245cc491e252fc67bb809a146906cf2539",
+     "bytes": 907,
+     "source_family": "US04 MedlinePlus own summary (NIH: National Cancer Institute attribution line on page)",
+     "publisher_date": "Last updated November 27, 2023 (page footer)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "CLL scope only; ALL, AML, CML, and childhood scopes sit outside this passage.",
+      "Cause stated as unknown genetic changes; no prevention or treatment claim made.",
+      "Accepted AML passage keeps its limit; this candidate adds a subtype section, it does not generalize to all leukaemia."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-004-C03",
+     "file": "B03/passages/SUP-004-C03-CML-MedlinePlus-risk.txt",
+     "sha256": "f353f802156ba7337fc7439342239f680ab79c5dc30b86553a00cab9e976f27c",
+     "bytes": 1101,
+     "source_family": "US04 MedlinePlus own summary (NIH: National Cancer Institute attribution line on page)",
+     "publisher_date": "Last updated November 9, 2023 (page footer)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "CML scope only; ALL, AML, CLL, and childhood scopes sit outside this passage.",
+      "Philadelphia chromosome bounded by the source as lifetime-acquired, not parent-to-child.",
+      "Accepted AML passage keeps its limit; this candidate adds a subtype section, it does not generalize to all leukaemia."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-007",
+   "review_id": "C09-R06",
+   "batch": "B02",
+   "topic": "lip/oral-cavity treatment breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-007-C01",
+     "file": "B02/passages/SUP-007-C01-lip-oral-NCI-treatment.txt",
+     "sha256": "032f777d7393aadae4b74e5560521e9d824121e86ec6f17701b0e697727b1fc7",
+     "bytes": 11429,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "General adult overview; stage I\u2013IV subsite sections outside the passage.",
+      "Immunotherapy drugs bounded by the source to squamous cell carcinoma that has come back or spread.",
+      "One PDQ image asset with caption retained verbatim (head and neck external-beam radiation drawing); excluded from any text use."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-009",
+   "review_id": "C11-R06",
+   "batch": "B02",
+   "topic": "lung (NSCLC/SCLC) treatment breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-009-C01",
+     "file": "B02/passages/SUP-009-C01-NSCLC-NCI-treatment.txt",
+     "sha256": "5d96f2b33daa28ab7db0a7234cdc6b7e6dd07865ee60bc3f2b3a3e0efa397896",
+     "bytes": 20026,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: October 15, 2026 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "NSCLC scope only; SCLC treatment sits in the companion candidate SUP-009-C02.",
+      "Stereotactic radiosurgery bounded to lung cancer spread to the brain; airway-delivered techniques bounded to airway tumors.",
+      "Three PDQ image assets with captions retained verbatim (wedge resection, lobectomy, pneumonectomy); excluded from any text use."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-009-C02",
+     "file": "B02/passages/SUP-009-C02-SCLC-NCI-treatment.txt",
+     "sha256": "3f34db89134b543a6842ddecba8f3fdaeda5213e60e0a94976db79c20b4948b9",
+     "bytes": 11766,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: October 15, 2026 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "SCLC scope only; NSCLC treatment sits in the companion candidate SUP-009-C01.",
+      "Surgery bounded by the source (one lung plus nearby nodes; usually found in both lungs so surgery alone uncommon).",
+      "Targeted therapy here is everolimus only per the source; no broader targeted claim."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-010",
+   "review_id": "C12-R04",
+   "batch": "B02",
+   "topic": "melanoma biopsy diagnosis",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-010-C01",
+     "file": "B02/passages/SUP-010-C01-melanoma-NCI-diagnosis.txt",
+     "sha256": "1b4cc3f35300a5dae9d2ac643615ab4cfd12909ac3036404ec116d1be1b90f94",
+     "bytes": 4082,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Cutaneous melanoma diagnostic confirmation; spread-workup/staging section outside the passage.",
+      "One PDQ image asset with caption retained verbatim (punch biopsy drawing); excluded from any text use."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-011",
+   "review_id": "C12-R06",
+   "batch": "B02",
+   "topic": "melanoma treatment breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-011-C01",
+     "file": "B02/passages/SUP-011-C01-melanoma-NCI-treatment.txt",
+     "sha256": "ac6af2053da17bb5da09eabca7fde0afaaba412acf79d9f608af9093c65dd5f1",
+     "bytes": 18069,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Stage 0\u2013II plus resectable stage III settings; unresectable stage III, stage IV, and recurrent section outside the passage.",
+      "Adjuvant immunotherapy/targeted bounds preserved per section (high recurrence risk; dabrafenib/trametinib).",
+      "Drug list includes tebentafusp-tebn without a page-level indication note; cutaneous scope otherwise; no ocular/mucosal claim made.",
+      "Vaccine therapy is investigational (clinical trial, resectable stage III)."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-011-C02",
+     "file": "B02/passages/SUP-011-C02-melanoma-NHS-treatment.txt",
+     "sha256": "fc8af7f8e3728a94e029502de1d37d8c486ef13631edb48bf6da21485085600d",
+     "bytes": 3874,
+     "source_family": "UK01 NHS unchanged eligible text route",
+     "publisher_date": "Page last reviewed: 15 July 2026; Next review due: 15 July 2029 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "UK source; care context is NHS, not local clinical policy. Unchanged-text route: no edits applied.",
+      "Advanced/palliative section ('What happens if you've been told your cancer cannot be cured') read and explicitly excluded from the passage.",
+      "Third-party 'Find out more' link blocks to Cancer Research UK retained verbatim as published but excluded from evidence; targets not retrieved."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-012",
+   "review_id": "C13-R04",
+   "batch": "B02",
+   "topic": "mesothelioma diagnosis modality detail",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-012-C01",
+     "file": "B02/passages/SUP-012-C01-mesothelioma-NCI-diagnosis.txt",
+     "sha256": "6a0a8cc45020987c40ee755172fdf25f71e5454beb10ff83f132ef9c7552e255",
+     "bytes": 6636,
+     "source_family": "US01 NCI patient information",
+     "publisher_date": "Updated: May 16, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Modality detail for pleural and peritoneal sampling; second-opinion and prognosis sections outside the passage.",
+      "Two image assets with captions and 'Credit: \u00a9 Terese Winslow' retained verbatim (chest x-ray, FNA biopsy drawings); excluded from any text use."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-013",
+   "review_id": "C14-R06",
+   "batch": "B02",
+   "topic": "aggressive NHL treatment",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-013-C01",
+     "file": "B02/passages/SUP-013-C01-NHL-aggressive-NCI-treatment.txt",
+     "sha256": "8764d8dcc777e7e8d13d2b252a1c8550e56b8716b6be7744084d88ae20d18523",
+     "bytes": 9351,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: October 15, 2026 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Aggressive NHL scope; indolent, recurrent, and pregnancy sections outside the passage.",
+      "Contiguous versus noncontiguous and stage bounds preserved per paragraph; trial options labeled as trials.",
+      "Some subtype paragraphs point to the Treatment Option Overview and to lymphoblastic/Burkitt sections; those companion sections are included here."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-013-C02",
+     "file": "B02/passages/SUP-013-C02-NHL-NHS-treatment.txt",
+     "sha256": "577bebdd09338732f66b531ddfb443d997243d1fa80ef3fa3e30f95cbed3a8da",
+     "bytes": 4793,
+     "source_family": "UK01 NHS unchanged eligible text route",
+     "publisher_date": "Page last reviewed: 10 March 2026; Next review due: 10 March 2029 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "UK source; care context is NHS, not local clinical policy. Unchanged-text route: no edits applied.",
+      "Fast (high grade) versus slow (low grade) distinction preserved; watch-and-wait bounded to slow-growing disease without symptoms.",
+      "Advanced/palliative section ('What happens if you've been told your cancer cannot be cured') read and explicitly excluded from the passage.",
+      "Third-party 'Find out more' link blocks (Cancer Research UK, Macmillan) retained verbatim but excluded from evidence; targets not retrieved."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-014",
+   "review_id": "C15-R04",
+   "batch": "B02",
+   "topic": "NMSC biopsy diagnosis",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-014-C01",
+     "file": "B02/passages/SUP-014-C01-NMSC-NCI-diagnosis.txt",
+     "sha256": "c65645f8af23849b201e62ce04aad90df47fbb3f5c292dc3a1a5461fc6cf9ab7",
+     "bytes": 3286,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 1, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "BCC and SCC diagnostic scope; actinic keratosis (precancer) outside the passage.",
+      "One PDQ image asset with caption retained verbatim (punch biopsy drawing); excluded from any text use."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-015",
+   "review_id": "C15-R06",
+   "batch": "B02",
+   "topic": "SCC treatment",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-015-C01",
+     "file": "B02/passages/SUP-015-C01-SCC-NCI-treatment.txt",
+     "sha256": "ab2da4d68abab1c7cbf76be66b6952962096863b37808422556783c87f2e6c80",
+     "bytes": 3281,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: May 1, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "SCC scope only; BCC and actinic keratosis (precancer, not cancer) sections outside the passage.",
+      "PDT bounded to squamous cell carcinoma in situ (stage 0); metastatic immunotherapy bounded to the three named drugs plus trial.",
+      "Educational BCC coverage on this page is broader than GCO incidence (which excludes BCC) per plan route scope; no statistical claim made here."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-016",
+   "review_id": "C15-R07",
+   "batch": "B05",
+   "topic": "NMSC disease-specific support",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "No disease-specific NMSC support text in approved sources checked; general palliative acceptance stands with its general-only label. Next action: re-retrieve if NCI publishes skin coping content or NHS adds an NMSC support page; any general coping use needs an explicit general-to-supportive equivalence decision first."
+  },
+  {
+   "request_id": "SUP-018",
+   "review_id": "C20-R08",
+   "batch": "B07",
+   "topic": "prostate non-hormone effects",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-018-C01",
+     "file": "B07/passages/SUP-018-C01-prostate-NCI-surgery-effects.txt",
+     "sha256": "1f6483a2ee75f979d8af15507a8c75ee6c6c4baa6128a8b610c09080421e05bb",
+     "bytes": 7235,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: December 20, 2024 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Surgery scope only; hormone, chemotherapy, targeted, immunotherapy, bisphosphonate, and bone-pain sections outside the passage.",
+      "Accepted hormone list plus management pair keeps its hormone-therapy limit; this candidate adds no hormone text.",
+      "TURP benign-prostatic-hypertrophy context preserved; TURP is described for benign disease and symptom relief before other treatment.",
+      "Nerve-sparing qualified as not always possible with large tumors or tumors close to the nerves.",
+      "Inguinal hernia comparison bounds preserved (more often after radical prostatectomy than after other prostate surgery, radiation, or biopsy alone; most likely within 2 years).",
+      "Second-cancer and trial/follow-up sections outside the passage; image assets excluded from text use (none inside the locator)."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-018-C02",
+     "file": "B07/passages/SUP-018-C02-prostate-NCI-radiation-effects.txt",
+     "sha256": "399abb14b434709ff44405b228de58bf14f18d99988026639a73e392b99eaeca",
+     "bytes": 5220,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: December 20, 2024 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Radiation scope only (external, internal, radiopharmaceutical); surgery saved separately as SUP-018-C01; all other modalities outside the passage.",
+      "Radium-223 bounded to prostate cancer spread to bone.",
+      "Hypofractionation effects note preserved as schedule-dependent (may have worse side effects than standard therapy depending on schedules).",
+      "Bladder/gastrointestinal second-cancer risk preserved as an increased-risk statement; impotence and urinary problems preserved with the may-worsen-with-age bound.",
+      "Accepted hormone pair untouched; no hormone text in this file."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-018-C03",
+     "file": "B07/passages/SUP-018-C03-prostate-NHS-surgery-effects.txt",
+     "sha256": "c14e242cb8bc48ea7230348da1484c479b2ba9132e65c97ed03750479516c31f",
+     "bytes": 820,
+     "source_family": "NHS (UK) condition treatment page",
+     "publisher_date": "Page last reviewed 31 July 2025; next review due 31 July 2028 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "UK jurisdiction; surgery (radical prostatectomy) scope only.",
+      "Fertility bound preserved as inability to have children by having sex after prostatectomy, with doctor-counselling note, not a general infertility claim.",
+      "NHS radiotherapy, hormone therapy, chemotherapy, monitoring, and advanced/palliative sections read and excluded (use descriptions with third-party pointers, no effects text).",
+      "Third-party link targets (Prostate Cancer UK, infopool) retained verbatim in the Find out more block and not retrieved.",
+      "Accepted NCI hormone pair untouched; no hormone text in this file."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-019",
+   "review_id": "C21-R06",
+   "batch": "B02",
+   "topic": "salivary treatment breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-019-C01",
+     "file": "B02/passages/SUP-019-C01-salivary-NCI-treatment.txt",
+     "sha256": "71f6d342e4f99729f9f6626f98cedcf25591cb9d50b852a3e90ed47328e27200",
+     "bytes": 17189,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: March 14, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Stage I and II settings plus general overview; stage III, IVA/IVB/IVC, and recurrent sections outside the passage.",
+      "Low-grade versus high-grade bounds preserved per section; trial options labeled as trials.",
+      "General adult salivary treatment; minor-gland staging distinction lives in the page Stages section outside the passage, so no minor-gland-specific claim is made here."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-020",
+   "review_id": "C22-R07",
+   "batch": "B05",
+   "topic": "stomach support beyond advanced",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "NCI coping page fully retained and unchanged (closed checks, nothing re-saved); no usable stomach support outside the advanced setting found elsewhere. Advanced acceptance plus coping companions stand. Next action: re-retrieve if NCI publishes new stomach support content beyond the retained coping page or NHS adds a stomach support page."
+  },
+  {
+   "request_id": "SUP-021",
+   "review_id": "C23-R06",
+   "batch": "B02",
+   "topic": "thyroid treatment breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-021-C01",
+     "file": "B02/passages/SUP-021-C01-thyroid-NCI-treatment.txt",
+     "sha256": "d265d0908221ec70507c7405ffe61142fcebbb77fc7e3317c88b3056a61b844e",
+     "bytes": 20261,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: February 12, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Overview plus stages I\u2013III papillary/follicular; stage IV and recurrent papillary/follicular sections outside this file (stage IV overlaps the accepted swap scope).",
+      "Medullary and anaplastic subtype treatment sits in the companion candidate SUP-021-C02.",
+      "RAI bounds preserved (test dose; only thyroid tissue takes up iodine); immunotherapy is investigational here."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-021-C02",
+     "file": "B02/passages/SUP-021-C02-thyroid-medullary-anaplastic-NCI-treatment.txt",
+     "sha256": "402b993ae737f62780a9003fffb60926a4d66cc79852af9937c8f3b97094d862",
+     "bytes": 6813,
+     "source_family": "US01 NCI patient information / US02 NCI PDQ",
+     "publisher_date": "Updated: February 12, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Medullary and anaplastic scope only; papillary/follicular settings sit in SUP-021-C01 and the accepted swap.",
+      "No-RAI-for-medullary statement preserved; dabrafenib/trametinib bounded to BRAF-mutation anaplastic disease.",
+      "Palliative bounds preserved per item (symptom relief and quality of life, not cure claims)."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-022",
+   "review_id": "C23-R07",
+   "batch": "B05",
+   "topic": "thyroid support beyond advanced",
+   "original_verdict": "Insufficient",
+   "verdict_preserved": true,
+   "companion_state": "NO companion (coping hub is navigation-only; signposting fails the practical standard)",
+   "broader_gap_state": "OPEN: practical disease-relevant supportive explanation",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [],
+   "note": "No usable thyroid support beyond the advanced setting in approved sources checked; advanced acceptance stands. Next action: re-retrieve if NCI publishes thyroid coping content or NHS adds a thyroid support page."
+  },
+  {
+   "request_id": "SUP-023",
+   "review_id": "C24-R03",
+   "batch": "B03",
+   "topic": "uterine risk breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-023-C01",
+     "file": "B03/passages/SUP-023-C01-endometrial-NCI-risk.txt",
+     "sha256": "1097b866a8b1a9fbb2a1238d31978386cdc71ab63c37ea3940d1ccebff2fbeee",
+     "bytes": 4064,
+     "source_family": "US01 NCI patient information",
+     "publisher_date": "Updated: May 6, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Endometrial scope only; uterine sarcoma scope sits in companion candidate SUP-023-C02.",
+      "Estrogen subsection read in context but excluded from this file: already accepted as P-e460f4a1c7a107dc4204-3, which keeps its limit; no double-count.",
+      "Source typo preserved exactly (haveLynch); raloxifene non-risk bound preserved.",
+      "Prevention and clinical-trial sections outside the passage; no prevention claim made here."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-023-C02",
+     "file": "B03/passages/SUP-023-C02-sarcoma-NCI-risk.txt",
+     "sha256": "bb3ad1fc5ad8a3211722043619ce6f0942e97abc19d3c7ca19a5f7b1f7eb3f4b",
+     "bytes": 1061,
+     "source_family": "US01 NCI patient information",
+     "publisher_date": "Updated: March 14, 2025 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "Uterine sarcoma scope only; endometrial scope sits in companion candidates SUP-023-C01 and SUP-023-C03.",
+      "Brief two-factor list; completeness beyond the source list is not claimed.",
+      "No Reviewed date on page; only the Updated date is recorded."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-023-C03",
+     "file": "B03/passages/SUP-023-C03-uterine-MedlinePlus-risk.txt",
+     "sha256": "63b4b8f8e6ce125111084cefd3282cdbf030dfe22937b60ade892ddecbf7cff0",
+     "bytes": 1399,
+     "source_family": "US04 MedlinePlus own summary (NIH: National Cancer Institute attribution line on page)",
+     "publisher_date": "Last updated August 3, 2026 (page footer)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "General uterine list with per-subtype labels kept; endometrial and sarcoma items must not be blended.",
+      "Overlaps NCI companions on individual factors (tamoxifen, radiation, Lynch, hyperplasia) as an independent general list, not a replacement; no double-count.",
+      "Cause stated as unknown; no prevention or treatment claim made."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  },
+  {
+   "request_id": "SUP-024",
+   "review_id": "C25-R06",
+   "batch": "B02",
+   "topic": "vaginal treatment breadth",
+   "original_verdict": "Suitable with exact limits",
+   "verdict_preserved": true,
+   "companion_state": "disease-specific evidence accepted with limits (not a companion)",
+   "broader_gap_state": "satisfied within stated limits",
+   "publication_state": "Pending (eligible versions prepared; owner approval + gates outstanding)",
+   "candidates": [
+    {
+     "candidate_id": "SUP-024-C01",
+     "file": "B02/passages/SUP-024-C01-vaginal-NCI-treatment.txt",
+     "sha256": "7b20aa0998b7aa74998f4aab66f332c1542e8fb39314dc3acfbe3a711368ea6e",
+     "bytes": 8896,
+     "source_family": "US01 NCI patient information",
+     "publisher_date": "Updated: April 5, 2023 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "VaIN (vaginal intraepithelial neoplasia) procedures are precancer context, not invasive-cancer treatment; preserved as labeled by the source.",
+      "Lymph node dissection bounds preserved (pelvic nodes for upper vagina, groin nodes for lower vagina).",
+      "Investigational (immunotherapy/radiosensitizers), side-effects, trial, and follow-up sections outside the passage.",
+      "One image asset with caption and 'Credit: Terese Winslow (Illustrator)' retained verbatim (hysterectomy diagram); excluded from any text use."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    },
+    {
+     "candidate_id": "SUP-024-C02",
+     "file": "B02/passages/SUP-024-C02-vaginal-NHS-treatment.txt",
+     "sha256": "1b2f969b0cc28b9a4082b86f93ae5a20756a1e6451574465d8e586557a459cb2",
+     "bytes": 3274,
+     "source_family": "UK01 NHS unchanged eligible text route",
+     "publisher_date": "Page last reviewed: 07 November 2023; Next review due: 07 November 2026 (as displayed on page)",
+     "acceptance_result": "Suitable with exact limits",
+     "exact_limits": [
+      "UK source; care context is NHS, not local clinical policy. Unchanged-text route: no edits applied.",
+      "Surgery bounds preserved (early disease; radiotherapy failure; pelvic exenteration only if spread and no other treatment possible).",
+      "'Care after your treatment' follow-up section and review-date footer read and excluded from the passage.",
+      "Third-party 'Find out more' link blocks (Cancer Research UK) retained verbatim but excluded from evidence; targets not retrieved."
+     ],
+     "rights_status": "UNRESOLVED: exact-use and publication permission pending a separate gate; no permission inferred.",
+     "disk_match": true,
+     "results_md_match": true
+    }
+   ],
+   "note": "No blocking candidate gap; next decisions are the separate gates: exact use rights, provenance and label enforcement, technical validation."
+  }
+ ],
+ "conditional_dispositions": [
+  {
+   "check_id": "COND-bladder-cancer-follow_up",
+   "cancer": "bladder-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult treatment-page follow-up core plus a cancer-specific coping passage (recurrence commonly returns, regular exams, three concrete stressors, prep pointers); childhood companion separately labeled.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "B04 RET-001 re-verified the same NCI coping section on the live page (page date Updated April 27, 2023); disposition rests on retained evidence.",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-bladder-cancer-prevention",
+   "cancer": "bladder-cancer",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": "Any disease-specific bladder prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-bladder-cancer-prognosis",
+   "cancer": "bladder-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult bladder factor core (stage incl NMIBC/MIBC split, type, grade, age/health, NMIBC extras, MIBC CIS note, NMIBC often curable) plus labeled childhood companion (low grade, excellent after surgery).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-bladder-cancer-screening",
+   "cancer": "bladder-cancer",
+   "category": "screening",
+   "disposition": "Insufficient",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Generic intro plus bladder-specific risks only; no test inventory or recommendation statement in the direct set.",
+   "missing_scope": "Which tests screen for bladder cancer and the source-stated recommendation status.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-bladder-cancer-survival",
+   "cancer": "bladder-cancer",
+   "category": "survival",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Stage-split 5-year relative survival (97% bladder CIS alone, 71% localized, 39% regional, 8% metastatic) with relative-survival definition and worked example, plus population-statistics caveats. US NCI; page date April 27, 2023; in-situ figure labeled as in-situ scope.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-brain-cns-cancer-follow_up",
+   "cancer": "brain-cns-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult PDQ core with SPECT/PET recurrence-detection detail; five childhood companions separately labeled (unflagged DIPG treated as childhood on body evidence); benign-tumour context excluded, no TNM schema forced.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 6,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-brain-cns-cancer-prevention",
+   "cancer": "brain-cns-cancer",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted. Malignant-primary scope preserved by non-use.",
+   "missing_scope": "Any disease-specific brain/CNS prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-brain-cns-cancer-prognosis",
+   "cancer": "brain-cns-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult primary brain/spinal factor core (type/grade, site, resectability, residual, chromosome changes, new vs recurrent, health) with labeled metastatic subsection; four labeled childhood subtype companions (DIPG incl under-2-year note, AT/RT, medulloblastoma/embryonal, glioma). Benign-tumour context excluded; no TNM forced.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 5,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-brain-cns-cancer-screening",
+   "cancer": "brain-cns-cancer",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-brain-cns-cancer-survival",
+   "cancer": "brain-cns-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. The 2 shared general passages (survival-statistic types with population caveat; screening-bias effects on apparent survival) are flagged General context only and were never promoted to disease-specific coverage.",
+   "missing_scope": "Malignant primary adult CNS survival rates by type/grade; benign-tumour and childhood-subtype contexts stay separate; no TNM schema forced.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-breast-cancer-follow_up",
+   "cancer": "breast-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Survivorship-page core: regular exams, survivorship care plan, six-item recurrence-check list, financial-support box; female-scope statistics boundary preserved.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "B04 RET-006 re-verified the same NCI survivorship page (Posted December 2, 2025); its extra coping sections stay supportive-scope; disposition rests on retained evidence.",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-breast-cancer-prevention",
+   "cancer": "breast-cancer",
+   "category": "prevention",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "MedlinePlus core is substantive (lifestyle steps, high-risk medicines, very-high-risk mastectomy decision); mammogram line kept as a screening boundary, not prevention. Both NHS passages are thin openers. Female statistical scope; male passage separately labeled. No individualized advice.",
+   "missing_scope": null,
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-breast-cancer-prognosis",
+   "cancer": "breast-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Female factor core (type, size/spread, grade, biomarkers, personal factors, treatment response, gene tests, prognostic stage) plus labeled male companion with stage-specific 5-year relative survival (97.6/84.8/35.2, Updated Oct 13 2026) and labeled pregnancy companion (mixed research, no survival gain from ending pregnancy). Female stats pages state women-only scope.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 4,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-breast-cancer-screening",
+   "cancer": "breast-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "Routine mammography screening reduces deaths (women); harms, male companion, NZ and ES jurisdiction companions; research context labeled.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 7,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-breast-cancer-survival",
+   "cancer": "breast-cancer",
+   "category": "survival",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Female SEER 2016-2022: 91.9% all types; stage split 100.0/87.5/33.8; HR/HER2 subtype splits each with stage split. Female-only: male and childhood applicability undemonstrated; individual-prediction caveat only in shared general passage.",
+   "missing_scope": "Male and childhood breast survival figures.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-cervical-cancer-follow_up",
+   "cancer": "cervical-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Treatment-page core: monitoring during and after treatment, seven recurrence signs to report, every-3-to-4-months then 6-monthly schedule, checkup contents incl late-effects monitoring; abnormal-screening passages kept as a screening boundary; childhood companion labeled.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "B04 RET-007 re-verified the same NCI treatment section (Updated April 3, 2025); disposition rests on retained evidence.",
+   "proposed_request": null,
+   "direct_evidence_count": 4,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-cervical-cancer-prevention",
+   "cancer": "cervical-cancer",
+   "category": "prevention",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "WITHHELD_BY_CURRENT_GATE",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "Substantive multi-source coverage: NCI preventability plus HPV vaccination, timing, and condoms; WHO global vaccination and screening ages; MedlinePlus vaccination, screening, follow-up, smoking, and condoms; NZ vaccination and screening regime. US, global, and NZ jurisdictions labeled. Screening and follow-up cited only as the prevention mechanism; test detail stays in screening.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 8,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-cervical-cancer-prognosis",
+   "cancer": "cervical-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single complete adult factor passage (stage, adeno/SCC type, age/health, comorbidities incl HIV/immunocompromise, new vs recurrent).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-cervical-cancer-screening",
+   "cancer": "cervical-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "WITHHELD_BY_CURRENT_GATE",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "HPV/Pap/cotest, US age schedules, exceptions, risks, abnormal-result follow-up; WHO global and ES companions.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 16,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-cervical-cancer-survival",
+   "cancer": "cervical-cancer",
+   "category": "survival",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Stage-split 5-year relative survival (91% early stage with worked example, 60% nearby spread, 19% distant spread, 67% all people) plus population-statistics caveats. US NCI; page date April 27, 2023.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-colorectal-cancer-follow_up",
+   "cancer": "colorectal-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Colon and rectal routes each carry post-treatment CEA blood-test detail; routes kept distinct, anal cancer excluded; childhood companion labeled.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-colorectal-cancer-prevention",
+   "cancer": "colorectal-cancer",
+   "category": "prevention",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "PDQ protective factors (physical activity, aspirin with harm profile and delayed benefit, polyp removal with harms) plus WHO lifestyle list and MedlinePlus risk-factor, screening, polyp-removal, and exercise steps. NCI research passage is research context only. Anal cancer excluded. Polyp removal via screening cited as the prevention mechanism; test detail stays in screening.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 9,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-colorectal-cancer-prognosis",
+   "cancer": "colorectal-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Separate complete colon and rectal factor passages (stage, CEA/genetics, wall spread, blockage/perforation, resectability, health, new vs recurrent). Anal cancer excluded per queue boundary.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-colorectal-cancer-screening",
+   "cancer": "colorectal-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "US guidelines from 45, methods with intervals, risks, abnormal follow-up; MedlinePlus and ES companions; anal scope excluded.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 19,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-colorectal-cancer-survival",
+   "cancer": "colorectal-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Colon and rectal survival rates as distinct routes; anal cancer excluded.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-hodgkin-lymphoma-follow_up",
+   "cancer": "hodgkin-lymphoma",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult core is a brief generic-form explanation from the cancer-specific page (tests/check-ups during and after treatment, recurrence detection, treatment decisions); no named adult tests or schedule; childhood PET-timing detail stays childhood-only.",
+   "missing_scope": "Named adult Hodgkin follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-hodgkin-lymphoma-prevention",
+   "cancer": "hodgkin-lymphoma",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": "Any disease-specific Hodgkin lymphoma prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-hodgkin-lymphoma-prognosis",
+   "cancer": "hodgkin-lymphoma",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult factor core (B symptoms, stage, type, bloods, age/sex/health, new vs refractory vs recurrent; pregnancy option notes; usually curable if found and treated early) plus labeled childhood companion (bulky disease, B symptoms, bloods, effusions, risk-stratified; most curable).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-hodgkin-lymphoma-screening",
+   "cancer": "hodgkin-lymphoma",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-hodgkin-lymphoma-survival",
+   "cancer": "hodgkin-lymphoma",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Adult Hodgkin survival rates with subtype, stage, age, and jurisdiction labels.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-kidney-cancer-follow_up",
+   "cancer": "kidney-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult RCC core is generic-form with one RCC-named post-treatment sentence (CEA blood test, as published); RCC-only, renal pelvis/ureter excluded; Wilms and childhood companions labeled (Wilms unflagged, treated as childhood on body evidence).",
+   "missing_scope": "Deeper adult kidney follow-up specifics and non-RCC histology coverage.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-kidney-cancer-prevention",
+   "cancer": "kidney-cancer",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted. RCC-route boundaries untouched.",
+   "missing_scope": "Any disease-specific kidney prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-kidney-cancer-prognosis",
+   "cancer": "kidney-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single thin RCC-only passage (stage; age/health), reviewer-flagged Short. Real factor content but minimal depth and no non-RCC histology coverage.",
+   "missing_scope": "Broader kidney prognosis factor depth and non-RCC histology coverage (named; not a launch item).",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-kidney-cancer-screening",
+   "cancer": "kidney-cancer",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-kidney-cancer-survival",
+   "cancer": "kidney-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Kidney survival rates; renal pelvis/ureter excluded, childhood Wilms separately labeled.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-leukaemia-follow_up",
+   "cancer": "leukaemia",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Five adult subtype routes (ALL, AML, CLL, CML, hairy cell) carry a byte-identical generic-form core; no subtype-specific follow-up detail; subtype and adult/child boundaries kept with no blended claims; two childhood companions labeled.",
+   "missing_scope": "Subtype-specific adult follow-up tests and schedules.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; B04 RET-014 retrieved adult AML induction-phase supportive text, which is supportive-scope, not follow-up-scope",
+   "proposed_request": null,
+   "direct_evidence_count": 7,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-leukaemia-prevention",
+   "cancer": "leukaemia",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Sole direct candidate P-526380258b16a3d5a310-22 addresses preventing graft-versus-host disease after stem-cell transplant, a treatment complication, not prevention of leukaemia; excluded from prevention coverage and never presented as leukaemia prevention. Subtype boundaries (ALL/AML/CLL/CML) preserved by non-use.",
+   "missing_scope": "Any leukaemia risk-reduction content.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-leukaemia-prognosis",
+   "cancer": "leukaemia",
+   "category": "prognosis",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Subtype-split adult core: ALL, AML (incl treat-right-away and older-age notes), CML phase/blast factors, hairy cell (indolent course, durable remission, retreatable); labeled childhood AML/myeloid companion. No CLL prognosis passage and no general leukaemia passage in the direct set; no universal stage schema claimed.",
+   "missing_scope": "CLL prognosis factors and any general leukaemia prognosis passage (named; not a launch item).",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 5,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-leukaemia-screening",
+   "cancer": "leukaemia",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted; subtype boundaries preserved by non-use.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-leukaemia-survival",
+   "cancer": "leukaemia",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage. No subtype claim made.",
+   "missing_scope": "Subtype-split survival rates (ALL, AML, CLL, CML, hairy cell); adult/child pages separate; no universal stage I-IV schema.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lip-oral-cavity-cancer-follow_up",
+   "cancer": "lip-oral-cavity-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult core is a brief generic-form explanation from the cancer-specific page; no named tests or schedule; childhood companion labeled; pharynx and salivary contexts excluded.",
+   "missing_scope": "Named lip/oral-cavity follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lip-oral-cavity-cancer-prevention",
+   "cancer": "lip-oral-cavity-cancer",
+   "category": "prevention",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Shared head-and-neck PDQ page: oral-cavity applicability demonstrated via the quitting-smoking passage naming oral cavity explicitly (50 percent risk fall in 5 to 9 years, never-smoker level at 20 years) plus the oral-specific MedlinePlus steps (not smoking, limiting alcohol, dental exams). Pharyngeal and laryngeal sections excluded, consistent with the accepted C09-R01 limit.",
+   "missing_scope": null,
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 5,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lip-oral-cavity-cancer-prognosis",
+   "cancer": "lip-oral-cavity-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult factor core (stage, lip/oral site, vessel spread; smoking cessation before radiotherapy improves recovery chance; appearance/speech/eating treatment-option notes). Second-head-and-neck-cancer follow-up sentence is a follow-up boundary, labeled as such.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lip-oral-cavity-cancer-screening",
+   "cancer": "lip-oral-cavity-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Explicit no-standard-screening statement plus routine-check description and risks; nasopharyngeal sections out of cell scope.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 7,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lip-oral-cavity-cancer-survival",
+   "cancer": "lip-oral-cavity-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Lip/oral-cavity survival rates with site, stage, age, and jurisdiction labels.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-liver-cancer-follow_up",
+   "cancer": "liver-cancer",
+   "category": "follow_up",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general follow-up text only, never promoted.",
+   "missing_scope": "A liver-specific follow-up passage; HCC and bile-duct routes stay separate.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-liver-cancer-prevention",
+   "cancer": "liver-cancer",
+   "category": "prevention",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single substantive NCI passage: HBV vaccination (shown in children; adult effect unknown per source), chronic HBV treatment, and aflatoxin B1 reduction. Updated May 15, 2024. Liver and bile-duct routes kept separate.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-liver-cancer-prognosis",
+   "cancer": "liver-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Two separately labeled routes: liver factors (stage, liver function, health incl cirrhosis, early-treatment note; Updated May 15 2024) and bile-duct factors (duct level, stage, nerve/vein spread, resectability, PSC, CA 19-9, new vs recurrent; Updated May 24 2024). Extrahepatic bile-duct material excluded from C22 scope.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-liver-cancer-screening",
+   "cancer": "liver-cancer",
+   "category": "screening",
+   "disposition": "Insufficient",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Generic intro plus liver-specific risks only; no test inventory or eligible-population statement in the direct set.",
+   "missing_scope": "Which tests screen for liver cancer and the source-stated eligible population.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-liver-cancer-survival",
+   "cancer": "liver-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Liver survival rates with liver and bile-duct routes kept separate; extrahepatic bile-duct material excluded.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lung-cancer-follow_up",
+   "cancer": "lung-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "NSCLC and SCLC routes carry an identical generic-form core; routes kept distinct with no blended claim; PPB and tracheobronchial childhood companions labeled (PPB unflagged, treated as childhood on body evidence).",
+   "missing_scope": "Subtype-specific adult lung follow-up tests and schedules.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 4,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lung-cancer-prevention",
+   "cancer": "lung-cancer",
+   "category": "prevention",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "WITHHELD_BY_CURRENT_GATE",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "Substantive PDQ coverage of established factors (not smoking, quitting with 30 to 60 percent detail, radon) plus explicit-uncertainty factors (diet, activity) and no-effect factors (beta carotene, vitamin E), with MedlinePlus and NZ companions. NSCLC/SCLC/childhood histologies kept separate.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 12,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lung-cancer-prognosis",
+   "cancer": "lung-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "NSCLC factor core (stage, type, EGFR/ALK, symptoms, health; most not cured) and SCLC factor core (limited vs extensive, age/sex/health, chemo-radiation note; most not cured) plus labeled childhood tracheobronchial companion (rare entity, very good if resectable except rhabdomyosarcoma; not general childhood lung).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lung-cancer-screening",
+   "cancer": "lung-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "LDCT mortality benefit bounded to heavy-smoker trial population; x-ray/sputum ineffective; full risks.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 11,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-lung-cancer-survival",
+   "cancer": "lung-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "NSCLC, SCLC, and childhood-histology survival rates kept separate; no blended lung claim.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-melanoma-of-skin-follow_up",
+   "cancer": "melanoma-of-skin",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult core is a brief generic-form explanation from the cancer-specific page; no named tests or schedule; childhood companion labeled; cutaneous melanoma only, ocular and mucosal out of scope.",
+   "missing_scope": "Named cutaneous melanoma follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-melanoma-of-skin-prevention",
+   "cancer": "melanoma-of-skin",
+   "category": "prevention",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Supported claim is the explicit evidence-of-uncertainty: sunscreen and sun protection not proven to lower melanoma risk. Shared skin-site page: NMSC chemoprevention sections are not melanoma evidence and are excluded. Cutaneous melanoma only; ocular and mucosal out of scope.",
+   "missing_scope": null,
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 7,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-melanoma-of-skin-prognosis",
+   "cancer": "melanoma-of-skin",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single complete adult cutaneous factor passage (thickness/site, ulceration/bleeding, nodal burden, met count/site, LDH, BRAF, age/health). Ocular and mucosal out of scope.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-melanoma-of-skin-screening",
+   "cancer": "melanoma-of-skin",
+   "category": "screening",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Shared skin-site page; self plus clinical exam; no shown mortality reduction; cutaneous only.",
+   "missing_scope": null,
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 7,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-melanoma-of-skin-survival",
+   "cancer": "melanoma-of-skin",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Cutaneous melanoma survival rates; ocular and mucosal out of scope.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-mesothelioma-follow_up",
+   "cancer": "mesothelioma",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult core is a brief generic-form explanation (Updated May 16, 2025); no named tests or schedule; childhood companion labeled; multi-site scope kept honest.",
+   "missing_scope": "Named mesothelioma follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-mesothelioma-prevention",
+   "cancer": "mesothelioma",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": "Any disease-specific mesothelioma prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-mesothelioma-prognosis",
+   "cancer": "mesothelioma",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single complete adult factor passage (stage, size, resectability, effusion volume, age, activity, health incl lung/heart, cell type, WBC/hemoglobin, sex, new vs recurrent; Updated May 16 2025).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-mesothelioma-screening",
+   "cancer": "mesothelioma",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-mesothelioma-survival",
+   "cancer": "mesothelioma",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage. Multi-site scope kept honest by keeping the cell empty.",
+   "missing_scope": "Mesothelioma survival rates with site, stage, age, and jurisdiction labels.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-hodgkin-lymphoma-follow_up",
+   "cancer": "non-hodgkin-lymphoma",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult NHL, AIDS-related, and mycosis fungoides routes carry an identical generic-form core; no subtype-specific detail; childhood companion labeled; GCO statistical-classification conflict untouched.",
+   "missing_scope": "Subtype-specific adult NHL follow-up tests and schedules.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 4,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-hodgkin-lymphoma-prevention",
+   "cancer": "non-hodgkin-lymphoma",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted. No subtype claim made.",
+   "missing_scope": "Any disease-specific NHL prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-hodgkin-lymphoma-prognosis",
+   "cancer": "non-hodgkin-lymphoma",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Subtype-split adult core: NHL factors (B symptoms, stage, type, LDH, gene changes, age/sex/health, new vs refractory vs recurrent; pregnancy notes), AIDS-related factors (stage, age, CD4, extranodal sites, IV drug history, performance status), mycosis fungoides/Sezary factors (stage, lesion type, age/sex; hard to cure, usually palliative, early-stage may live many years); labeled childhood NHL companion.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 4,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-hodgkin-lymphoma-screening",
+   "cancer": "non-hodgkin-lymphoma",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-hodgkin-lymphoma-survival",
+   "cancer": "non-hodgkin-lymphoma",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage. No subtype claim made.",
+   "missing_scope": "Adult and childhood NHL survival rates with subtype scope retained; GCO classification conflict untouched.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-melanoma-skin-cancer-follow_up",
+   "cancer": "non-melanoma-skin-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Generic core plus cancer-specific BCC/SCC 5-year recurrence note and skin-check prompt; BCC/precancer incidence note preserved (educational BCC coverage is broader than GCO incidence, which excludes BCC).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-melanoma-skin-cancer-prevention",
+   "cancer": "non-melanoma-skin-cancer",
+   "category": "prevention",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "NMSC-specific uncertainty coverage: sunscreen and sun avoidance not known to lower NMSC risk, with the shown sunburn and actinic-keratosis nuance and expert suggestions labeled as unproven, plus the NMSC chemoprevention inventory. Melanoma sentences in the shared page are excluded. BCC/precancer incidence note preserved.",
+   "missing_scope": null,
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 7,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-melanoma-skin-cancer-prognosis",
+   "cancer": "non-melanoma-skin-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "SCC prognosis factor core (stage, immunosuppression, tobacco, health) within a passage whose BCC content states treatment-option factors only. BCC prognosis factors absent; BCC/precancer incidence note preserved (educational BCC coverage broader than GCO incidence, which excludes BCC).",
+   "missing_scope": "BCC prognosis factors (named; not a launch item).",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-melanoma-skin-cancer-screening",
+   "cancer": "non-melanoma-skin-cancer",
+   "category": "screening",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Shared skin-site page; melanoma-specific sentences excluded from NMSC applicability; BCC incidence note preserved.",
+   "missing_scope": null,
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 7,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-non-melanoma-skin-cancer-survival",
+   "cancer": "non-melanoma-skin-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "NMSC survival rates; precancer is not invasive cancer; BCC/GCO incidence note preserved.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-oesophageal-cancer-follow_up",
+   "cancer": "oesophageal-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult core is a brief generic-form explanation from the cancer-specific page; no named tests or schedule; childhood companion labeled.",
+   "missing_scope": "Named oesophageal follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-oesophageal-cancer-prevention",
+   "cancer": "oesophageal-cancer",
+   "category": "prevention",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Subtype-split substantive coverage: SCC (avoid tobacco and alcohol; NSAIDs with serious harm profile) and adenocarcinoma (NSAIDs with harms; radiofrequency ablation of Barrett abnormal cells as precancer treatment). RFA is a precancer-treatment setting, not general-population prevention. No individualized advice.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-oesophageal-cancer-prognosis",
+   "cancer": "oesophageal-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single adult factor passage (stage incl extent, resectability, health; early-better, often advanced at diagnosis, rarely curable at later stages; trial pointer; Updated May 12 2025). SCC/adenocarcinoma split not stated in source; none imposed.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-oesophageal-cancer-screening",
+   "cancer": "oesophageal-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Explicit no-standard-test statement plus trials and risks.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-oesophageal-cancer-survival",
+   "cancer": "oesophageal-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Oesophageal survival rates with histology, stage, age, and jurisdiction labels.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-ovarian-cancer-follow_up",
+   "cancer": "ovarian-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "Epithelial and germ-cell routes carry an identical generic-form core; routes kept distinct, fallopian-tube/primary-peritoneal title context labeled beyond C56, germ-cell/childhood/borderline boundaries kept; the pending stored state resolves with these limits recorded.",
+   "missing_scope": "Subtype-specific ovarian follow-up tests and schedules.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-ovarian-cancer-prevention",
+   "cancer": "ovarian-cancer",
+   "category": "prevention",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "Substantive PDQ protective factors (oral contraceptives, tubal ligation, giving birth, salpingectomy, breastfeeding, counseling-gated risk-reducing salpingo-oophorectomy with infertility, menopause, and residual peritoneal-risk discussion). Epithelial scope with fallopian-tube/peritoneal sections labeled beyond C56; germ-cell, childhood, and borderline contexts excluded.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 9,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-ovarian-cancer-prognosis",
+   "cancer": "ovarian-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "Epithelial factor core (type/burden, stage/grade, ascites, resectability, BRCA1/2, age/health, new vs recurrent; fallopian-tube/primary-peritoneal sections beyond C56 labeled) and germ-cell core (type, size, stage, histology, health; usually cured if found and treated early). Stored/pending cell with full retained support.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-ovarian-cancer-screening",
+   "cancer": "ovarian-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "PRESENT_REVIEW_PENDING",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "Studied tests not shown to cut deaths; full risks; fallopian/primary-peritoneal sections out of C56 scope.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 9,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-ovarian-cancer-survival",
+   "cancer": "ovarian-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Ovarian (C56) survival rates; fallopian-tube/primary-peritoneal, germ-cell/childhood, and borderline contexts stay separate.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-pancreatic-cancer-follow_up",
+   "cancer": "pancreatic-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "General pancreatic coping core (prescription renewal, symptom help, appointment-burden specifics) plus a labeled NET treatment-follow-up route; childhood companion labeled; no blended ductal claim beyond what the coping text states.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-pancreatic-cancer-prevention",
+   "cancer": "pancreatic-cancer",
+   "category": "prevention",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Explicit source statement that nothing can prevent pancreatic cancer, paired with modifiable risk-lowering factors (quit smoking, limit alcohol, healthy weight and diet). Posted July 30, 2026. NCI research passage is research-only; its no-screening-test sentence is a screening boundary, not prevention evidence.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-pancreatic-cancer-prognosis",
+   "cancer": "pancreatic-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Ductal adenocarcinoma core (intro scoping stats to ductal; stage, resection, health/weight-loss/function, grade, CA 19-9/CEA, treatment response, BRCA/PALB2; most late-stage incurable, treatment goals stated) plus labeled NET companion with SEER 2015-2021 stage-specific 5-year relative survival (91/64/19, overall 48%). Nomogram passage is a statistical-tool pointer and coping passage (Posted Jul 30 2026) is a supportive boundary; both labeled, neither used as prognosis-factor evidence.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 5,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-pancreatic-cancer-screening",
+   "cancer": "pancreatic-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No standard tests; average-risk not recommended; increased-risk screening with tests, harms, trials; research context.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 10,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-pancreatic-cancer-survival",
+   "cancer": "pancreatic-cancer",
+   "category": "survival",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Overall 5-year relative survival 13% plus SEER 2015-2021 stage split (44% localized, 17% regional, 3% distant) with relative-survival definition. US NCI SEER; no page date in retained text; caveat only in shared general passage.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-penile-cancer-follow_up",
+   "cancer": "penile-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single adult passage, brief generic-form explanation (Updated May 16, 2025); no named tests or schedule; batch-01 penile diagnosis/treatment candidates untouched and not reopened.",
+   "missing_scope": "Named penile follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; batch-01 covers penile diagnosis and treatment only, not follow-up",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-penile-cancer-prevention",
+   "cancer": "penile-cancer",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted. Batch-01 penile diagnosis/treatment candidates untouched and not reopened.",
+   "missing_scope": "Any disease-specific penile prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-penile-cancer-prognosis",
+   "cancer": "penile-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single adult factor passage (stage, location/size, new vs recurrent; Updated May 16 2025). Batch-01 penile diagnosis/treatment candidates untouched and not reopened.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-penile-cancer-screening",
+   "cancer": "penile-cancer",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-penile-cancer-survival",
+   "cancer": "penile-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage. Batch-01 penile diagnosis/treatment candidates untouched and not reopened.",
+   "missing_scope": "Penile survival rates with stage, age, and jurisdiction labels.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-prostate-cancer-follow_up",
+   "cancer": "prostate-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single adult passage, brief generic-form explanation; no named tests or schedule; disposition rests on the treatment-PDQ passage body read, not the screening-PDQ routing locator.",
+   "missing_scope": "Named prostate follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-prostate-cancer-prevention",
+   "cancer": "prostate-cancer",
+   "category": "prevention",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Substantive PDQ coverage (dietary folate nuance versus supplement harm signal; finasteride and dutasteride with PCPT/REDUCE trial populations, side effects, and unknown mortality effect) plus MedlinePlus lifestyle steps. No individualized advice.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 6,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-prostate-cancer-prognosis",
+   "cancer": "prostate-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single adult factor passage (stage incl PSA/Gleason/Grade Group/extent/spread, age, new vs recurrent; comorbidity/side-effect/history/wishes option notes; most men do not die of it).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-prostate-cancer-screening",
+   "cancer": "prostate-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No standard test; DRE/PSA/PCA3; shared decision 55-69, not 70+, higher-risk groups; quantified harms; minor source typo noted.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 12,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-prostate-cancer-survival",
+   "cancer": "prostate-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Prostate survival rates with stage, age, and jurisdiction labels.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-salivary-gland-cancer-follow_up",
+   "cancer": "salivary-gland-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult core is a brief generic-form explanation; no named tests or schedule and no major/minor gland split, so general salivary coverage with that label; childhood companion labeled.",
+   "missing_scope": "Major-gland-specific salivary follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-salivary-gland-cancer-prevention",
+   "cancer": "salivary-gland-cancer",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted. Major-gland scope preserved by non-use.",
+   "missing_scope": "Any disease-specific salivary-gland prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-salivary-gland-cancer-prognosis",
+   "cancer": "salivary-gland-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult factor core (stage/size, gland type, cell type, age/health) plus labeled childhood companion (spread/resectability; usually good). Passage does not split major vs minor glands, so direct C07-C08 statistical alignment needs a labeled major-gland selection the text cannot supply.",
+   "missing_scope": "Major-gland-split salivary prognosis text (named; not a launch item).",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-salivary-gland-cancer-screening",
+   "cancer": "salivary-gland-cancer",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-salivary-gland-cancer-survival",
+   "cancer": "salivary-gland-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Major salivary-gland survival rates for direct C07-C08 alignment; minor-gland scope labeled.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-stomach-cancer-follow_up",
+   "cancer": "stomach-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Treatment-page core with CEA/CA 19-9 tumor-marker detail (Updated April 10, 2025) plus a cancer-specific coping passage (regular exams, stress specifics); childhood companion labeled.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 3,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-stomach-cancer-prevention",
+   "cancer": "stomach-cancer",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Sole direct candidate P-d131485e5b2040c17d27-2 is a GP symptom-check prompt (get symptoms checked; anyone can get stomach cancer) with no risk-reduction content; excluded from prevention coverage and never presented as prevention. Note: queue label says included-scoped while routing says GENERAL CONTEXT ONLY; disposition rests on the passage body.",
+   "missing_scope": "Any stomach risk-reduction content.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-stomach-cancer-prognosis",
+   "cancer": "stomach-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single adult factor passage (stage incl nodal/distant spread, health; early-better, often advanced at diagnosis, rarely cured at advanced stages).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-stomach-cancer-screening",
+   "cancer": "stomach-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No standard US average-risk tests; research ongoing; risks with endoscopy complications.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-stomach-cancer-survival",
+   "cancer": "stomach-cancer",
+   "category": "survival",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Overall 5-year relative survival 36% with worked example plus stage split (75% localized, 35% regional, 7% metastatic) and population-statistics caveats. US NCI; page date May 31, 2023.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-thyroid-cancer-follow_up",
+   "cancer": "thyroid-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult core is generic-form only; rich follow-up specifics exist solely in the childhood passage (ultrasound/whole-body scan/thyroglobulin, lifelong hormone monitoring) and never carry adult coverage.",
+   "missing_scope": "Adult thyroid-specific follow-up tests and schedule.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-thyroid-cancer-prevention",
+   "cancer": "thyroid-cancer",
+   "category": "prevention",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "WITHHELD_BY_CURRENT_GATE",
+    "noncommercial": "PRESENT_REVIEW_PENDING"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted. Ordinary state already withheld; this disposition resolves the pending noncommercial state toward unavailability.",
+   "missing_scope": "Any disease-specific thyroid prevention content; no absence-of-prevention claim inferred.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-thyroid-cancer-prognosis",
+   "cancer": "thyroid-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Adult factor core (age, type, stage, complete resection, MEN 2B, health, new vs recurrent) plus labeled childhood companion (age, type, size, spread, resection; papillary/follicular very good).",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-thyroid-cancer-screening",
+   "cancer": "thyroid-cancer",
+   "category": "screening",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No standard test; no shown mortality benefit; incidental routes; risks.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 7,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-thyroid-cancer-survival",
+   "cancer": "thyroid-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Thyroid survival rates with subtype, stage, age, and jurisdiction labels.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-uterine-corpus-cancer-follow_up",
+   "cancer": "uterine-corpus-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Endometrial and sarcoma routes carry an identical generic-form core (November 2020 / March 2025 page dates); routes kept distinct, neither represents all C54 disease.",
+   "missing_scope": "Route-specific uterine follow-up tests and schedules.",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-uterine-corpus-cancer-prevention",
+   "cancer": "uterine-corpus-cancer",
+   "category": "prevention",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Substantive endometrial coverage (pregnancy/breastfeeding, hormonal contraceptives with clot/stroke risk, bariatric-surgery nuance, physical activity, no-effect diet/vitamin findings, insufficient-evidence hair-product note) plus MedlinePlus uterine companion. Endometrial scope only; uterine sarcoma not covered and no passage represents all C54 disease.",
+   "missing_scope": null,
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 9,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-uterine-corpus-cancer-prognosis",
+   "cancer": "uterine-corpus-cancer",
+   "category": "prognosis",
+   "disposition": "Supported with stated scope",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Two distinct labeled routes: endometrial factors (stage, cell appearance, progesterone response; usually curable, diagnosed early; Updated Nov 13 2020) and sarcoma factors (stage, type/size, health, new vs recurrent). No endometrial passage represents all C54 disease.",
+   "missing_scope": null,
+   "gap_class": "none",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 2,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-uterine-corpus-cancer-screening",
+   "cancer": "uterine-corpus-cancer",
+   "category": "screening",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Endometrial only; no standard test; sampling unproven; sarcoma not covered.",
+   "missing_scope": null,
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 6,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-uterine-corpus-cancer-survival",
+   "cancer": "uterine-corpus-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Endometrial and uterine-sarcoma survival rates as distinct routes; no endometrial passage represents all C54 disease.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-vaginal-cancer-follow_up",
+   "cancer": "vaginal-cancer",
+   "category": "follow_up",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Single adult passage covers during-treatment monitoring only (truncated generic form; the post-treatment surveillance sentence is absent); general passages supply post-treatment concepts as general-only context, never promoted.",
+   "missing_scope": "Post-treatment vaginal surveillance text (recurrence monitoring after treatment ends).",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved follow-up-scope text for this cancer",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-vaginal-cancer-prevention",
+   "cancer": "vaginal-cancer",
+   "category": "prevention",
+   "disposition": "Supported with limits",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "Narrow but substantive HPV-vaccination-only coverage (MedlinePlus: vaccines may reduce risk; most protection before HPV exposure). Primary-vaginal scope; broader prevention inventory not claimed.",
+   "missing_scope": "Broader vaginal prevention content beyond HPV vaccination (named; not a launch item).",
+   "gap_class": "narrowed; exact missing scope named, not a launch item",
+   "batch_crossref": "none; no authorized batch retrieved prevention-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 1,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-vaginal-cancer-prognosis",
+   "cancer": "vaginal-cancer",
+   "category": "prognosis",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; 5 shared general passages only (prognosis concepts, factor classes, personal-decision, cure/remission, video pointer). Per queue routing action, disease-specific answers stay unavailable on general text alone; no absence claim inferred.",
+   "missing_scope": "Vaginal prognosis factors passage (routing points to the vaginal PDQ prognosis section).",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved prognosis-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-vaginal-cancer-screening",
+   "cancer": "vaginal-cancer",
+   "category": "screening",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates; general overview text only, never promoted.",
+   "missing_scope": null,
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved screening-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  },
+  {
+   "check_id": "COND-vaginal-cancer-survival",
+   "cancer": "vaginal-cancer",
+   "category": "survival",
+   "disposition": "Not demonstrated",
+   "queue_states": {
+    "ordinary": "NOT_STORED",
+    "noncommercial": "NOT_STORED"
+   },
+   "disposition_note": "No direct candidates. General passages only; never promoted to disease-specific coverage.",
+   "missing_scope": "Vaginal survival rates with stage, age, and jurisdiction labels.",
+   "gap_class": "honest permissible gap; no retrieval proposed (outside the agreed launch offer)",
+   "batch_crossref": "none; no authorized batch retrieved survival-scope text",
+   "proposed_request": null,
+   "direct_evidence_count": 0,
+   "reconciliation": "preserved verbatim; new side-effects/supportive companions create no cross-category change"
+  }
+ ],
+ "supersedes_prose": "OD-01 27/4/3 split claim; OD-03/OD-04 blanket rule questions (settled rule applied)"
+}

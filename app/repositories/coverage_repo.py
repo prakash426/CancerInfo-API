@@ -41,6 +41,7 @@ class CoverageRepository:
             })
         return {
             "total_cancers": len(cancers),
+            "supported_cancers": sum(1 for entry in coverage if entry["total_records"] > 0),
             "total_sources": len(sources),
             "total_content_records": len(records),
             "total_source_documents": len(documents),

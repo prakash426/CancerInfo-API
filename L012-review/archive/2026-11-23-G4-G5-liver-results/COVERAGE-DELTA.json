@@ -1,0 +1,421 @@
+{
+  "date": "2026-11-23",
+  "worker": "synthesis",
+  "baseline_fixed": {
+    "meet": 86,
+    "with_limits": 90,
+    "unmet": 24
+  },
+  "after": {
+    "meet": 86,
+    "with_limits": 90,
+    "unmet": 24
+  },
+  "delta": {
+    "meet": 0,
+    "with_limits": 0,
+    "unmet": 0
+  },
+  "derivation": "Before/after derived from the fixed baseline (86 meet / 90 with limits / 24 unmet). All 24 assigned cells keep their minimum unmet/OPEN: 0 minima covered because only general/narrow companion text was found and companion text is companion-only by the settled rule. The 12 cells with new companion records gain no readiness until the new-approval gates pass, so the with-limits count is unchanged. Authoritative matrix unaltered; no launch-readiness claim.",
+  "cells": [
+    {
+      "review_id": "C01-R07",
+      "request_id": "RET-001",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 2 planned + 2 documented alternatives)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C03-R07",
+      "request_id": "RET-006",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Suitable with exact limits (new general companion; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-006-C02"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C04-R07",
+      "request_id": "RET-007",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 2 planned + 1 documented alternative)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C05-R07",
+      "request_id": "RET-009",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Suitable with exact limits (new general companion; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-009-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C06-R07",
+      "request_id": "RET-011",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 2 planned + 1 documented alternative)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C07-R07",
+      "request_id": "RET-012",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 2 planned + 1 documented alternative)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C08-R07",
+      "request_id": "RET-014",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 2 planned + 1 documented alternative)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C09-R07",
+      "request_id": "RET-015",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Suitable with exact limits (new general companion; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-015-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C10-R07",
+      "request_id": "RET-017",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 2 planned + 1 documented alternative)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C11-R07",
+      "request_id": "RET-019",
+      "worker": "G4a",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 2 planned + 1 documented alternative)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C12-R07",
+      "request_id": "RET-021",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Suitable with exact limits (new general companion via shared file; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-021-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C13-R07",
+      "request_id": "RET-023",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 3 planned + 2 documented alternatives)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C14-R07",
+      "request_id": "RET-025",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 3 planned + 2 documented alternatives)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C16-R07",
+      "request_id": "RET-027",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 3 planned + 2 documented alternatives)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C17-R07",
+      "request_id": "RET-029",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Suitable with exact limits (new general companion via shared file; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-029-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C19-R07",
+      "request_id": "RET-033",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 3 planned + 2 documented alternatives)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C20-R07",
+      "request_id": "RET-035",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Insufficient (no new suitable material; stop after 3 planned + 2 documented alternatives)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C21-R07",
+      "request_id": "RET-036",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Suitable with exact limits (new general companion via shared file; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-036-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C24-R07",
+      "request_id": "RET-040",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Suitable with exact limits (new general companion; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-040-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C25-R07",
+      "request_id": "RET-042",
+      "worker": "G4b",
+      "group": "G4",
+      "suitability": "Suitable with exact limits (new general companion via shared file; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-042-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C07-R08",
+      "request_id": "RET-013",
+      "worker": "G5",
+      "group": "G5",
+      "suitability": "Suitable with exact limits (3 new general companions; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-013-C01",
+        "RET-013-C02",
+        "RET-013-C03"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C12-R08",
+      "request_id": "RET-022",
+      "worker": "G5",
+      "group": "G5",
+      "suitability": "Suitable with exact limits (2 new general companions; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-022-C01",
+        "RET-022-C02"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C23-R08",
+      "request_id": "RET-039",
+      "worker": "G5",
+      "group": "G5",
+      "suitability": "Suitable with exact limits (1 new general companion; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-039-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    },
+    {
+      "review_id": "C10-R08",
+      "request_id": "RET-018",
+      "worker": "LIVER",
+      "group": "liver",
+      "suitability": "Suitable with exact limits (1 narrow cryoablation companion; SEPARATE from minimum)",
+      "minimum_before": "unmet/OPEN",
+      "minimum_after": "unmet/OPEN (unchanged)",
+      "minimum_covered": false,
+      "new_companion_records": [
+        "RET-018-C01"
+      ],
+      "readiness_change": "none (no demonstrated change to readiness; new companions pending approval gates)"
+    }
+  ],
+  "cells_with_new_companion_records": 12,
+  "cells_insufficient_no_collection": 12,
+  "new_approval_dependencies": [
+    {
+      "file": "passages/COMP-GEN-IMMUNO-01-NCI-immunotherapy-side-effects.txt",
+      "sha256": "c8c8af207c7245f457850f0041ef5cceb75946e2701f11e9569c88b095896532",
+      "bytes": 2064,
+      "applies_to": [
+        "C07-R08/RET-013-C01",
+        "C12-R08/RET-022-C01"
+      ],
+      "gate": "eligible version + rights assessment + owner approval + implementation (all pending; D1 cannot cover)"
+    },
+    {
+      "file": "passages/COMP-GEN-SURGERY-01-NCI-surgery-risks-aftercare.txt",
+      "sha256": "21f38606b539e691265c84aa4a729ae86dee36b5b51993115a4a49a8dcceb855",
+      "bytes": 2246,
+      "applies_to": [
+        "C07-R08/RET-013-C03",
+        "C23-R08/RET-039-C01"
+      ],
+      "gate": "eligible version + rights assessment + owner approval + implementation (all pending; D1 cannot cover)"
+    },
+    {
+      "file": "passages/COMP-GEN-TARGETED-01-NCI-targeted-side-effects.txt",
+      "sha256": "e32c84a626726afce79246f08d45cdd8da73630fce666c058e630c4f78b54803",
+      "bytes": 1621,
+      "applies_to": [
+        "C07-R08/RET-013-C02",
+        "C12-R08/RET-022-C02"
+      ],
+      "gate": "eligible version + rights assessment + owner approval + implementation (all pending; D1 cannot cover)"
+    },
+    {
+      "file": "passages/RET-006-C02-breast-NCI-lymphedema-selfcare.txt",
+      "sha256": "44140f69613132524f62d3e2a0eaf9e5656a0f4089096a120995ad0c27c42b96",
+      "bytes": 2520,
+      "applies_to": [
+        "C03-R07/RET-006-C02",
+        "C12-R07/RET-021-C01"
+      ],
+      "gate": "eligible version + rights assessment + owner approval + implementation (all pending; D1 cannot cover)"
+    },
+    {
+      "file": "passages/RET-009-C01-colorectal-NHS-colostomy-recovery.txt",
+      "sha256": "8ff79e979d91babbf7d87ac8d2cac961bc689097b4b3faff2741e67b64aabd6f",
+      "bytes": 2718,
+      "applies_to": [
+        "C05-R07/RET-009-C01"
+      ],
+      "gate": "eligible version + rights assessment + owner approval + implementation (all pending; D1 cannot cover)"
+    },
+    {
+      "file": "passages/RET-015-C01-liporal-NCI-oral-care-nutrition-swallow.txt",
+      "sha256": "436304ab3974bf51f01113daf50f9321370806779c620aacb0bcaf6367df1ad1",
+      "bytes": 8737,
+      "applies_to": [
+        "C09-R07/RET-015-C01",
+        "C21-R07/RET-036-C01"
+      ],
+      "gate": "eligible version + rights assessment + owner approval + implementation (all pending; D1 cannot cover)"
+    },
+    {
+      "file": "passages/RET-018-C01-liver-NCI-cryosurgery-liver-effects.txt",
+      "sha256": "7d171cf5763b5d688244bf2d894ce7147adcddb1069863b7a64b2f0b0a16581e",
+      "bytes": 889,
+      "applies_to": [
+        "C10-R08/RET-018-C01"
+      ],
+      "gate": "eligible version + rights assessment + owner approval + implementation (all pending; D1 cannot cover)"
+    },
+    {
+      "file": "passages/RET-040-C01-uterine-NHS-hysterectomy-recovery.txt",
+      "sha256": "def864ce7fd42cb3e456599d8581a4038a415f81772c0df51d2ea5a22d0c1b4e",
+      "bytes": 4923,
+      "applies_to": [
+        "C24-R07/RET-040-C01",
+        "C17-R07/RET-029-C01",
+        "C25-R07/RET-042-C01"
+      ],
+      "gate": "eligible version + rights assessment + owner approval + implementation (all pending; D1 cannot cover)"
+    }
+  ],
+  "profile_readiness_note": "Readiness recalculated only for cells with demonstrated changes: none demonstrated a readiness-affecting change, so no profile readiness value moves."
+}
