@@ -3,12 +3,24 @@ Ingestion Pipeline (Sections 31-35)
 
 Source/document/section identity handling (CIAPI-L005/L007/L009):
 
-- Records are resolved per source document and section identity, never by
-  bare cancer/category/country. One source can no longer overwrite another
-  source's content or inherit its citations.
-- Content and provenance links change atomically per document inside a
-  savepoint: a failing document rolls back without retiring or altering
-  valid content from any source.
+- Records are resolved by full source/document/section identity (source,
+  document, cancer, category, subcategory, audience), never by bare
+  cancer/category/country. One source can no longer overwrite another
+  source's content or inherit its citations, and two legitimate
+  same-category sections resolve to independent records. Legacy NULL
+  subcategory/audience values match only default identities; ambiguous
+  legacy matches are refused.
+- Content and provenance links change atomically per document inside one
+  database transaction: a failing document rolls back without retiring or
+  altering valid content from any source.
+- The unchanged-document shortcut is source-scoped, and documents carrying
+  an ELIGIBLE publication decision are never silently replaced: upstream
+  changes to approved documents fail closed for controlled review.
+- Job classification is honest: retrieval alone is never success,
+  PARTIAL_SUCCESS requires applied work plus failures, zero-discovery
+  succeeds with zero counts, and FAILED runs preserve the previous
+  successful-crawl timestamp. Catastrophic failures roll back before the
+  FAILED status is persisted.
 - Version rows carry JSON provenance snapshots (shared with the controlled
   refresh path) instead of free-text reasons, so historical citations stay
   traceable. Snapshots without verifiable provenance stay internal.
@@ -81,7 +93,21 @@ def build_ingestion_snapshot(
 
 
 def _section_identity(section, category: str):
-    return (category, section.subcategory or category, section.audience)
+    return (category, section.subcategory or category, section.audience or "patient")
+
+
+def _record_identity(record) -> tuple:
+    """Normalized stored identity; NULLs collapse only to model defaults.
+
+    A legacy row with NULL subcategory/audience can therefore match only a
+    default-identity section, never a specialized one. Two such legacy rows
+    normalize identically and are refused as ambiguous.
+    """
+    return (
+        record.category,
+        record.subcategory or record.category,
+        record.audience or "patient",
+    )
 
 
 def _ingest_document(
@@ -105,196 +131,203 @@ def _ingest_document(
     if len(identities) != len(set(identities)):
         raise DocumentIngestionError("Ambiguous duplicate section identity")
 
-    with db.begin_nested():
-        cancer = db.query(Cancer).filter(Cancer.slug == norm_doc.cancer_slug).first()
-        if not cancer:
-            cancer = Cancer(
-                slug=norm_doc.cancer_slug,
-                canonical_name=norm_doc.source_cancer_name,
-                anatomical_site=norm_doc.source_cancer_name,
-            )
-            db.add(cancer)
-            db.flush()
-
-        doc = (
-            db.query(SourceDocument)
-            .filter(
-                SourceDocument.source_id == source.id,
-                SourceDocument.original_url == norm_doc.original_url,
-            )
-            .first()
+    # One document, one database transaction: the caller commits on success
+    # and rolls back on any failure. No savepoint is used: a released
+    # savepoint must never be relied on to discard work on rollback.
+    cancer = db.query(Cancer).filter(Cancer.slug == norm_doc.cancer_slug).first()
+    if not cancer:
+        cancer = Cancer(
+            slug=norm_doc.cancer_slug,
+            canonical_name=norm_doc.source_cancer_name,
+            anatomical_site=norm_doc.source_cancer_name,
         )
-        if doc is None:
-            doc = SourceDocument(
-                source_id=source.id,
-                original_url=norm_doc.original_url,
-                canonical_url=norm_doc.canonical_url,
-                title=norm_doc.title,
-                canonical_cancer_id=cancer.id,
-                source_cancer_name=norm_doc.source_cancer_name,
-                language=norm_doc.language,
-                country_code=norm_doc.country_code,
-                jurisdiction_scope=norm_doc.jurisdiction_scope,
-                source_updated_at=norm_doc.source_updated_at,
-                content_hash=norm_doc.content_hash,
-                processing_status="PROCESSED",
-                publication_status=PublicationStatus.REVIEW_REQUIRED.value,
-                license_status=LicenseStatus.REVIEW_REQUIRED.value,
-                quarantine_reason="Newly discovered document pending rights review",
-                third_party_permission_status="UNREVIEWED",
-                redistribution_allowed=False,
-                commercial_redistribution_allowed=False,
-                retrieved_at=datetime.utcnow(),
-                last_verified_at=datetime.utcnow(),
-            )
-            db.add(doc)
-            db.flush()
-        else:
-            doc.content_hash = norm_doc.content_hash
-            doc.canonical_url = norm_doc.canonical_url
-            doc.title = norm_doc.title
-            doc.source_updated_at = norm_doc.source_updated_at
-            doc.last_verified_at = datetime.utcnow()
+        db.add(cancer)
+        db.flush()
 
-        section_url = norm_doc.canonical_url
-        for sec, cat in zip(norm_doc.sections, categories):
-            # Scope to this source and document: never adopt or overwrite
-            # records provenanced to another source.
-            candidates = (
-                db.query(ContentRecord)
-                .join(
-                    ContentSource,
-                    ContentSource.content_record_id == ContentRecord.id,
-                )
-                .filter(
-                    ContentRecord.canonical_cancer_id == cancer.id,
-                    ContentRecord.category == cat,
-                    ContentRecord.country_code == norm_doc.country_code,
-                    ContentSource.source_id == source.id,
-                    ContentSource.source_document_id == doc.id,
-                )
-                .all()
+    doc = (
+        db.query(SourceDocument)
+        .filter(
+            SourceDocument.source_id == source.id,
+            SourceDocument.original_url == norm_doc.original_url,
+        )
+        .first()
+    )
+    if doc is None:
+        doc = SourceDocument(
+            source_id=source.id,
+            original_url=norm_doc.original_url,
+            canonical_url=norm_doc.canonical_url,
+            title=norm_doc.title,
+            canonical_cancer_id=cancer.id,
+            source_cancer_name=norm_doc.source_cancer_name,
+            language=norm_doc.language,
+            country_code=norm_doc.country_code,
+            jurisdiction_scope=norm_doc.jurisdiction_scope,
+            source_updated_at=norm_doc.source_updated_at,
+            content_hash=norm_doc.content_hash,
+            processing_status="PROCESSED",
+            publication_status=PublicationStatus.REVIEW_REQUIRED.value,
+            license_status=LicenseStatus.REVIEW_REQUIRED.value,
+            quarantine_reason="Newly discovered document pending rights review",
+            third_party_permission_status="UNREVIEWED",
+            redistribution_allowed=False,
+            commercial_redistribution_allowed=False,
+            retrieved_at=datetime.utcnow(),
+            last_verified_at=datetime.utcnow(),
+        )
+        db.add(doc)
+        db.flush()
+    else:
+        doc.content_hash = norm_doc.content_hash
+        doc.canonical_url = norm_doc.canonical_url
+        doc.title = norm_doc.title
+        doc.source_updated_at = norm_doc.source_updated_at
+        doc.last_verified_at = datetime.utcnow()
+
+    section_url = norm_doc.canonical_url
+    for sec, cat in zip(norm_doc.sections, categories):
+        # Resolve by full source/document/section identity so two
+        # legitimate same-category sections never overwrite each other,
+        # and records provenanced to another source are never adopted.
+        wanted = _section_identity(sec, cat)
+        candidates = (
+            db.query(ContentRecord)
+            .join(
+                ContentSource,
+                ContentSource.content_record_id == ContentRecord.id,
             )
-            if len(candidates) > 1:
+            .filter(
+                ContentRecord.canonical_cancer_id == cancer.id,
+                ContentRecord.category == cat,
+                ContentRecord.country_code == norm_doc.country_code,
+                ContentSource.source_id == source.id,
+                ContentSource.source_document_id == doc.id,
+            )
+            .all()
+        )
+        matches = [rec for rec in candidates if _record_identity(rec) == wanted]
+        if len(matches) > 1:
+            raise DocumentIngestionError(
+                "Legacy duplicate identity requires review"
+            )
+        existing_rec = matches[0] if matches else None
+        link = None
+        if existing_rec is not None:
+            links = [
+                item
+                for item in existing_rec.sources
+                if item.source_id == source.id
+                and item.source_document_id == doc.id
+            ]
+            if len(links) != 1:
                 raise DocumentIngestionError(
                     "Legacy duplicate identity requires review"
                 )
-            existing_rec = candidates[0] if candidates else None
-            link = None
-            if existing_rec is not None:
-                links = [
-                    item
-                    for item in existing_rec.sources
-                    if item.source_id == source.id
-                    and item.source_document_id == doc.id
-                ]
-                if len(links) != 1:
-                    raise DocumentIngestionError(
-                        "Legacy duplicate identity requires review"
-                    )
-                link = links[0]
+            link = links[0]
 
-            target_url = sec.source_url or section_url
-            if existing_rec is None:
-                new_rec = ContentRecord(
-                    canonical_cancer_id=cancer.id,
-                    category=cat,
-                    subcategory=sec.subcategory,
-                    content=sec.content,
-                    content_type=sec.content_type,
-                    country_code=norm_doc.country_code,
-                    jurisdiction_scope=norm_doc.jurisdiction_scope,
-                    language=norm_doc.language,
-                    audience=sec.audience,
-                    disagreement_status=sec.disagreement_status,
-                    version_number=1,
-                    active=True,
-                )
-                db.add(new_rec)
-                db.flush()
-
-                new_link = ContentSource(
-                    content_record_id=new_rec.id,
-                    source_id=source.id,
-                    source_document_id=doc.id,
-                    source_url=target_url,
-                    source_updated_at=norm_doc.source_updated_at,
-                    retrieved_at=datetime.utcnow(),
-                    last_verified_at=datetime.utcnow(),
-                    quote_snippet=sec.quote_snippet,
-                    attribution_text=source.attribution_text,
-                )
-                db.add(new_link)
-                db.flush()
-
-                db.add(
-                    ContentVersion(
-                        content_record_id=new_rec.id,
-                        version_number=1,
-                        content=sec.content,
-                        change_type=ChangeType.NEW.value,
-                        change_reason=build_ingestion_snapshot(
-                            record=new_rec,
-                            link=new_link,
-                            source_id=source.id,
-                            document_id=doc.id,
-                            source_locator=sec.source_locator,
-                        ),
-                        content_hash=compute_content_hash(sec.content),
-                    )
-                )
-                counts["records_created"] += 1
-                continue
-
-            previous = {
-                "url": link.source_url,
-                "source_updated_at": (
-                    link.source_updated_at.isoformat()
-                    if link.source_updated_at
-                    else None
-                ),
-                "quote": link.quote_snippet,
-                "attribution": link.attribution_text,
-            }
-            changed = (
-                existing_rec.content != sec.content
-                or link.source_url != target_url
-                or link.source_updated_at != norm_doc.source_updated_at
-                or link.quote_snippet != sec.quote_snippet
-                or link.attribution_text != source.attribution_text
-                or not existing_rec.active
+        target_url = sec.source_url or section_url
+        if existing_rec is None:
+            new_rec = ContentRecord(
+                canonical_cancer_id=cancer.id,
+                category=cat,
+                subcategory=sec.subcategory or cat,
+                content=sec.content,
+                content_type=sec.content_type,
+                country_code=norm_doc.country_code,
+                jurisdiction_scope=norm_doc.jurisdiction_scope,
+                language=norm_doc.language,
+                audience=sec.audience or "patient",
+                disagreement_status=sec.disagreement_status,
+                version_number=1,
+                active=True,
             )
-            existing_rec.content = sec.content
-            existing_rec.subcategory = sec.subcategory
-            existing_rec.active = True
-            existing_rec.disagreement_status = sec.disagreement_status
-            existing_rec.updated_at = datetime.utcnow()
-            link.source_url = target_url
-            link.source_updated_at = norm_doc.source_updated_at
-            link.quote_snippet = sec.quote_snippet
-            link.attribution_text = source.attribution_text
-            link.last_verified_at = datetime.utcnow()
-            if changed:
-                existing_rec.version_number += 1
-                db.add(
-                    ContentVersion(
-                        content_record_id=existing_rec.id,
-                        version_number=existing_rec.version_number,
-                        content=sec.content,
-                        change_type=ChangeType.UPDATED.value,
-                        change_reason=build_ingestion_snapshot(
-                            record=existing_rec,
-                            link=link,
-                            source_id=source.id,
-                            document_id=doc.id,
-                            source_locator=sec.source_locator,
-                            previous_provenance=previous,
-                        ),
-                        content_hash=compute_content_hash(sec.content),
-                        created_at=datetime.utcnow(),
-                    )
+            db.add(new_rec)
+            db.flush()
+
+            new_link = ContentSource(
+                content_record_id=new_rec.id,
+                source_id=source.id,
+                source_document_id=doc.id,
+                source_url=target_url,
+                source_updated_at=norm_doc.source_updated_at,
+                retrieved_at=datetime.utcnow(),
+                last_verified_at=datetime.utcnow(),
+                quote_snippet=sec.quote_snippet,
+                attribution_text=source.attribution_text,
+            )
+            db.add(new_link)
+            db.flush()
+
+            db.add(
+                ContentVersion(
+                    content_record_id=new_rec.id,
+                    version_number=1,
+                    content=sec.content,
+                    change_type=ChangeType.NEW.value,
+                    change_reason=build_ingestion_snapshot(
+                        record=new_rec,
+                        link=new_link,
+                        source_id=source.id,
+                        document_id=doc.id,
+                        source_locator=sec.source_locator,
+                    ),
+                    content_hash=compute_content_hash(sec.content),
                 )
-                counts["records_updated"] += 1
+            )
+            counts["records_created"] += 1
+            continue
+
+        previous = {
+            "url": link.source_url,
+            "source_updated_at": (
+                link.source_updated_at.isoformat()
+                if link.source_updated_at
+                else None
+            ),
+            "quote": link.quote_snippet,
+            "attribution": link.attribution_text,
+        }
+        changed = (
+            existing_rec.content != sec.content
+            or link.source_url != target_url
+            or link.source_updated_at != norm_doc.source_updated_at
+            or link.quote_snippet != sec.quote_snippet
+            or link.attribution_text != source.attribution_text
+            or not existing_rec.active
+        )
+        existing_rec.content = sec.content
+        existing_rec.subcategory = sec.subcategory or cat
+        if existing_rec.audience is None:
+            existing_rec.audience = sec.audience or "patient"
+        existing_rec.active = True
+        existing_rec.disagreement_status = sec.disagreement_status
+        existing_rec.updated_at = datetime.utcnow()
+        link.source_url = target_url
+        link.source_updated_at = norm_doc.source_updated_at
+        link.quote_snippet = sec.quote_snippet
+        link.attribution_text = source.attribution_text
+        link.last_verified_at = datetime.utcnow()
+        if changed:
+            existing_rec.version_number += 1
+            db.add(
+                ContentVersion(
+                    content_record_id=existing_rec.id,
+                    version_number=existing_rec.version_number,
+                    content=sec.content,
+                    change_type=ChangeType.UPDATED.value,
+                    change_reason=build_ingestion_snapshot(
+                        record=existing_rec,
+                        link=link,
+                        source_id=source.id,
+                        document_id=doc.id,
+                        source_locator=sec.source_locator,
+                        previous_provenance=previous,
+                    ),
+                    content_hash=compute_content_hash(sec.content),
+                    created_at=datetime.utcnow(),
+                )
+            )
+            counts["records_updated"] += 1
 
 
 async def run_ingestion_for_source(
@@ -355,13 +388,36 @@ async def run_ingestion_for_source(
             pages_retrieved += 1
             content_hash = compute_content_hash(html)
 
-            # Check existing document
-            existing_doc = db.query(SourceDocument).filter(SourceDocument.original_url == url).first()
+            # Source-scoped identity: identical URLs or hashes across
+            # different sources never imply the same document.
+            existing_doc = (
+                db.query(SourceDocument)
+                .filter(
+                    SourceDocument.source_id == source.id,
+                    SourceDocument.original_url == url,
+                )
+                .first()
+            )
 
             if existing_doc and existing_doc.content_hash == content_hash:
                 # Unchanged
                 existing_doc.last_verified_at = datetime.utcnow()
                 db.commit()
+                continue
+
+            if (
+                existing_doc is not None
+                and existing_doc.content_hash != content_hash
+                and existing_doc.publication_status == PublicationStatus.ELIGIBLE.value
+            ):
+                # Approved content changed upstream. Ordinary ingestion must
+                # not silently replace it; route to controlled review with
+                # every existing record, citation and version preserved.
+                parser_failures += 1
+                error_details.append({
+                    "url": url,
+                    "error": "approved_document_changed_upstream_review_required",
+                })
                 continue
 
             try:
@@ -396,26 +452,38 @@ async def run_ingestion_for_source(
             pages_changed += 1
             db.commit()
 
-        # Update source health
+        # Classification: retrieval alone is never success. PARTIAL_SUCCESS
+        # requires applied work plus failures; anything failed with nothing
+        # applied is FAILED. Zero-discovery and all-unchanged runs succeed
+        # with zero counts.
+        applied = (records_created + records_updated) > 0
+        if error_details:
+            job.status = (
+                IngestionStatus.PARTIAL_SUCCESS.value
+                if applied
+                else IngestionStatus.FAILED.value
+            )
+        else:
+            job.status = IngestionStatus.SUCCESS.value
+
+        # Update source health. Zero discovery teaches nothing about
+        # reachability, so it touches only last_check. A FAILED run never
+        # moves the successful-crawl timestamp.
         health = db.query(SourceHealth).filter(SourceHealth.source_id == source.id).first()
         if not health:
             health = SourceHealth(source_id=source.id)
             db.add(health)
-        reachable = pages_retrieved > 0
         health.last_check = datetime.utcnow()
-        health.is_reachable = reachable
-        if reachable:
-            health.last_successful_crawl = datetime.utcnow()
-            health.consecutive_failures = 0
-            health.alert_status = "HEALTHY"
-        else:
-            health.consecutive_failures = (health.consecutive_failures or 0) + 1
-            health.alert_status = "DEGRADED"
+        if pages_discovered > 0:
+            health.is_reachable = pages_retrieved > 0
+            if job.status == IngestionStatus.FAILED.value:
+                health.consecutive_failures = (health.consecutive_failures or 0) + 1
+                health.alert_status = "DEGRADED"
+            else:
+                health.last_successful_crawl = datetime.utcnow()
+                health.consecutive_failures = 0
+                health.alert_status = "HEALTHY"
 
-        if error_details:
-            job.status = IngestionStatus.PARTIAL_SUCCESS.value
-        else:
-            job.status = IngestionStatus.SUCCESS.value
         job.end_time = datetime.utcnow()
         job.pages_retrieved = pages_retrieved
         job.pages_changed = pages_changed
@@ -426,10 +494,18 @@ async def run_ingestion_for_source(
         db.commit()
 
     except Exception as e:
-        job.status = IngestionStatus.FAILED.value
-        job.end_time = datetime.utcnow()
-        job.error_details = {"exception": str(e)}
-        db.commit()
+        # The session may hold a failed transaction: roll back before
+        # persisting the FAILED status through a fresh read of the job row.
+        db.rollback()
+        try:
+            fresh = db.get(IngestionJob, job.id) if job.id is not None else None
+            if fresh is not None:
+                fresh.status = IngestionStatus.FAILED.value
+                fresh.end_time = datetime.utcnow()
+                fresh.error_details = {"exception": str(e)}
+                db.commit()
+        except Exception:
+            db.rollback()
         raise e
     finally:
         await adapter.close()
