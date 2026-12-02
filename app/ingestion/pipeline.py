@@ -12,10 +12,12 @@ Source/document/section identity handling (CIAPI-L005/L007/L009):
   legacy matches are refused.
 - Content and provenance links change atomically per document inside one
   database transaction: a failing document rolls back without retiring or
-  altering valid content from any source.
+  altering valid content from any source. Records with shared provenance
+  require review before an adapter can update them.
 - The unchanged-document shortcut is source-scoped, and documents carrying
   an ELIGIBLE publication decision are never silently replaced: upstream
-  changes to approved documents fail closed for controlled review.
+  changes to approved documents fail closed for controlled review. Duplicate
+  document identities and conflicting cancer assignments also require review.
 - Job classification is honest: retrieval alone is never success,
   PARTIAL_SUCCESS requires applied work plus failures, zero-discovery
   succeeds with zero counts, and FAILED runs preserve the previous
@@ -36,6 +38,7 @@ refresh path with full-extraction proof.
 import json
 from datetime import datetime
 from typing import Any, Dict, List, Optional
+from sqlalchemy.exc import MultipleResultsFound
 from sqlalchemy.orm import Session
 from app.core.constants import (
     CANONICAL_CATEGORIES,
@@ -110,6 +113,23 @@ def _record_identity(record) -> tuple:
     )
 
 
+def _find_source_document(
+    db: Session, source_id: str, original_url: str, cancer_slug: str
+) -> Optional[SourceDocument]:
+    try:
+        doc = db.query(SourceDocument).filter_by(
+            source_id=source_id, original_url=original_url
+        ).one_or_none()
+    except MultipleResultsFound as exc:
+        raise DocumentIngestionError("Duplicate source-document identity requires review") from exc
+
+    if doc is not None and doc.canonical_cancer_id is not None:
+        cancer = db.get(Cancer, doc.canonical_cancer_id)
+        if cancer is None or cancer.slug != cancer_slug:
+            raise DocumentIngestionError("Conflicting source-document cancer identity requires review")
+    return doc
+
+
 def _ingest_document(
     db: Session, source: Source, norm_doc, counts: Dict[str, int]
 ) -> None:
@@ -131,6 +151,8 @@ def _ingest_document(
     if len(identities) != len(set(identities)):
         raise DocumentIngestionError("Ambiguous duplicate section identity")
 
+    doc = _find_source_document(db, source.id, norm_doc.original_url, norm_doc.cancer_slug)
+
     # One document, one database transaction: the caller commits on success
     # and rolls back on any failure. No savepoint is used: a released
     # savepoint must never be relied on to discard work on rollback.
@@ -144,14 +166,6 @@ def _ingest_document(
         db.add(cancer)
         db.flush()
 
-    doc = (
-        db.query(SourceDocument)
-        .filter(
-            SourceDocument.source_id == source.id,
-            SourceDocument.original_url == norm_doc.original_url,
-        )
-        .first()
-    )
     if doc is None:
         doc = SourceDocument(
             source_id=source.id,
@@ -213,16 +227,13 @@ def _ingest_document(
         existing_rec = matches[0] if matches else None
         link = None
         if existing_rec is not None:
-            links = [
-                item
-                for item in existing_rec.sources
-                if item.source_id == source.id
-                and item.source_document_id == doc.id
-            ]
-            if len(links) != 1:
+            links = db.query(ContentSource).filter_by(content_record_id=existing_rec.id).limit(2).all()
+            if len(links) > 1:
                 raise DocumentIngestionError(
-                    "Legacy duplicate identity requires review"
+                    "Shared record provenance requires review"
                 )
+            if not links or (links[0].source_id, links[0].source_document_id) != (source.id, doc.id):
+                raise DocumentIngestionError("Record provenance changed during ingestion")
             link = links[0]
 
         target_url = sec.source_url or section_url
@@ -390,14 +401,13 @@ async def run_ingestion_for_source(
 
             # Source-scoped identity: identical URLs or hashes across
             # different sources never imply the same document.
-            existing_doc = (
-                db.query(SourceDocument)
-                .filter(
-                    SourceDocument.source_id == source.id,
-                    SourceDocument.original_url == url,
-                )
-                .first()
-            )
+            try:
+                existing_doc = _find_source_document(db, source.id, url, c_slug)
+            except DocumentIngestionError as exc:
+                parser_failures += 1
+                error_details.append({"url": url, "error": str(exc)})
+                db.rollback()
+                continue
 
             if existing_doc and existing_doc.content_hash == content_hash:
                 # Unchanged

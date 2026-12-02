@@ -564,6 +564,131 @@ def test_hash_shortcut_is_source_scoped(identity_data):
     assert sorted(rec.sources[0].source_id for rec in records) == ["nci-us", "nhs-uk"]
 
 
+@pytest.mark.parametrize("other_source_id", ["nci-us", "nhs-uk"])
+def test_shared_record_provenance_rejects_document_update(identity_data, other_source_id):
+    db, created = identity_data
+    slug = "identity-shared-record"
+    url = "https://example.invalid/shared-record"
+    other_url = "https://example.invalid/shared-record-other"
+    created["cancers"].add(slug)
+    created["docs"].update([url, other_url])
+    target = {"url": url, "cancer_slug": slug, "source_cancer_name": "Identity Cancer"}
+    original = run_ingest(db, "nci-us", [target], {
+        url: "<h1>Identity</h1><h2>Symptoms</h2><p>Original symptoms.</p>",
+    })
+    assert original["records_created"] == 1, original
+    doc = db.query(SourceDocument).filter_by(original_url=url).one()
+    record = db.query(ContentRecord).filter_by(canonical_cancer_id=doc.canonical_cancer_id).one()
+    other_doc = SourceDocument(
+        source_id=other_source_id, original_url=other_url, title="Other document",
+        canonical_cancer_id=doc.canonical_cancer_id, country_code="US", content_hash="1" * 64,
+    )
+    db.add(other_doc)
+    db.flush()
+    db.add(ContentSource(
+        content_record_id=record.id, source_id=other_source_id,
+        source_document_id=other_doc.id, source_url=other_url, quote_snippet="Other evidence.",
+    ))
+    db.commit()
+    original_document = (doc.content_hash, doc.title, doc.last_verified_at)
+    original_links = {
+        link.id: (link.source_document_id, link.source_url, link.quote_snippet, link.last_verified_at)
+        for link in record.sources
+    }
+    original_version = record.versions[0].change_reason
+
+    result = run_ingest(db, "nci-us", [target], {url: "<p>Changed</p>"}, parse=fixed_parse(
+        make_document(url, slug, [
+            make_section("treatment", "A new section."),
+            make_section("symptoms", "Replacement symptoms.", subcategory="Symptoms"),
+        ])))
+    assert result["status"] == "FAILED", result
+    assert result["parser_failures"] == 1
+    assert result["records_created"] == result["records_updated"] == 0
+    job = db.get(IngestionJob, result["job_id"])
+    assert "Shared record provenance" in job.error_details["errors"][0]["error"]
+    assert (doc.content_hash, doc.title, doc.last_verified_at) == original_document
+    assert db.query(ContentRecord).filter_by(canonical_cancer_id=doc.canonical_cancer_id).count() == 1
+    assert record.content == "Original symptoms."
+    assert record.version_number == 1
+    assert [version.change_reason for version in record.versions] == [original_version]
+    assert {
+        link.id: (link.source_document_id, link.source_url, link.quote_snippet, link.last_verified_at)
+        for link in record.sources
+    } == original_links
+
+
+@pytest.mark.parametrize("lookup", ["unchanged", "changed", "parsed URL"])
+def test_duplicate_source_documents_fail_closed(identity_data, lookup):
+    db, created = identity_data
+    slug = "identity-duplicate-document"
+    url = "https://example.invalid/duplicate-document"
+    created["cancers"].add(slug)
+    created["docs"].add(url)
+    target = {"url": url, "cancer_slug": slug, "source_cancer_name": "Identity Cancer"}
+    html = "<h1>Identity</h1><h2>Symptoms</h2><p>Original text.</p>"
+    original = run_ingest(db, "nci-us", [target], {url: html})
+    assert original["records_created"] == 1, original
+    doc = db.query(SourceDocument).filter_by(original_url=url).one()
+    duplicate = SourceDocument(
+        source_id=doc.source_id, original_url=url, title="Duplicate document",
+        canonical_cancer_id=doc.canonical_cancer_id, country_code="US", content_hash=doc.content_hash,
+    )
+    approve_test_document(duplicate)
+    db.add(duplicate)
+    db.commit()
+    original_documents = {
+        row.id: (row.content_hash, row.title, row.last_verified_at, row.publication_status)
+        for row in (doc, duplicate)
+    }
+
+    parse = None
+    if lookup == "parsed URL":
+        target = {**target, "url": "https://example.invalid/discovered-url"}
+        parse = fixed_parse(make_document(url, slug, [make_section("symptoms", "Changed.")]))
+    payload = html if lookup == "unchanged" else html.replace("Original", "Changed")
+    result = run_ingest(db, "nci-us", [target], {target["url"]: payload}, parse=parse)
+    assert result["status"] == "FAILED", result
+    assert result["parser_failures"] == 1
+    assert result["records_created"] == result["records_updated"] == 0
+    job = db.get(IngestionJob, result["job_id"])
+    assert "Duplicate source-document identity" in job.error_details["errors"][0]["error"]
+    assert {
+        row.id: (row.content_hash, row.title, row.last_verified_at, row.publication_status)
+        for row in db.query(SourceDocument).filter_by(original_url=url)
+    } == original_documents
+    record = db.query(ContentRecord).filter_by(canonical_cancer_id=doc.canonical_cancer_id).one()
+    assert record.content == "Original text."
+    assert [version.version_number for version in record.versions] == [1]
+    assert [(link.source_document_id, link.quote_snippet) for link in record.sources] == [
+        (doc.id, "Original text."),
+    ]
+
+
+def test_source_document_assigned_to_another_cancer_fails_closed(identity_data):
+    db, created = identity_data
+    slug = "identity-document-cancer"
+    conflicting_slug = "identity-conflicting-cancer"
+    url = "https://example.invalid/document-cancer"
+    created["cancers"].update([slug, conflicting_slug])
+    created["docs"].add(url)
+    target = {"url": url, "cancer_slug": slug, "source_cancer_name": "Identity Cancer"}
+    html = "<h1>Identity</h1><h2>Symptoms</h2><p>Original cancer text.</p>"
+    original = run_ingest(db, "nci-us", [target], {url: html})
+    assert original["records_created"] == 1, original
+    doc = db.query(SourceDocument).filter_by(original_url=url).one()
+    original_document = (doc.canonical_cancer_id, doc.content_hash, doc.last_verified_at)
+
+    target = {**target, "cancer_slug": conflicting_slug}
+    result = run_ingest(db, "nci-us", [target], {url: html})
+    assert result["status"] == "FAILED", result
+    assert result["parser_failures"] == 1
+    job = db.get(IngestionJob, result["job_id"])
+    assert "Conflicting source-document cancer identity" in job.error_details["errors"][0]["error"]
+    assert (doc.canonical_cancer_id, doc.content_hash, doc.last_verified_at) == original_document
+    assert db.query(Cancer).filter_by(slug=conflicting_slug).count() == 0
+
+
 def test_eligible_document_change_fails_closed_for_review(identity_data):
     db, created = identity_data
     slug = "identity-approved-guard"
