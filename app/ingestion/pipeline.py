@@ -35,7 +35,6 @@ This pipeline never retires records: adapter output cannot prove a section
 was removed rather than misparsed. Removals require the controlled
 refresh path with full-extraction proof.
 """
-import json
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from sqlalchemy.exc import MultipleResultsFound
@@ -47,11 +46,11 @@ from app.core.constants import (
     LicenseStatus,
     PublicationStatus,
 )
+from app.ingestion.history import append_version, citation_snapshot, invalidate_consensus, lock_source
 from app.models import (
     Cancer,
     ContentRecord,
     ContentSource,
-    ContentVersion,
     IngestionJob,
     Source,
     SourceDocument,
@@ -66,33 +65,6 @@ PIPELINE_PARSER_VERSION = "adapter-ingestion-v1"
 
 class DocumentIngestionError(ValueError):
     """A single document failed identity or content validation."""
-
-
-def build_ingestion_snapshot(
-    *,
-    record,
-    link,
-    source_id: str,
-    document_id: str,
-    source_locator=None,
-    previous_provenance=None,
-) -> str:
-    """JSON provenance snapshot shared with the controlled refresh path."""
-    snapshot = {
-        "content_type": record.content_type,
-        "parser_version": PIPELINE_PARSER_VERSION,
-        "url": link.source_url,
-        "source_id": source_id,
-        "document_id": document_id,
-        "source_locator": source_locator,
-        "source_updated_at": (
-            link.source_updated_at.isoformat() if link.source_updated_at else None
-        ),
-        "quote": link.quote_snippet,
-        "attribution": link.attribution_text,
-        "previous_provenance": previous_provenance,
-    }
-    return json.dumps(snapshot)
 
 
 def _section_identity(section, category: str):
@@ -152,6 +124,18 @@ def _ingest_document(
         raise DocumentIngestionError("Ambiguous duplicate section identity")
 
     doc = _find_source_document(db, source.id, norm_doc.original_url, norm_doc.cancer_slug)
+    existing_document = doc is not None
+    document_changed = False
+    title_changed = False
+    if existing_document:
+        if doc.publication_status == PublicationStatus.ELIGIBLE.value:
+            raise DocumentIngestionError("approved_document_changed_upstream_review_required")
+        title_changed = doc.title != norm_doc.title
+        document_changed = (
+            title_changed or doc.content_hash != norm_doc.content_hash
+            or doc.canonical_url != norm_doc.canonical_url
+            or doc.source_updated_at != norm_doc.source_updated_at
+        )
 
     # One document, one database transaction: the caller commits on success
     # and rolls back on any failure. No savepoint is used: a released
@@ -269,37 +253,18 @@ def _ingest_document(
             db.add(new_link)
             db.flush()
 
-            db.add(
-                ContentVersion(
-                    content_record_id=new_rec.id,
-                    version_number=1,
-                    content=sec.content,
-                    change_type=ChangeType.NEW.value,
-                    change_reason=build_ingestion_snapshot(
-                        record=new_rec,
-                        link=new_link,
-                        source_id=source.id,
-                        document_id=doc.id,
-                        source_locator=sec.source_locator,
-                    ),
-                    content_hash=compute_content_hash(sec.content),
-                )
+            append_version(
+                db, new_rec, new_link, doc, change_type=ChangeType.NEW.value,
+                parser_version=PIPELINE_PARSER_VERSION, source_locator=sec.source_locator,
             )
             counts["records_created"] += 1
             continue
 
-        previous = {
-            "url": link.source_url,
-            "source_updated_at": (
-                link.source_updated_at.isoformat()
-                if link.source_updated_at
-                else None
-            ),
-            "quote": link.quote_snippet,
-            "attribution": link.attribution_text,
-        }
+        previous = citation_snapshot(link)
         changed = (
             existing_rec.content != sec.content
+            or existing_rec.content_type != sec.content_type
+            or title_changed
             or link.source_url != target_url
             or link.source_updated_at != norm_doc.source_updated_at
             or link.quote_snippet != sec.quote_snippet
@@ -307,6 +272,7 @@ def _ingest_document(
             or not existing_rec.active
         )
         existing_rec.content = sec.content
+        existing_rec.content_type = sec.content_type
         existing_rec.subcategory = sec.subcategory or cat
         if existing_rec.audience is None:
             existing_rec.audience = sec.audience or "patient"
@@ -319,26 +285,15 @@ def _ingest_document(
         link.attribution_text = source.attribution_text
         link.last_verified_at = datetime.utcnow()
         if changed:
-            existing_rec.version_number += 1
-            db.add(
-                ContentVersion(
-                    content_record_id=existing_rec.id,
-                    version_number=existing_rec.version_number,
-                    content=sec.content,
-                    change_type=ChangeType.UPDATED.value,
-                    change_reason=build_ingestion_snapshot(
-                        record=existing_rec,
-                        link=link,
-                        source_id=source.id,
-                        document_id=doc.id,
-                        source_locator=sec.source_locator,
-                        previous_provenance=previous,
-                    ),
-                    content_hash=compute_content_hash(sec.content),
-                    created_at=datetime.utcnow(),
-                )
+            append_version(
+                db, existing_rec, link, doc, change_type=ChangeType.UPDATED.value,
+                parser_version=PIPELINE_PARSER_VERSION, source_locator=sec.source_locator,
+                previous_provenance=previous,
             )
             counts["records_updated"] += 1
+
+    if existing_document and (document_changed or counts["records_created"] or counts["records_updated"]):
+        invalidate_consensus(db, doc.id)
 
 
 async def run_ingestion_for_source(
@@ -402,7 +357,8 @@ async def run_ingestion_for_source(
             # Source-scoped identity: identical URLs or hashes across
             # different sources never imply the same document.
             try:
-                existing_doc = _find_source_document(db, source.id, url, c_slug)
+                source = lock_source(db, source_id)
+                existing_doc = _find_source_document(db, source_id, url, c_slug)
             except DocumentIngestionError as exc:
                 parser_failures += 1
                 error_details.append({"url": url, "error": str(exc)})
@@ -428,6 +384,7 @@ async def run_ingestion_for_source(
                     "url": url,
                     "error": "approved_document_changed_upstream_review_required",
                 })
+                db.rollback()
                 continue
 
             try:
@@ -479,9 +436,10 @@ async def run_ingestion_for_source(
         # Update source health. Zero discovery teaches nothing about
         # reachability, so it touches only last_check. A FAILED run never
         # moves the successful-crawl timestamp.
-        health = db.query(SourceHealth).filter(SourceHealth.source_id == source.id).first()
+        lock_source(db, source_id)
+        health = db.query(SourceHealth).filter(SourceHealth.source_id == source_id).first()
         if not health:
-            health = SourceHealth(source_id=source.id)
+            health = SourceHealth(source_id=source_id)
             db.add(health)
         health.last_check = datetime.utcnow()
         if pages_discovered > 0:

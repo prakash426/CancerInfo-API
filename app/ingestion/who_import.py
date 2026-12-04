@@ -13,10 +13,10 @@ import re
 from datetime import datetime
 
 from app.core.constants import PublicationStatus, ThirdPartyPermissionStatus
+from app.ingestion.history import invalidate_consensus, lock_source, next_version_number
 from app.ingestion.refresh import refresh_document
 from app.ingestion.who_validate import load_package
 from app.models import (Cancer, ContentRecord, ContentSource, ContentVersion,
-                        ConsensusFact, ConsensusFactSource, Source,
                         SourceDocument, WhoFactProvenance)
 from app.sources.base import NormalizedDocument, NormalizedSection
 from app.normalization.hash import compute_content_hash
@@ -251,14 +251,15 @@ def _withdraw_document(db, doc, reason):
     Other records from those contributors remain untouched. Caller commits.
     """
     retired = 0
+    db.flush()
     records = db.query(ContentRecord).filter(ContentRecord.sources.any(
         ContentSource.source_document_id == doc.id
-    )).all()
+    )).order_by(ContentRecord.id).populate_existing().with_for_update(key_share=True).all()
     for record in records:
         if not record.active:
             continue
         record.active = False
-        record.version_number += 1
+        record.version_number = next_version_number(db, record)
         db.add(ContentVersion(
             content_record_id=record.id, version_number=record.version_number,
             content=record.content, content_hash=compute_content_hash(record.content),
@@ -266,11 +267,7 @@ def _withdraw_document(db, doc, reason):
             change_reason=json.dumps({"document_id": doc.id, "reason": reason}),
         ))
         retired += 1
-    facts = db.query(ConsensusFact).filter(ConsensusFact.corroborating_sources.any(
-        ConsensusFactSource.source_document_id == doc.id
-    )).all()
-    for fact in facts:
-        fact.active = False
+    invalidate_consensus(db, doc.id)
     return retired
 
 
@@ -283,7 +280,7 @@ def run_import(db, pkg, decisions, parser_version="who-handoff-v1"):
         cancers[row["cancer_id"]] = (row["cancer_slug"], row["cancer_name"])
     page_by_pair = {(r["cancer_id"], r["canonical_url"]): r
                     for r in pkg["pages"]}
-    source = db.query(Source).filter(Source.id == SOURCE_ID).one()
+    source = lock_source(db, SOURCE_ID)
 
     manifest = {"documents": 0, "created": 0, "updated": 0, "retired": 0,
                 "provenance_rows": 0, "metadata_docs": 0,

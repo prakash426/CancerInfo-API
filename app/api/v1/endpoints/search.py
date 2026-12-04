@@ -7,7 +7,6 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from app.database.session import get_db
 from app.repositories.search_repo import SearchRepository
-from app.core.reviewed_nci import public_review_metadata
 from app.schemas.cancer import CancerSummaryOut
 from app.schemas.common import MetaInfo, StandardResponse, PaginationMeta
 from app.normalization.taxonomy import resolve_public_category
@@ -178,7 +177,7 @@ def serialize_search_result(r, source=None, country=None) -> SearchResultItem:
                     retrieved_at=cs.retrieved_at.isoformat() + "Z",
                     last_verified_at=cs.last_verified_at.isoformat() + "Z",
                     license_status=s_doc.publication_status if s_doc else cs.source.license_status,
-                    attribution_text=public_review_metadata(rec, cs).get("attribution_text") or (s_doc.attribution_text if s_doc and s_doc.attribution_text else None) or cs.attribution_text or cs.source.attribution_text,
+                    attribution_text=(s_doc.attribution_text if s_doc and s_doc.attribution_text else None) or cs.attribution_text or cs.source.attribution_text,
                     quote_snippet=cs.quote_snippet,
                     document_title=s_doc.title if s_doc else None,
                     publication_status=s_doc.publication_status if s_doc else None,
@@ -187,7 +186,6 @@ def serialize_search_result(r, source=None, country=None) -> SearchResultItem:
                     noncommercial_redistribution_allowed=s_doc.noncommercial_redistribution_allowed if s_doc else None,
                     approved_publication_content_types=s_doc.approved_publication_content_types if s_doc else None,
                     rights_evidence_url=s_doc.rights_evidence_url if s_doc else None,
-                    **{k: value for k, value in public_review_metadata(rec, cs).items() if k != "attribution_text"},
                 )
             )
         jurisdiction_out = None

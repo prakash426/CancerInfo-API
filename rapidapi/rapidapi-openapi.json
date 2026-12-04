@@ -3208,75 +3208,6 @@
       },
       "ProvenanceSourceOut": {
         "properties": {
-          "scope_labels": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Scope Labels"
-          },
-          "exact_limits": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Exact Limits"
-          },
-          "presentation": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Presentation"
-          },
-          "source_title": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Title"
-          },
-          "source_verified_at": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Verified At"
-          },
-          "review_due_at": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Review Due At"
-          },
-          "update_policy": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Update Policy"
-          },
           "source_id": {
             "type": "string",
             "title": "Source Id"
@@ -4150,75 +4081,6 @@
       },
       "VersionSourceNoticeOut": {
         "properties": {
-          "scope_labels": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Scope Labels"
-          },
-          "exact_limits": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Exact Limits"
-          },
-          "presentation": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Presentation"
-          },
-          "source_title": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Title"
-          },
-          "source_verified_at": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Verified At"
-          },
-          "review_due_at": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Review Due At"
-          },
-          "update_policy": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Update Policy"
-          },
           "source_id": {
             "type": "string",
             "title": "Source Id"
@@ -4261,15 +4123,44 @@
             "title": "Reuse Conditions"
           },
           "copied_at": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Copied At"
+          },
+          "source_updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Updated At"
+          },
+          "required_attribution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Required Attribution",
+            "description": "Current required credit when it differs from the version's recorded attribution."
           }
         },
         "type": "object",
         "required": [
           "source_id",
-          "url",
-          "copied_at"
+          "url"
         ],
         "title": "VersionSourceNoticeOut"
       }

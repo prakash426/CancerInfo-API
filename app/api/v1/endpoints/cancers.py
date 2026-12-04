@@ -2,7 +2,6 @@
 Cancers and Content Category Endpoints
 """
 import math
-import json
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
@@ -15,7 +14,7 @@ from app.database.session import get_db
 from app.normalization.taxonomy import resolve_public_category
 from app.repositories.cancer_repo import CancerRepository
 from app.repositories.content_repo import ContentRepository
-from app.core.reviewed_nci import public_review_metadata
+from app.repositories.publication import PublicEvidence
 from app.schemas.cancer import (
     CancerAliasOut,
     CancerCategorySectionOut,
@@ -241,22 +240,11 @@ def get_cancer_content_versions(
         raise CancerNotFoundError(cancer)
 
     content_repo = ContentRepository(db)
-    versions = content_repo.get_content_versions(cancer_obj.id, limit=limit)
+    evidence = PublicEvidence(db)
+    versions = content_repo.get_content_versions(cancer_obj.id, limit=limit, evidence=evidence)
 
     data = []
     for v in versions:
-        snapshot = json.loads(v.change_reason)
-        def version_source(link):
-            fields = dict(
-                source_id=link.source_id, url=link.source_url,
-                document_title=link.source_document.title,
-                attribution_text=link.source_document.attribution_text,
-                reuse_conditions=link.source_document.reuse_restrictions,
-                copied_at=link.retrieved_at.isoformat() + "Z",
-            )
-            fields.update(public_review_metadata(v.content_record, link))
-            return VersionSourceNoticeOut(**fields)
-
         data.append(ContentVersionOut(
             version_number=v.version_number,
             content=v.content,
@@ -265,10 +253,7 @@ def get_cancer_content_versions(
             change_reason="Reviewed content version.",
             content_hash=v.content_hash,
             created_at=v.created_at.isoformat() + "Z",
-            sources=[version_source(link) for link in v.content_record.sources
-                if link.source_document is not None
-                and link.source_document_id == snapshot["document_id"]
-                and link.source_url == snapshot["url"]],
+            sources=[VersionSourceNoticeOut(**evidence.version_source(v))],
         ))
 
     return StandardResponse(
@@ -302,7 +287,6 @@ def get_cancer_category_content(
     if norm_category not in CANONICAL_CATEGORIES:
         raise CategoryNotFoundError(category)
 
-    from app.repositories.publication import PublicEvidence
     content_repo = ContentRepository(db)
     cat_nature = get_category_nature(norm_category)
     # One evidence snapshot for the whole read-only request: identical gates
@@ -415,7 +399,7 @@ def get_cancer_category_content(
                     retrieved_at=cs.retrieved_at.isoformat() + "Z",
                     last_verified_at=cs.last_verified_at.isoformat() + "Z",
                     license_status=s_doc.publication_status if s_doc else s_obj.license_status,
-                    attribution_text=public_review_metadata(r, cs).get("attribution_text") or (s_doc.attribution_text if s_doc and s_doc.attribution_text else None) or cs.attribution_text or s_obj.attribution_text,
+                    attribution_text=(s_doc.attribution_text if s_doc and s_doc.attribution_text else None) or cs.attribution_text or s_obj.attribution_text,
                     quote_snippet=cs.quote_snippet,
                     document_title=s_doc.title if s_doc else None,
                     publication_status=s_doc.publication_status if s_doc else None,
@@ -424,7 +408,6 @@ def get_cancer_category_content(
                     noncommercial_redistribution_allowed=s_doc.noncommercial_redistribution_allowed if s_doc else None,
                     approved_publication_content_types=s_doc.approved_publication_content_types if s_doc else None,
                     rights_evidence_url=s_doc.rights_evidence_url if s_doc else None,
-                    **{k: value for k, value in public_review_metadata(r, cs).items() if k != "attribution_text"},
                 )
             )
 

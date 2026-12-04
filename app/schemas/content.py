@@ -12,17 +12,7 @@ class JurisdictionOut(BaseModel):
     region: Optional[str] = None
 
 
-class ReviewedExcerptMetadata(BaseModel):
-    scope_labels: List[str] = Field(default_factory=list)
-    exact_limits: List[str] = Field(default_factory=list)
-    presentation: Optional[str] = None
-    source_title: Optional[str] = None
-    source_verified_at: Optional[str] = None
-    review_due_at: Optional[str] = None
-    update_policy: Optional[str] = None
-
-
-class ProvenanceSourceOut(ReviewedExcerptMetadata):
+class ProvenanceSourceOut(BaseModel):
     source_id: str
     organization: str
     source_name: str
@@ -104,13 +94,17 @@ class CancerCategoryDataOut(BaseModel):
     records: List[ContentRecordOut] = Field(default_factory=list)
 
 
-class VersionSourceNoticeOut(ReviewedExcerptMetadata):
+class VersionSourceNoticeOut(BaseModel):
     source_id: str
     url: str
     document_title: Optional[str] = None
     attribution_text: Optional[str] = None
     reuse_conditions: Optional[str] = None
-    copied_at: str
+    copied_at: Optional[str] = None
+    source_updated_at: Optional[str] = None
+    required_attribution: Optional[str] = Field(
+        None, description="Current required credit when it differs from the version's recorded attribution."
+    )
 
 
 class ContentVersionOut(BaseModel):
