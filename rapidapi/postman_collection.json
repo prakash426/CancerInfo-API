@@ -8,7 +8,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:3000",
+      "value": "https://cancerinfo-api.onrender.com",
       "type": "string"
     },
     {
@@ -42,7 +42,7 @@
       }
     },
     {
-      "name": "List Cancers (support flags)",
+      "name": "List Cancer Taxonomy and Publication Flags",
       "request": {
         "method": "GET",
         "header": [
@@ -61,7 +61,7 @@
             "cancers"
           ]
         },
-        "description": "List taxonomy entries. has_published_content marks the 6 supported launch profiles; false marks taxonomy-only entries."
+        "description": "has_published_content indicates whether the caller can retrieve at least one published record for a cancer."
       }
     },
     {
@@ -118,7 +118,7 @@
       }
     },
     {
-      "name": "Get Screening Guidelines (US / CDC)",
+      "name": "Get Symptoms with UK / NHS Provenance",
       "request": {
         "method": "GET",
         "header": [
@@ -128,24 +128,23 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/v1/cancers/colorectal-cancer/screening?country=US",
+          "raw": "{{baseUrl}}/v1/cancers/ovarian-cancer/symptoms?country=GB",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "v1",
             "cancers",
-            "colorectal-cancer",
-            "screening"
+            "ovarian-cancer",
+            "symptoms"
           ],
           "query": [
             {
               "key": "country",
-              "value": "US"
+              "value": "GB"
             }
           ]
-        },
-        "description": "Returns the published CDC screening record. Other country filters may return an empty record list when no published record matches."
+        }
       }
     },
     {

@@ -19,8 +19,8 @@ class ProvenanceSourceOut(BaseModel):
     url: str
     trust_tier: str
     source_updated_at: Optional[str] = None
-    retrieved_at: str
-    last_verified_at: str
+    retrieved_at: Optional[str] = None
+    last_verified_at: Optional[str] = None
     license_status: str
     attribution_text: Optional[str] = None
     quote_snippet: Optional[str] = None
@@ -34,6 +34,11 @@ class ProvenanceSourceOut(BaseModel):
 
 
 class CorroboratingSourceOut(BaseModel):
+    source_updated_at: Optional[str] = None
+    retrieved_at: Optional[str] = None
+    last_verified_at: Optional[str] = Field(default=None, description=(
+        "Stored citation verification time when available. Historical values "
+        "may reflect an operational import or check."))
     source_id: str
     organization: str
     authority_type: str

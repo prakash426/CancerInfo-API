@@ -118,6 +118,8 @@ def test_category_country_order_and_duplicate_citations(client, contract_data):
     assert page3["pagination"]["has_next"] is False
     citations = result["data"]["items"][0]["corroborated_by"]
     assert [c["country_code"] for c in citations] == ["US", "GLOBAL"]
+    assert all(c["retrieved_at"] and c["last_verified_at"] is None for c in citations)
+    assert all(c["source_updated_at"] is None for c in citations)
 
 
 def result_key(r):

@@ -51,7 +51,9 @@ def refresh_document(db, document, *, parser_version="shared-readers-v1"):
         doc.title = document.title
         doc.content_hash = document.content_hash
         doc.source_updated_at = document.source_updated_at
-        doc.last_verified_at = datetime.utcnow()
+        doc.retrieved_at = datetime.utcnow()
+        if document_changed:
+            doc.last_verified_at = None
 
         old = {}
         links = db.query(ContentSource).filter_by(source_id=source.id, source_document_id=doc.id).options(
@@ -93,7 +95,6 @@ def refresh_document(db, document, *, parser_version="shared-readers-v1"):
                     or link.attribution_text != source.attribution_text
                 )
                 if not changed:
-                    link.last_verified_at = datetime.utcnow()
                     continue
                 if len(record.sources) != 1:
                     raise ValueError("Shared record provenance requires review")
@@ -109,7 +110,7 @@ def refresh_document(db, document, *, parser_version="shared-readers-v1"):
             link.source_updated_at = document.source_updated_at
             link.quote_snippet = section.quote_snippet
             link.attribution_text = source.attribution_text
-            link.last_verified_at = datetime.utcnow()
+            link.last_verified_at = None
             append_version(db, record, link, doc, change_type=change_type, parser_version=parser_version,
                            source_locator=section.source_locator, previous_provenance=previous)
 
