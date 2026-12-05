@@ -3,6 +3,7 @@ Application Configuration
 """
 import json
 import os
+import re
 from typing import List, Union
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -46,7 +47,8 @@ class Settings(BaseSettings):
 
     # Keys are issued only after reviewing the downstream application and use.
     # Store SHA-256 digests, never plaintext keys, in deployment secrets.
-    NONCOMMERCIAL_API_KEY_SHA256: List[str] = Field(default_factory=list, repr=False)
+    NONCOMMERCIAL_SUBSCRIBER_KEYS: dict[str, str] = Field(default_factory=dict, repr=False)
+    RAPIDAPI_PROXY_SECRET_SHA256: str = Field(default="", repr=False)
 
     # CORS
     CORS_ORIGINS: Union[str, List[str]] = ["*"]
@@ -72,13 +74,24 @@ class Settings(BaseSettings):
             result.append(str(network))
         return result
 
-    @field_validator("NONCOMMERCIAL_API_KEY_SHA256")
+    @field_validator("NONCOMMERCIAL_SUBSCRIBER_KEYS")
     @classmethod
-    def validate_noncommercial_keys(cls, values):
-        import re
-        if any(not re.fullmatch(r"[0-9a-f]{64}", value) for value in values):
-            raise ValueError("Noncommercial approvals require lowercase SHA-256 key digests.")
-        return values
+    def validate_subscriber_keys(cls, bindings):
+        for username, digest in bindings.items():
+            if not re.fullmatch(r"[!-~]+", username) or "," in username:
+                raise ValueError("A binding requires one exact RapidAPI username.")
+            if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                raise ValueError("A binding requires a lowercase SHA-256 key digest.")
+        if len(set(bindings.values())) != len(bindings):
+            raise ValueError("Assign a different CancerInfo key to each subscriber.")
+        return bindings
+
+    @field_validator("RAPIDAPI_PROXY_SECRET_SHA256")
+    @classmethod
+    def validate_gateway_digest(cls, digest):
+        if digest and not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("Expected a lowercase SHA-256 digest for the RapidAPI proxy secret.")
+        return digest
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod

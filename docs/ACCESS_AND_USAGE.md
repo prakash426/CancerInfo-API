@@ -2,7 +2,7 @@
 
 ## Launch coverage, December 1, 2026
 
-The frozen default corpus has 264 published records across six cancer types with varying coverage: ovarian-cancer (251), breast-cancer (4), colorectal-cancer (3), lung-cancer (2), pancreatic-cancer (2) and prostate-cancer (2). The cancer directory also includes entries with no published records. Approved noncommercial API keys unlock WHO-gated structured content (324 published records across 21 cancers with content). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
+The frozen default corpus has 264 published records across six cancer types with varying coverage: ovarian-cancer (251), breast-cancer (4), colorectal-cancer (3), lung-cancer (2), pancreatic-cancer (2) and prostate-cancer (2). The cancer directory also includes entries with no published records. Approved RapidAPI subscribers presenting their assigned CancerInfo key through the gateway can access WHO-gated structured content (324 published records across 21 cancers with content). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
 
 ## Basic subscription
 
@@ -28,7 +28,7 @@ The repository's MIT license covers software. It does not establish hosted servi
 
 API access, including any paid subscription tier, is access to the hosted service only. It does not grant downstream redistribution, sublicensing or extraction rights beyond what each response citation states in `publication_status`, `reuse_conditions`, `commercial_redistribution_allowed`, `noncommercial_redistribution_allowed`, `approved_publication_content_types`, `attribution_text` and `rights_evidence_url`. The server cannot technically determine how a developer will use, store or republish data after delivery; downstream compliance is a contractual obligation on the consumer, not a technically enforced guarantee.
 
-WHO-gated content (permission 202610792, approved noncommercial keys only): paid API access does not by itself invalidate the permission, and WHO-derived outputs may be incorporated into third-party applications within the existing licence, but no independent WHO sublicensing rights are granted. Standalone WHO redistribution and unrestricted extraction remain prohibited. Commercial and default responses exclude WHO entirely.
+WHO-gated content (permission 202610792, approved subscribers with their assigned keys only): paid API access does not by itself invalidate the permission, and WHO-derived outputs may be incorporated into third-party applications within the existing licence, but no independent WHO sublicensing rights are granted. Standalone WHO redistribution and unrestricted extraction remain prohibited. Commercial and default responses exclude WHO entirely.
 
 ## Support
 

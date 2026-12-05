@@ -3,15 +3,31 @@ from contextvars import ContextVar
 import hashlib
 import hmac
 
+from starlette.datastructures import Headers
+
 from app.core.config import settings
 
 publication_use = ContextVar("publication_use", default="COMMERCIAL")
 
 
-def approved_use(key):
-    if not key or len(key) < 32:
+def _single_header(headers: Headers, name: str) -> str:
+    values = headers.getlist(name)
+    if len(values) != 1 or "," in values[0]:
+        return ""
+    return values[0]
+
+
+def approved_use(headers: Headers) -> str:
+    key = _single_header(headers, "X-API-Key")
+    proxy_secret = _single_header(headers, "X-RapidAPI-Proxy-Secret")
+    if len(key) < 32 or not proxy_secret or not settings.RAPIDAPI_PROXY_SECRET_SHA256:
         return "COMMERCIAL"
-    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
-    if any(hmac.compare_digest(digest, expected) for expected in settings.NONCOMMERCIAL_API_KEY_SHA256):
+    proxy_digest = hashlib.sha256(proxy_secret.encode()).hexdigest()
+    if not hmac.compare_digest(proxy_digest, settings.RAPIDAPI_PROXY_SECRET_SHA256):
+        return "COMMERCIAL"
+
+    subscriber = _single_header(headers, "X-RapidAPI-User")
+    expected = settings.NONCOMMERCIAL_SUBSCRIBER_KEYS.get(subscriber)
+    if expected and hmac.compare_digest(hashlib.sha256(key.encode()).hexdigest(), expected):
         return "NONCOMMERCIAL"
     return "COMMERCIAL"

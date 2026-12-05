@@ -78,7 +78,7 @@ async def request_metrics_and_rate_limit(request: Request, call_next):
     request.state.request_id = request_id
     start_time = time.monotonic()
     from app.core.publication_access import publication_use, approved_use
-    use = approved_use(request.headers.get("X-API-Key"))
+    use = approved_use(request.headers)
     token = publication_use.set(use)
     limit, remaining, reset = settings.RATE_LIMIT_PER_MINUTE, settings.RATE_LIMIT_PER_MINUTE, 60
     path = request.url.path
@@ -112,7 +112,7 @@ async def request_metrics_and_rate_limit(request: Request, call_next):
     # Apply the same privacy and compliance contract to success and failure paths.
     response.headers["X-Publication-Use"] = use
     response.headers["Cache-Control"] = "private, no-store"
-    response.headers.append("Vary", "X-API-Key")
+    response.headers.append("Vary", "X-API-Key, X-RapidAPI-User, X-RapidAPI-Proxy-Secret")
     response.headers["X-Request-ID"] = request_id
     response.headers["X-Response-Time-MS"] = f"{(time.monotonic() - start_time) * 1000:.2f}"
     response.headers["X-RateLimit-Limit"] = str(limit)
