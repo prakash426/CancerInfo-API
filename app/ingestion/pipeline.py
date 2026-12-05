@@ -22,7 +22,7 @@ Source/document/section identity handling (CIAPI-L005/L007/L009):
   PARTIAL_SUCCESS requires applied work plus failures, zero-discovery
   succeeds with zero counts, and FAILED runs preserve the previous
   successful-crawl timestamp. Catastrophic failures roll back before the
-  FAILED status is persisted.
+  final status and committed counts are recorded.
 - Version rows carry JSON provenance snapshots (shared with the controlled
   refresh path) instead of free-text reasons, so historical citations stay
   traceable. Snapshots without verifiable provenance stay internal.
@@ -299,6 +299,41 @@ def _ingest_document(
         invalidate_consensus(db, doc.id)
 
 
+def _finish_job(db, job, *, discovered, retrieved, parser_failures, errors):
+    """Record the attempt and source health together, using committed work counts."""
+    source_id = job.source_id
+    lock_source(db, source_id)
+    if not errors:
+        job.status = IngestionStatus.SUCCESS.value
+    elif job.records_created or job.records_updated:
+        job.status = IngestionStatus.PARTIAL_SUCCESS.value
+    else:
+        job.status = IngestionStatus.FAILED.value
+
+    now = datetime.utcnow()
+    job.end_time = now
+    job.pages_discovered = discovered
+    job.pages_retrieved = retrieved
+    job.parser_failures = parser_failures
+    job.error_details = {"errors": errors}
+
+    health = db.query(SourceHealth).filter_by(source_id=source_id).one_or_none()
+    if health is None:
+        health = SourceHealth(source_id=source_id)
+        db.add(health)
+    health.last_check = now
+    if discovered:
+        health.is_reachable = retrieved > 0
+    if errors:
+        health.consecutive_failures = (health.consecutive_failures or 0) + 1
+        health.alert_status = "DEGRADED"
+    elif discovered:
+        health.last_successful_crawl = now
+        health.consecutive_failures = 0
+        health.alert_status = "HEALTHY"
+    db.commit()
+
+
 async def run_ingestion_for_source(
     source_id: str,
     db: Session,
@@ -323,11 +358,9 @@ async def run_ingestion_for_source(
     db.add(job)
     db.commit()
 
+    job_id = job.id
     pages_discovered = 0
     pages_retrieved = 0
-    pages_changed = 0
-    records_created = 0
-    records_updated = 0
     parser_failures = 0
     error_details = []
 
@@ -337,7 +370,7 @@ async def run_ingestion_for_source(
         job.pages_discovered = pages_discovered
         db.commit()
 
-        for target in targets:
+        for target_index, target in enumerate(targets, start=1):
             url = target["url"]
             c_slug = target["cancer_slug"]
             c_name = target["source_cancer_name"]
@@ -351,7 +384,7 @@ async def run_ingestion_for_source(
                 html, _etag, _last_mod = await adapter.fetch_url(url)
 
             if not html:
-                error_details.append({"url": url, "error": "fetch_failed_or_empty"})
+                error_details.append({"target_index": target_index, "error": "fetch_failed_or_empty"})
                 continue
 
             pages_retrieved += 1
@@ -364,7 +397,7 @@ async def run_ingestion_for_source(
                 existing_doc = _find_source_document(db, source_id, url, c_slug)
             except DocumentIngestionError as exc:
                 parser_failures += 1
-                error_details.append({"url": url, "error": str(exc)})
+                error_details.append({"target_index": target_index, "error": str(exc)})
                 db.rollback()
                 continue
 
@@ -384,7 +417,7 @@ async def run_ingestion_for_source(
                 # every existing record, citation and version preserved.
                 parser_failures += 1
                 error_details.append({
-                    "url": url,
+                    "target_index": target_index,
                     "error": "approved_document_changed_upstream_review_required",
                 })
                 db.rollback()
@@ -397,9 +430,9 @@ async def run_ingestion_for_source(
                     cancer_slug=c_slug,
                     source_cancer_name=c_name,
                 )
-            except Exception as pe:
+            except Exception:
                 parser_failures += 1
-                error_details.append({"url": url, "error": str(pe)})
+                error_details.append({"target_index": target_index, "error": "document_parse_failed"})
                 db.rollback()
                 continue
 
@@ -408,76 +441,34 @@ async def run_ingestion_for_source(
                 _ingest_document(db, source, norm_doc, counts)
             except DocumentIngestionError as de:
                 parser_failures += 1
-                error_details.append({"url": url, "error": str(de)})
+                error_details.append({"target_index": target_index, "error": str(de)})
                 db.rollback()
                 continue
-            except Exception as de:
+            except Exception:
                 parser_failures += 1
-                error_details.append({"url": url, "error": str(de)})
+                error_details.append({"target_index": target_index, "error": "document_write_failed"})
                 db.rollback()
                 continue
 
-            records_created += counts["records_created"]
-            records_updated += counts["records_updated"]
-            pages_changed += 1
+            # The job counters commit or roll back with this document.
+            job.records_created += counts["records_created"]
+            job.records_updated += counts["records_updated"]
+            job.pages_changed += 1
             db.commit()
 
-        # Classification: retrieval alone is never success. PARTIAL_SUCCESS
-        # requires applied work plus failures; anything failed with nothing
-        # applied is FAILED. Zero-discovery and all-unchanged runs succeed
-        # with zero counts.
-        applied = (records_created + records_updated) > 0
-        if error_details:
-            job.status = (
-                IngestionStatus.PARTIAL_SUCCESS.value
-                if applied
-                else IngestionStatus.FAILED.value
-            )
-        else:
-            job.status = IngestionStatus.SUCCESS.value
-
-        # Update source health. Zero discovery teaches nothing about
-        # reachability, so it touches only last_check. A FAILED run never
-        # moves the successful-crawl timestamp.
-        lock_source(db, source_id)
-        health = db.query(SourceHealth).filter(SourceHealth.source_id == source_id).first()
-        if not health:
-            health = SourceHealth(source_id=source_id)
-            db.add(health)
-        health.last_check = datetime.utcnow()
-        if pages_discovered > 0:
-            health.is_reachable = pages_retrieved > 0
-            if job.status != IngestionStatus.SUCCESS.value:
-                health.consecutive_failures = (health.consecutive_failures or 0) + 1
-                health.alert_status = "DEGRADED"
-            else:
-                health.last_successful_crawl = datetime.utcnow()
-                health.consecutive_failures = 0
-                health.alert_status = "HEALTHY"
-
-        job.end_time = datetime.utcnow()
-        job.pages_retrieved = pages_retrieved
-        job.pages_changed = pages_changed
-        job.records_created = records_created
-        job.records_updated = records_updated
-        job.parser_failures = parser_failures
-        job.error_details = {"errors": error_details}
-        db.commit()
-
-    except Exception as e:
-        # The session may hold a failed transaction: roll back before
-        # persisting the FAILED status through a fresh read of the job row.
+        _finish_job(db, job, discovered=pages_discovered, retrieved=pages_retrieved,
+                    parser_failures=parser_failures, errors=error_details)
+    except Exception:
         db.rollback()
         try:
-            fresh = db.get(IngestionJob, job.id) if job.id is not None else None
-            if fresh is not None:
-                fresh.status = IngestionStatus.FAILED.value
-                fresh.end_time = datetime.utcnow()
-                fresh.error_details = {"exception": str(e)}
-                db.commit()
+            fresh = db.get(IngestionJob, job_id)
+            if fresh is not None and fresh.status == IngestionStatus.RUNNING.value:
+                error_details.append({"error": "ingestion_interrupted"})
+                _finish_job(db, fresh, discovered=pages_discovered, retrieved=pages_retrieved,
+                            parser_failures=parser_failures, errors=error_details)
         except Exception:
             db.rollback()
-        raise e
+        raise
     finally:
         await adapter.close()
 
@@ -486,8 +477,8 @@ async def run_ingestion_for_source(
         "status": job.status,
         "pages_discovered": pages_discovered,
         "pages_retrieved": pages_retrieved,
-        "pages_changed": pages_changed,
-        "records_created": records_created,
-        "records_updated": records_updated,
+        "pages_changed": job.pages_changed,
+        "records_created": job.records_created,
+        "records_updated": job.records_updated,
         "parser_failures": parser_failures,
     }

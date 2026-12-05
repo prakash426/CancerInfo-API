@@ -205,12 +205,21 @@ def test_failed_document_rolls_back_without_retiring_valid_content(identity_data
             html_content=html_content, url=url, cancer_slug=cancer_slug,
             source_cancer_name=source_cancer_name)
 
-    result = run_ingest(db, "nci-us", [good, bad],
+    missing = {**bad, "url": "https://example.invalid/unavailable?private=fixture"}
+    result = run_ingest(db, "nci-us", [good, bad, missing],
                         {good["url"]: "<h1>I</h1><h2>Symptoms</h2><p>Kept text.</p>",
                          bad["url"]: "<h1>I</h1><h2>Symptoms</h2><p>Lost text.</p>"},
-                        parse=flaky_parse)
+                        parse=flaky_parse, fetch=(None, None, None))
     assert result["status"] == "PARTIAL_SUCCESS", result
+    assert db.get(IngestionJob, result["job_id"]).error_details == {
+        "errors": [
+            {"target_index": 2, "error": "document_parse_failed"},
+            {"target_index": 3, "error": "fetch_failed_or_empty"},
+        ]
+    }
     assert db.query(SourceHealth).filter_by(source_id="nci-us").one().alert_status == "DEGRADED"
+    assert result["pages_discovered"] == 3
+    assert result["pages_retrieved"] == 2
     assert result["records_created"] == 1, result
     assert result["parser_failures"] == 1, result
     cancer = db.query(Cancer).filter(Cancer.slug == slug).one()
@@ -521,7 +530,8 @@ def test_zero_discovery_succeeds_with_zeros_and_leaves_health(identity_data):
     assert health.last_check >= before[4]
 
 
-def test_commit_failure_rolls_back_and_retry_recovers(identity_data, monkeypatch):
+@pytest.mark.parametrize("failed_commit, committed", [(3, 0), (4, 1)])
+def test_commit_failure_rolls_back_and_retry_recovers(identity_data, monkeypatch, failed_commit, committed):
     db, created = identity_data
     slug = "identity-retry"
     created["cancers"].add(slug)
@@ -540,7 +550,7 @@ def test_commit_failure_rolls_back_and_retry_recovers(identity_data, monkeypatch
 
     def flaky_commit():
         calls["n"] += 1
-        if calls["n"] == 3:
+        if calls["n"] == failed_commit:
             raise RuntimeError("synthetic commit failure")
         return real_commit()
 
@@ -549,14 +559,18 @@ def test_commit_failure_rolls_back_and_retry_recovers(identity_data, monkeypatch
         run_ingest(db, "nci-us", targets, payloads)
     failed = [job for job in db.query(IngestionJob).all() if job.id not in known_jobs]
     assert len(failed) == 1
-    assert failed[0].status == "FAILED"
-    assert "synthetic commit failure" in json.dumps(failed[0].error_details)
-    assert db.query(Cancer).filter(Cancer.slug == slug).count() == 0
+    assert failed[0].status == ("PARTIAL_SUCCESS" if committed else "FAILED")
+    assert failed[0].error_details == {"errors": [{"error": "ingestion_interrupted"}]}
+    assert failed[0].pages_discovered == 2
+    assert failed[0].pages_retrieved == committed + 1
+    assert failed[0].pages_changed == failed[0].records_created == committed
+    assert db.query(SourceHealth).filter_by(source_id="nci-us").one().alert_status == "DEGRADED"
+    assert db.query(Cancer).filter(Cancer.slug == slug).count() == committed
     assert db.query(SourceDocument).filter(
-        SourceDocument.original_url.in_([t["url"] for t in targets])).count() == 0
+        SourceDocument.original_url.in_([t["url"] for t in targets])).count() == committed
     retry = run_ingest(db, "nci-us", targets, payloads)
     assert retry["status"] == "SUCCESS", retry
-    assert retry["records_created"] == 2, retry
+    assert retry["records_created"] == 2 - committed, retry
 
 
 def test_hash_shortcut_is_source_scoped(identity_data):

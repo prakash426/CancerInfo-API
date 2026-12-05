@@ -71,8 +71,8 @@ async def trigger_source_ingestion(
             data=metrics,
             meta=MetaInfo(result_count=1),
         )
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=500, detail="Ingestion did not complete.") from None
 
 
 @router.post("/seed", response_model=StandardResponse[dict])
