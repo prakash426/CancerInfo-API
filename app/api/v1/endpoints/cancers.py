@@ -48,8 +48,8 @@ def list_cancers(
 ):
     """
     List canonical cancer taxonomy entries with pagination and optional
-    anatomical site filtering. `has_published_content` distinguishes supported
-    profiles with servable content from taxonomy-only entries in this request
+    anatomical site filtering. `has_published_content` distinguishes cancers
+    with a published record from taxonomy-only entries in this request
     scope; see `/v1/coverage` for per-cancer record counts.
     """
     repo = CancerRepository(db)
@@ -314,6 +314,9 @@ def get_cancer_category_content(
                 s_doc = getattr(s_link, "source_document", None)
                 all_sources.add(s_obj.id)
                 c_out = CorroboratingSourceOut(
+                    source_updated_at=s_doc.source_updated_at.isoformat() + "Z" if s_doc and s_doc.source_updated_at else None,
+                    retrieved_at=s_doc.retrieved_at.isoformat() + "Z" if s_doc and s_doc.retrieved_at else None,
+                    last_verified_at=s_link.last_verified_at.isoformat() + "Z" if s_link.last_verified_at else None,
                     source_id=s_obj.id,
                     organization=s_obj.organization_name,
                     authority_type=s_obj.authority_type,
@@ -396,8 +399,8 @@ def get_cancer_category_content(
                     url=cs.source_url,
                     trust_tier=s_obj.trust_tier,
                     source_updated_at=cs.source_updated_at.isoformat() + "Z" if cs.source_updated_at else None,
-                    retrieved_at=cs.retrieved_at.isoformat() + "Z",
-                    last_verified_at=cs.last_verified_at.isoformat() + "Z",
+                    retrieved_at=cs.retrieved_at.isoformat() + "Z" if cs.retrieved_at else None,
+                    last_verified_at=cs.last_verified_at.isoformat() + "Z" if cs.last_verified_at else None,
                     license_status=s_doc.publication_status if s_doc else s_obj.license_status,
                     attribution_text=(s_doc.attribution_text if s_doc and s_doc.attribution_text else None) or cs.attribution_text or s_obj.attribution_text,
                     quote_snippet=cs.quote_snippet,

@@ -171,7 +171,7 @@ def _ingest_document(
             redistribution_allowed=False,
             commercial_redistribution_allowed=False,
             retrieved_at=datetime.utcnow(),
-            last_verified_at=datetime.utcnow(),
+            last_verified_at=None,
         )
         db.add(doc)
         db.flush()
@@ -180,7 +180,8 @@ def _ingest_document(
         doc.canonical_url = norm_doc.canonical_url
         doc.title = norm_doc.title
         doc.source_updated_at = norm_doc.source_updated_at
-        doc.last_verified_at = datetime.utcnow()
+        doc.retrieved_at = datetime.utcnow()
+        doc.last_verified_at = None
 
     section_url = norm_doc.canonical_url
     for sec, cat in zip(norm_doc.sections, categories):
@@ -246,7 +247,7 @@ def _ingest_document(
                 source_url=target_url,
                 source_updated_at=norm_doc.source_updated_at,
                 retrieved_at=datetime.utcnow(),
-                last_verified_at=datetime.utcnow(),
+                last_verified_at=None,
                 quote_snippet=sec.quote_snippet,
                 attribution_text=source.attribution_text,
             )
@@ -283,7 +284,9 @@ def _ingest_document(
         link.source_updated_at = norm_doc.source_updated_at
         link.quote_snippet = sec.quote_snippet
         link.attribution_text = source.attribution_text
-        link.last_verified_at = datetime.utcnow()
+        link.retrieved_at = datetime.utcnow()
+        if changed:
+            link.last_verified_at = None
         if changed:
             append_version(
                 db, existing_rec, link, doc, change_type=ChangeType.UPDATED.value,
@@ -367,7 +370,7 @@ async def run_ingestion_for_source(
 
             if existing_doc and existing_doc.content_hash == content_hash:
                 # Unchanged
-                existing_doc.last_verified_at = datetime.utcnow()
+                existing_doc.retrieved_at = datetime.utcnow()
                 db.commit()
                 continue
 
@@ -444,7 +447,7 @@ async def run_ingestion_for_source(
         health.last_check = datetime.utcnow()
         if pages_discovered > 0:
             health.is_reachable = pages_retrieved > 0
-            if job.status == IngestionStatus.FAILED.value:
+            if job.status != IngestionStatus.SUCCESS.value:
                 health.consecutive_failures = (health.consecutive_failures or 0) + 1
                 health.alert_status = "DEGRADED"
             else:

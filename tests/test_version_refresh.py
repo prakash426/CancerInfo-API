@@ -162,6 +162,11 @@ def test_controlled_refresh_preserves_history_and_invalidates_consensus(refresh_
 
     before = manifest()
     assert before == {"records": 2, "active_records": 2, "versions": 2, "citations": 2}
+    initial_versions = get_data("versions")
+    assert sorted(version["content"] for version in initial_versions) == [
+        "Synthetic symptoms version 1.", "Synthetic treatment.",
+    ]
+    assert all(version["version_number"] == 1 for version in initial_versions)
     assert get_data("symptoms")["items"][0]["sign"] == "Original consensus"
     assert refresh_document(db, initial) == {"created": 0, "updated": 0, "retired": 0}
     db.commit()

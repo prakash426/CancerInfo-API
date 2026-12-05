@@ -30,6 +30,9 @@ def identity_data(db_session):
     db_session.flush()
     yield db_session, created
     db = db_session
+    if db.get_bind().dialect.name == "postgresql":
+        # The PostgreSQL fixture drops its dedicated database after each test.
+        return
     try:
         for slug in created["cancers"]:
             for cancer in db.query(Cancer).filter(Cancer.slug == slug).all():
@@ -207,6 +210,7 @@ def test_failed_document_rolls_back_without_retiring_valid_content(identity_data
                          bad["url"]: "<h1>I</h1><h2>Symptoms</h2><p>Lost text.</p>"},
                         parse=flaky_parse)
     assert result["status"] == "PARTIAL_SUCCESS", result
+    assert db.query(SourceHealth).filter_by(source_id="nci-us").one().alert_status == "DEGRADED"
     assert result["records_created"] == 1, result
     assert result["parser_failures"] == 1, result
     cancer = db.query(Cancer).filter(Cancer.slug == slug).one()
@@ -235,6 +239,26 @@ def test_unknown_publisher_date_stays_null(identity_data):
         ContentSource.content_record_id == record.id).one()
     assert link.source_updated_at is None
     assert link.retrieved_at is not None
+    assert link.last_verified_at is None
+
+
+@pytest.mark.parametrize("source", ["nci-us", "nhs-uk", "who-global", "cancer-australia"])
+def test_adapter_keeps_publisher_dates_distinct(source):
+    from app.sources.registry import get_adapter
+
+    adapter = get_adapter(source)
+    try:
+        html = "<h1>Fixture</h1><h2>Symptoms</h2><p>Example.</p>"
+        args = (html, "https://example.invalid/date", "date-test", "Fixture")
+        doc = adapter.parse_document(*args, metadata={
+            "updated_at": "2026-10-01T08:00:00-05:00", "published_at": "2025-02-04",
+        })
+        assert doc.source_updated_at == datetime(2026, 10, 1, 13)
+        assert doc.published_at == datetime(2025, 2, 4)
+        unknown = adapter.parse_document(*args, metadata={"updated_at": "date unavailable"})
+        assert unknown.source_updated_at is None and unknown.published_at is None
+    finally:
+        asyncio.run(adapter.close())
 
 
 def test_admin_ingest_is_disabled_in_production(client, monkeypatch):
@@ -734,9 +758,13 @@ def test_two_updates_produce_monotonic_traceable_history(identity_data):
     created["docs"].add(url)
     target = {"url": url, "cancer_slug": slug, "source_cancer_name": "Identity Cancer"}
     texts = ["History v1.", "History v2.", "History v3."]
-    for text in texts:
-        run_ingest(db, "nci-us", [target],
-                   {url: f"<h1>Identity</h1><h2>Symptoms</h2><p>{text}</p>"})
+    for index, text in enumerate(texts):
+        result = run_ingest(db, "nci-us", [target],
+                            {url: f"<h1>Identity</h1><h2>Symptoms</h2><p>{text}</p>"})
+        job = db.get(IngestionJob, result["job_id"])
+        assert job.status == "SUCCESS" and job.end_time is not None
+        assert job.records_created == (1 if index == 0 else 0)
+        assert job.records_updated == (0 if index == 0 else 1)
     cancer = db.query(Cancer).filter(Cancer.slug == slug).one()
     record = db.query(ContentRecord).filter(
         ContentRecord.canonical_cancer_id == cancer.id).one()

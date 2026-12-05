@@ -612,7 +612,7 @@ def _seed_initial_core(db: Session) -> None:
                 third_party_permission_status=rights.third_party_permission_status if rights else "UNREVIEWED",
                 third_party_permission_notes=rights.third_party_permission_notes if rights else None,
                 retrieved_at=datetime.utcnow(),
-                last_verified_at=datetime.utcnow(),
+                last_verified_at=None,
             )
             db.add(doc)
             db.flush()
@@ -643,9 +643,9 @@ def _seed_initial_core(db: Session) -> None:
             source_id=src.id,
             source_document_id=doc.id,
             source_url=item["source_url"],
-            source_updated_at=datetime.utcnow(),
+            source_updated_at=None,
             retrieved_at=datetime.utcnow(),
-            last_verified_at=datetime.utcnow(),
+            last_verified_at=None,
             quote_snippet=item["snippet"],
             attribution_text=item["attribution"],
         )
@@ -1301,7 +1301,7 @@ def seed_consensus_facts(db: Session, commit: bool = True) -> None:
                     third_party_permission_status=rights.third_party_permission_status if rights else "UNREVIEWED",
                     third_party_permission_notes=rights.third_party_permission_notes if rights else None,
                     retrieved_at=datetime.utcnow(),
-                    last_verified_at=datetime.utcnow(),
+                    last_verified_at=None,
                 )
                 db.add(doc)
                 db.flush()
@@ -1315,7 +1315,7 @@ def seed_consensus_facts(db: Session, commit: bool = True) -> None:
                 attribution_text=doc.attribution_text or c_data.get("attribution_text") or src.attribution_text,
                 country_code=c_data.get("country_code", doc.country_code or src.country_code),
                 display_order=c_data.get("display_order", 0),
-                last_verified_at=datetime.utcnow(),
+                last_verified_at=None,
             )
             db.add(cfs)
 
