@@ -21,7 +21,7 @@ Plan allowances, quotas and platform fees for the marketplace listing are docume
 
 ### Listing copy for review
 
-CancerInfo API serves structured cancer information with source citations, country filters and per-record reuse conditions. The default launch corpus contains 264 records across six cancer types with varying coverage. There are 251 ovarian records, four breast, three colorectal and two each for lung, pancreatic and prostate. Check `GET /v1/coverage` for counts by cancer and category availability. The taxonomy contains 25 entries. Use the API for informational purposes. Clinical trial matching and treatment recommendations are outside this listing.
+CancerInfo API serves structured cancer information with source citations, country filters and per-record reuse conditions. The default launch corpus contains 264 records across six cancer types with varying coverage. There are 251 ovarian records, four breast, three colorectal and two each for lung, pancreatic and prostate. Check `GET /v1/coverage` for counts by cancer and category availability. Use the API for informational purposes. Clinical trial matching and treatment recommendations are outside this listing.
 
 ### Private gateway acceptance
 

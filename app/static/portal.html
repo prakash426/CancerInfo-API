@@ -392,10 +392,10 @@
 
     <div class="wrap">
       <div class="stats reveal">
-        <div class="stat"><div class="n g" data-stat="cancers">–</div><div class="l">Cancer types in the taxonomy</div></div>
+        <div class="stat"><div class="n g" data-stat="cancers">–</div><div class="l">Cancer types with published records</div></div>
         <div class="stat"><div class="n" data-stat="categories">–</div><div class="l">Standard knowledge categories</div></div>
         <div class="stat"><div class="n" data-stat="sources">–</div><div class="l">Official sources in the registry</div></div>
-        <div class="stat"><div class="n" data-stat="countries">–</div><div class="l">Jurisdictions</div></div>
+        <div class="stat"><div class="n" data-stat="countries">–</div><div class="l">Jurisdictions with published records</div></div>
       </div>
     </div>
   </section>
@@ -634,12 +634,16 @@
     status.className = "status " + (ok ? "ok" : "down");
     status.querySelector("span").textContent = ok ? "Operational" : "Degraded";
     if (r.json) {
-      countUp($('[data-stat="cancers"]'), r.json.approved_cancers_count);
       countUp($('[data-stat="sources"]'), r.json.source_registry_count);
     }
   }).catch(function () { clearTimeout(wakeTimer); status.className = "status down"; status.querySelector("span").textContent = "Unreachable"; });
   api("/v1/categories").then(function (r) { if (r.json && r.json.data) countUp($('[data-stat="categories"]'), r.json.data.length); });
-  api("/v1/countries").then(function (r) { if (r.json && r.json.data) countUp($('[data-stat="countries"]'), r.json.data.length); });
+  api("/v1/coverage").then(function (r) {
+    if (r.ok && r.json && r.json.data) {
+      countUp($('[data-stat="cancers"]'), r.json.data.supported_cancers);
+      countUp($('[data-stat="countries"]'), r.json.data.countries_represented.length);
+    }
+  });
 
   /* ---------- Hero terminal ---------- */
   var TERM = [

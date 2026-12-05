@@ -20,8 +20,7 @@ class Settings(BaseSettings):
     APP_DESCRIPTION: str = (
         "A public REST API providing "
         "normalized cancer knowledge with fact-level provenance from authoritative health organizations. "
-        "The frozen default corpus contains information for six cancer types with varying coverage. "
-        "The taxonomy contains 25 entries."
+        "The frozen default corpus contains information for six cancer types with varying coverage."
     )
     APP_VERSION: str = "1.0.0"
     API_V1_STR: str = "/v1"
