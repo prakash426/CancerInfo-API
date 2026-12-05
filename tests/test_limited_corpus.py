@@ -90,9 +90,10 @@ def test_countries_follow_publication_rules_and_include_published_codes(client, 
 
 
 def test_admin_key_confers_no_publication_approval(monkeypatch):
-    monkeypatch.setattr(settings, "NONCOMMERCIAL_API_KEY_SHA256", [])
+    from starlette.datastructures import Headers
+    monkeypatch.setattr(settings, "NONCOMMERCIAL_SUBSCRIBER_KEYS", {})
     monkeypatch.setattr(settings, "ADMIN_API_KEY", "a" * 40)
-    assert approved_use("a" * 40) == "COMMERCIAL"
+    assert approved_use(Headers({"X-API-Key": "a" * 40})) == "COMMERCIAL"
 
 
 def test_categories_catalog_does_not_promise_populated_content():

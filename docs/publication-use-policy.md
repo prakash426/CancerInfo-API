@@ -29,20 +29,30 @@ true, and list the permitted ContentType values. Existing commercial and
 full-text flags must remain truthful. No free-text inference or automatic
 conversion of existing ELIGIBLE labels is performed.
 
-The server accepts X-API-Key only when its SHA-256 digest is in the secret
-NONCOMMERCIAL_API_KEY_SHA256 JSON list. Issue a random key of at least 32
-characters only after reviewing the developer, application, monetization,
-downstream display/storage/redistribution and accepted use conditions. Keep
-an approval register outside Git. Clients cannot select their own use scope.
-Remove the digest and reload configuration to revoke an application's key.
-The setting defaults to an empty list. The admin key confers no publication
-approval. Anonymous, invalid and commercial callers retain the commercial
-permission requirement. No route grants an exception for WHO.
+For restricted access, the subscriber calls through RapidAPI with their assigned
+`X-API-Key`. CancerInfo checks the RapidAPI proxy secret and uses the gateway's
+`X-RapidAPI-User` username to look up that subscriber's key digest. An exact
+pair grants the reviewed noncommercial scope. Missing, ambiguous, mismatched
+or revoked credentials receive the default commercial scope. Direct origin
+calls with the subscriber key alone also receive the default scope.
 
-Responses expose the selected use in X-Publication-Use, include document
-permissions and attribution in category/search provenance, and use private,
-no-store cache control with Vary: X-API-Key. Infrastructure must honor these
-headers and must not cache restricted responses independently of the key.
+Configure the origin through deployment secrets:
+
+- `RAPIDAPI_PROXY_SECRET_SHA256` is the lowercase SHA-256 digest of this listing's
+  RapidAPI proxy secret (hash the exact value with no trailing newline).
+- `NONCOMMERCIAL_SUBSCRIBER_KEYS` is a JSON object mapping exact gateway usernames
+  to the lowercase SHA-256 digest of each subscriber's assigned CancerInfo key.
+  Generate a unique random key of at least 32 characters after reviewing the
+  subscriber, application, monetization and intended use. Keep the approval
+  register outside Git.
+- The former `NONCOMMERCIAL_API_KEY_SHA256` list grants no access. Migrate
+  only grants with a confirmed username. An empty mapping or missing gateway
+  digest keeps restricted access disabled. Remove the binding and reload all
+  instances to revoke access, or replace its digest to rotate the key.
+
+Responses include `X-Publication-Use`, document permissions and attribution.
+They use `Cache-Control: private, no-store` and vary on the subscriber key,
+gateway identity and proxy secret. Preserve these directives through the gateway.
 Developer keys constrain API access; they cannot prevent copying or grant
 rights absent from the underlying permission.
 
@@ -63,7 +73,7 @@ Permission chronology (historical licence records and owner decisions unchanged)
   unrestricted extraction remain prohibited.
 
 Commercial and default API responses exclude WHO; keep commercial approval
-false. Noncommercial delivery requires an explicitly approved key and the
+false. Noncommercial delivery requires the approved subscriber and their assigned key, plus the
 existing document-level restrictions. No WHO review or API key is granted
 by this change. Do not treat research/staging records as cleared public
 data. No further WHO contact is planned at this stage; remaining questions

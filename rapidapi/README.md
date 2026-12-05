@@ -27,5 +27,16 @@ CancerInfo API serves structured cancer information with source citations, count
 
 1. Recover access to the existing provider listing after the denied ownership transfer. Keep the listing private while validating it. Record the provider support case privately if recovery is needed.
 2. Import the public OpenAPI export in the existing project's Studio definition. Compare all 15 public GET paths with the export and check that administrative operations are absent. Confirm the HTTPS origin and use the gateway host shown in the listing. [RapidAPI import documentation](https://docs.rapidapi.com/docs/add-api-getting-started)
-3. From a subscribed test app, use the gateway host and app key shown by the Hub. Request `/v1/coverage`, then `/v1/cancers/ovarian-cancer/symptoms?country=GB`. Compare counts, jurisdiction and citations with the accepted candidate. RapidAPI uses `X-RapidAPI-Host` and `X-RapidAPI-Key`. The origin uses a separate `X-API-Key` for individually approved noncommercial access. Keep that optional origin header unset for default subscribers. [RapidAPI authentication](https://docs.rapidapi.com/v2/docs/configuring-api-authentication)
+3. From a subscribed test app, use the gateway host and app key shown by the Hub. Request `/v1/coverage`, then `/v1/cancers/ovarian-cancer/symptoms?country=GB`. Compare counts, jurisdiction and citations with the accepted candidate. RapidAPI uses `X-RapidAPI-Host` and `X-RapidAPI-Key`. An approved subscriber also supplies their own assigned CancerInfo `X-API-Key`. The gateway supplies the subscriber identity and proxy secret. Keep that optional origin header unset for default subscribers. [RapidAPI authentication](https://docs.rapidapi.com/v2/docs/configuring-api-authentication)
 4. Verify gateway denial for an unauthorized app, Basic plan enforcement, query forwarding, and cache isolation across approved and default request scopes. Use private test credentials and retain only redacted results. Confirm pricing, bandwidth fees, service terms and support routing in the private listing before requesting publication approval.
+5. Use two separate RapidAPI subscribers and the same restricted fact URL.
+   Check approved then ordinary, ordinary then approved, and overlapping calls.
+   Confirm that only the approved subscriber with their assigned key receives
+   the restricted fact. Present that same test key through the other subscriber
+   and verify the response body omits the fact. Check the publication-scope,
+   cache-control and Vary headers. Repeat after revoking the synthetic binding.
+6. Confirm the gateway controls `X-RapidAPI-User` and `X-RapidAPI-Proxy-Secret`
+   even when a client supplies those headers. Keep subscribers' CancerInfo keys
+   out of shared plan secrets and static transformations. Use the
+   [origin configuration](../docs/publication-use-policy.md#noncommercial-approval)
+   and [RapidAPI gateway header reference](https://docs.rapidapi.com/docs/additional-request-headers).
