@@ -2,7 +2,6 @@
 Cancers and Content Category Endpoints
 """
 import math
-import json
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
@@ -15,10 +14,12 @@ from app.database.session import get_db
 from app.normalization.taxonomy import resolve_public_category
 from app.repositories.cancer_repo import CancerRepository
 from app.repositories.content_repo import ContentRepository
+from app.repositories.publication import PublicEvidence
 from app.schemas.cancer import (
     CancerAliasOut,
     CancerCategorySectionOut,
     CancerDetailOut,
+    CancerListItemOut,
     CancerSummaryOut,
 )
 from app.schemas.common import MetaInfo, PaginationMeta, StandardResponse
@@ -38,7 +39,7 @@ from app.schemas.source import SourceRegistryOut
 router = APIRouter(prefix="/cancers", tags=["Cancers"])
 
 
-@router.get("", response_model=StandardResponse[List[CancerSummaryOut]])
+@router.get("", response_model=StandardResponse[List[CancerListItemOut]])
 def list_cancers(
     site: Optional[str] = Query(None, description="Filter by anatomical site, e.g. 'Breast', 'Lung'"),
     page: int = Query(1, ge=1, description="Page number"),
@@ -46,19 +47,37 @@ def list_cancers(
     db: Session = Depends(get_db),
 ):
     """
-    List all canonical cancers with pagination and optional anatomical site filtering.
+    List canonical cancer taxonomy entries with pagination and optional
+    anatomical site filtering. `has_published_content` distinguishes supported
+    profiles with servable content from taxonomy-only entries in this request
+    scope; see `/v1/coverage` for per-cancer record counts.
     """
     repo = CancerRepository(db)
     skip = (page - 1) * limit
     cancers, total = repo.list_cancers(skip=skip, limit=limit, site=site)
 
+    from app.models import ContentRecord
+    from app.repositories.publication import PublicEvidence
+    evidence = PublicEvidence(db)
+    supported_ids = {
+        row[0]
+        for row in db.query(ContentRecord.canonical_cancer_id)
+        .filter(
+            ContentRecord.canonical_cancer_id.in_([c.id for c in cancers]),
+            evidence.records(),
+        )
+        .distinct()
+        .all()
+    }
+
     data = [
-        CancerSummaryOut(
+        CancerListItemOut(
             id=c.id,
             slug=c.slug,
             canonical_name=c.canonical_name,
             anatomical_site=c.anatomical_site,
             aliases=[a.alias for a in c.aliases],
+            has_published_content=c.id in supported_ids,
         )
         for c in cancers
     ]
@@ -87,6 +106,8 @@ def get_cancer(
     """
     Retrieve comprehensive details for a specific cancer.
     Accepts slug, UUID, canonical name, or recognized alias (e.g. 'breast-cancer', 'bowel-cancer', 'CRC').
+    `available_categories` reflects published content in this request scope and is empty
+    for taxonomy-only entries without servable content.
     """
     cancer_repo = CancerRepository(db)
     cancer_obj = cancer_repo.resolve_cancer(cancer)
@@ -219,11 +240,11 @@ def get_cancer_content_versions(
         raise CancerNotFoundError(cancer)
 
     content_repo = ContentRepository(db)
-    versions = content_repo.get_content_versions(cancer_obj.id, limit=limit)
+    evidence = PublicEvidence(db)
+    versions = content_repo.get_content_versions(cancer_obj.id, limit=limit, evidence=evidence)
 
     data = []
     for v in versions:
-        snapshot = json.loads(v.change_reason)
         data.append(ContentVersionOut(
             version_number=v.version_number,
             content=v.content,
@@ -232,16 +253,7 @@ def get_cancer_content_versions(
             change_reason="Reviewed content version.",
             content_hash=v.content_hash,
             created_at=v.created_at.isoformat() + "Z",
-            sources=[VersionSourceNoticeOut(
-                source_id=link.source_id, url=link.source_url,
-                document_title=link.source_document.title,
-                attribution_text=link.source_document.attribution_text,
-                reuse_conditions=link.source_document.reuse_restrictions,
-                copied_at=link.retrieved_at.isoformat() + "Z",
-            ) for link in v.content_record.sources
-                if link.source_document is not None
-                and link.source_document_id == snapshot["document_id"]
-                and link.source_url == snapshot["url"]],
+            sources=[VersionSourceNoticeOut(**evidence.version_source(v))],
         ))
 
     return StandardResponse(
@@ -275,7 +287,6 @@ def get_cancer_category_content(
     if norm_category not in CANONICAL_CATEGORIES:
         raise CategoryNotFoundError(category)
 
-    from app.repositories.publication import PublicEvidence
     content_repo = ContentRepository(db)
     cat_nature = get_category_nature(norm_category)
     # One evidence snapshot for the whole read-only request: identical gates

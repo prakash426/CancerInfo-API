@@ -27,6 +27,8 @@ Official sources:
 
 ## Promotion constraints
 
+Launch scope is the verified limited corpus: 6 supported cancer profiles (264 published records) for default access; the 25-entry taxonomy remains for resolution. Do not advertise 25 supported profiles in release collateral.
+
 PR22 requires 0006_shared_rate_limits. Live remains 0005_record_publication. The migration adds only rate_limit_buckets, its expiry index and the Alembic version change; no corpus or rights updates. Candidate production startup rejects 0005. Main's On Commit deployment makes merging PR22 a deployment trigger.
 
 Do not merge PR22 or deploy this candidate while live schema changes are prohibited. The verification endpoint can be reviewed and merged into launch_blockers independently. Remaining release gates include staging and later validating the Render public-ingress mode, rotation of the previously exposed administrator credential, a fresh backup and coordinated migration/application rollout. WHO commercial access remains blocked; no data or policy changes are included here.

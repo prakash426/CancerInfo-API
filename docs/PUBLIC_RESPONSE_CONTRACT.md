@@ -24,6 +24,10 @@ Category `page` and `limit` paginate `records`. Legacy `items` remain a separate
 
 Current search ranking materializes matching results before slicing. Large-corpus optimization and performance acceptance belong to L014/L030; these tests do not establish load performance.
 
+## Version history
+
+Version source notices use the recorded URL, title, attribution, publisher update date, and copy date when available. Older records can have null historical fields. Current publication rights still gate every response. Current reuse conditions and any differing `required_attribution` apply when reusing historical content.
+
 ## Errors and compatibility changes
 
 Errors use `error.code`, `error.message`, and `error.details`. Domain errors retain their named codes. Request validation returns 422 `VALIDATION_ERROR` with locations, types and messages, without submitted inputs or request bodies. Router errors return 404 `NOT_FOUND` or 405 `METHOD_NOT_ALLOWED`, preserving the Allow header. Unexpected failures return a generic 500 without exception names or messages. Rate-limit responses retain 429 `RATE_LIMIT_EXCEEDED` and retry headers.
@@ -42,9 +46,9 @@ Ordinary application responses carry request ID, response time, rate limits, dis
 
 The current runtime OpenAPI contains 18 paths: 15 public and 3 administrative. Framework documentation, root and probe aliases are separate routes excluded from that inventory. The newer fact ID lookup retains the `SearchResultItem` shape for saved citations, returns `data` and `meta` without pagination, omits unknown or withdrawn IDs with HTTP 200, and accepts up to 50 comma separated IDs. See [fact ID lookup](FACT_ID_LOOKUP.md).
 
-- Administrative: `POST /v1/admin/verify`
-- Administrative: `POST /v1/admin/ingest`
-- Administrative: `POST /v1/admin/seed`
+- Administrative: `GET /v1/admin/verify`
+- Administrative: `POST /v1/admin/ingest` (disabled in production until the corrected ingestion implementation is separately accepted)
+- Administrative: `POST /v1/admin/seed` (disabled in production)
 - Public: `GET /v1/cancers`
 - Public: `GET /v1/cancers/{cancer}`
 - Public: `GET /v1/cancers/{cancer}/sections`

@@ -1,5 +1,11 @@
 # Free Cloud Hosting Deployment Guide for CancerInfo API
 
+## Current update, December 1, 2026
+
+Health probes, verified live December 1, 2026: `/health` and `/api/health` return the lightweight `status: ok` liveness probe; `/v1/health` and `/v1/ready` return the database-backed application envelope (200 `healthy`, 11 sources, 25 taxonomy entries when warm). All four routes exist; a slow first response after idle is a Render Free cold start (observed: initial `/v1/health` exceeded a 15 s client timeout during spin-up, then 200 in under 1 s once warm), not a missing route. Allow generous timeouts and retries for cold starts; use `/health` for container liveness and `/v1/ready` for deployment readiness.
+
+The historical `/v1/cancers/{cancer}/sources` and `/v1/coverage` HTTP 500 cluster is fixed in the deployed code: both routes returned 200 live, and breast-cancer coverage matched the frozen corpus exactly (4 records). Production requires PostgreSQL; SQLite is refused at startup in production. The September guidance and historical draft below are retained as history.
+
 ## Current guidance, September 22, 2026
 
 This guide applies to Python refactor `1199f735e3d77b5c1ada35e6451c7a5b4e36d063`. Current guidance below supersedes the prior draft retained at the end.

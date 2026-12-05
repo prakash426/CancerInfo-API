@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "CancerInfo API",
-    "description": "A free, structured, global, source-transparent public REST API aggregating normalized cancer knowledge with fact-level provenance from authoritative health organizations.\n\n**Medical Disclaimer:** CancerInfo API provides public informational data aggregated from authoritative health organizations for developers and researchers. It does not provide medical diagnosis, personal treatment recommendations, individualized drug selection or dosage, or replace licensed medical professionals.\n\nInformation from the NHS website is licensed under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Unchanged excerpts carry their copy date and original source link. No NHS endorsement is implied. A paid service must not levy a specific charge for NHS content. Source: Centers for Disease Control and Prevention (CDC). Use of this material and its links does not imply endorsement by CDC, ATSDR, HHS or the United States Government of CancerInfo, its users, companies, products or services. The original material is available on the CDC website for no charge. Preserve substantive content, source attribution and this notice; do not use agency logos or frame CDC pages.",
+    "description": "A free, structured, global, source-transparent public REST API aggregating normalized cancer knowledge with fact-level provenance from authoritative health organizations. Launch coverage: 6 supported cancer profiles with published content; the 25-entry taxonomy remains for resolution.\n\n**Medical Disclaimer:** CancerInfo API provides public informational data aggregated from authoritative health organizations for developers and researchers. It does not provide medical diagnosis, personal treatment recommendations, individualized drug selection or dosage, or replace licensed medical professionals.\n\nInformation from the NHS website is licensed under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Unchanged excerpts carry their copy date and original source link. No NHS endorsement is implied. A paid service must not levy a specific charge for NHS content. Source: Centers for Disease Control and Prevention (CDC). Use of this material and its links does not imply endorsement by CDC, ATSDR, HHS or the United States Government of CancerInfo, its users, companies, products or services. The original material is available on the CDC website for no charge. Preserve substantive content, source attribution and this notice; do not use agency logos or frame CDC pages.",
     "version": "1.0.0"
   },
   "paths": {
@@ -234,7 +234,7 @@
           "Cancers"
         ],
         "summary": "List Cancers",
-        "description": "List all canonical cancers with pagination and optional anatomical site filtering.",
+        "description": "List canonical cancer taxonomy entries with pagination and optional\nanatomical site filtering. `has_published_content` distinguishes supported\nprofiles with servable content from taxonomy-only entries in this request\nscope; see `/v1/coverage` for per-cancer record counts.",
         "operationId": "list_cancers_v1_cancers_get",
         "parameters": [
           {
@@ -289,7 +289,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StandardResponse_List_CancerSummaryOut__"
+                  "$ref": "#/components/schemas/StandardResponse_List_CancerListItemOut__"
                 }
               }
             }
@@ -393,7 +393,7 @@
           "Cancers"
         ],
         "summary": "Get Cancer",
-        "description": "Retrieve comprehensive details for a specific cancer.\nAccepts slug, UUID, canonical name, or recognized alias (e.g. 'breast-cancer', 'bowel-cancer', 'CRC').",
+        "description": "Retrieve comprehensive details for a specific cancer.\nAccepts slug, UUID, canonical name, or recognized alias (e.g. 'breast-cancer', 'bowel-cancer', 'CRC').\n`available_categories` reflects published content in this request scope and is empty\nfor taxonomy-only entries without servable content.",
         "operationId": "get_cancer_v1_cancers__cancer__get",
         "parameters": [
           {
@@ -1778,7 +1778,7 @@
           "Taxonomy & Categories"
         ],
         "summary": "List Canonical Categories",
-        "description": "List all 37 canonical knowledge categories supported by CancerInfo API.",
+        "description": "List the 37 recognized canonical knowledge categories (taxonomy).\n\nInclusion here does not mean every cancer has content in every category;\nsee `/v1/coverage` and each cancer's sections for populated categories.",
         "operationId": "list_canonical_categories_v1_categories_get",
         "responses": {
           "200": {
@@ -1890,7 +1890,7 @@
           "Jurisdictions"
         ],
         "summary": "List Countries",
-        "description": "List countries and jurisdictions represented across normalized cancer knowledge records.",
+        "description": "List countries and jurisdictions with published records in this request\nscope. `has_active_records` reflects servable published content under the\ncurrent publication rules, not raw stored rows.",
         "operationId": "list_countries_v1_countries_get",
         "responses": {
           "200": {
@@ -2002,7 +2002,7 @@
           "Coverage & Transparency"
         ],
         "summary": "Get Coverage",
-        "description": "Returns global or cancer-specific coverage transparency information.\nEnables developers to inspect what CancerInfo API actually knows, sources represented,\navailable categories, and last verification dates.",
+        "description": "Returns global or cancer-specific coverage transparency information.\nEnables developers to inspect what CancerInfo API actually knows, sources represented,\navailable categories, and last verification dates. `supported_cancers` counts listed\ncancers with at least one published record in this request scope.",
         "operationId": "get_coverage_v1_coverage_get",
         "parameters": [
           {
@@ -2399,6 +2399,53 @@
           "canonical_name"
         ],
         "title": "CancerDetailOut"
+      },
+      "CancerListItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "canonical_name": {
+            "type": "string",
+            "title": "Canonical Name"
+          },
+          "anatomical_site": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Anatomical Site"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases"
+          },
+          "has_published_content": {
+            "type": "boolean",
+            "title": "Has Published Content",
+            "description": "True when this request scope can serve at least one published content record for this cancer. False marks a taxonomy-only entry without servable content in this scope."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "canonical_name",
+          "has_published_content"
+        ],
+        "title": "CancerListItemOut"
       },
       "CancerSummaryOut": {
         "properties": {
@@ -2882,6 +2929,11 @@
             "type": "integer",
             "title": "Total Cancers"
           },
+          "supported_cancers": {
+            "type": "integer",
+            "title": "Supported Cancers",
+            "description": "Listed cancers with at least one published record in this request scope. The remaining total_cancers entries are taxonomy-only in this scope."
+          },
           "total_sources": {
             "type": "integer",
             "title": "Total Sources"
@@ -2926,6 +2978,7 @@
         "type": "object",
         "required": [
           "total_cancers",
+          "supported_cancers",
           "total_sources",
           "total_content_records",
           "total_source_documents",
@@ -3824,11 +3877,11 @@
         ],
         "title": "StandardResponse[List[CancerCategorySectionOut]]"
       },
-      "StandardResponse_List_CancerSummaryOut__": {
+      "StandardResponse_List_CancerListItemOut__": {
         "properties": {
           "data": {
             "items": {
-              "$ref": "#/components/schemas/CancerSummaryOut"
+              "$ref": "#/components/schemas/CancerListItemOut"
             },
             "type": "array",
             "title": "Data"
@@ -3852,7 +3905,7 @@
           "data",
           "meta"
         ],
-        "title": "StandardResponse[List[CancerSummaryOut]]"
+        "title": "StandardResponse[List[CancerListItemOut]]"
       },
       "StandardResponse_List_CanonicalCategoryOut__": {
         "properties": {
@@ -4070,15 +4123,44 @@
             "title": "Reuse Conditions"
           },
           "copied_at": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Copied At"
+          },
+          "source_updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Updated At"
+          },
+          "required_attribution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Required Attribution",
+            "description": "Current required credit when it differs from the version's recorded attribution."
           }
         },
         "type": "object",
         "required": [
           "source_id",
-          "url",
-          "copied_at"
+          "url"
         ],
         "title": "VersionSourceNoticeOut"
       }

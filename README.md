@@ -29,6 +29,23 @@ Checked November 4, 2026. The API runs on FastAPI with SQLAlchemy storage. The f
 
 The merged `main` release passed the [GitHub quality pipeline](https://github.com/prakash426/CancerInfo-API/actions/runs/41894530644), including PostgreSQL and container validation. The [deployed API](https://cancerinfo-api.onrender.com/v1/ready) now serves the [fact ID lookup](docs/FACT_ID_LOOKUP.md) alongside search and the other public routes. A live lookup of a public record returned HTTP 200 with the expected `data` and `meta` fields. The local Python 3.11 suite passed with 304 tests and 10 PostgreSQL dependent skips, including a public OpenAPI export check. These checks do not establish clinical approval, rights approval for new content, RapidAPI marketplace acceptance or sustained load capacity. Earlier dated assessments below are historical; use current tests and release evidence for launch decisions.
 
+## Launch coverage (limited corpus)
+
+Verified December 1, 2026 against the frozen corpus and current publication rules. Default and anonymous access serves **6 supported cancer profiles (264 published records)**. The 25-entry cancer taxonomy is retained for stable resolution, but taxonomy-only entries without servable content are not launch profiles; `/v1/cancers` marks them with `has_published_content: false` and `/v1/coverage` reports `supported_cancers`.
+
+| Supported cancer | Published records | Populated categories |
+| :--- | :--- | :--- |
+| ovarian-cancer | 251 | 27 categories |
+| breast-cancer | 4 | overview, screening, symptoms, treatment |
+| colorectal-cancer | 3 | overview, screening, symptoms |
+| lung-cancer | 2 | overview, symptoms |
+| pancreatic-cancer | 2 | overview, symptoms |
+| prostate-cancer | 2 | overview, symptoms |
+
+Known gaps: lung, pancreatic and prostate profiles are thin (2 records each: overview and symptoms). No minimum-profile standard has removed them from scope; exact counts are reported so consumers can judge fit. Coverage for additional cancers requires separate review and approval; no new cancer data is being added for this launch.
+
+Approved noncommercial API keys additionally unlock WHO-gated structured content (324 published records across 21 cancers with content, including 60 WHO records under permission 202610792). Commercial and default responses exclude WHO. See [Hosted API access and usage](docs/ACCESS_AND_USAGE.md) and the [WHO noncommercial publication record](docs/WHO_NONCOMMERCIAL_PUBLICATION.md).
+
 ## 💜 Why This Exists: The Story Behind the Code
 
 > _"Code cannot cure cancer. But code can help developers, caregivers, and families find cancer information and trace it to its sources."_
@@ -94,8 +111,8 @@ curl -s http://localhost:3000/v1/health
 # Inspect seeded symptoms and source metadata; not clinical approval
 curl -s "http://localhost:3000/v1/cancers/breast-cancer/symptoms?country=US" | jq .
 
-# Inspect available seeded screening content and each record jurisdiction
-curl -s "http://localhost:3000/v1/cancers/colorectal-cancer/screening?country=GB" | jq .
+# Inspect available screening content and each record jurisdiction (US record)
+curl -s "http://localhost:3000/v1/cancers/colorectal-cancer/screening?country=US" | jq .
 
 # Search acronyms (CRC -> Colorectal Cancer)
 curl -s "http://localhost:3000/v1/search?q=CRC" | jq .
@@ -122,7 +139,7 @@ for record in response.json()["data"]["records"]:
 
 ```typescript
 const res = await fetch(
-  "http://localhost:3000/v1/cancers/colorectal-cancer/screening?country=GB",
+  "http://localhost:3000/v1/cancers/colorectal-cancer/screening?country=US",
 );
 if (!res.ok) throw new Error(`API request failed: ${res.status}`);
 const { data } = await res.json();
@@ -207,7 +224,7 @@ This fragment is abbreviated. The homepage above is illustrative, not an accepta
 | :----- | :-------------------------------- | :-------------------------------------------------------------------------- |
 | `GET`  | `/v1/health`                      | System health, database connectivity, uptime, and loaded registry metrics   |
 | `GET`  | `/v1/ready`                       | Database and schema readiness for deployment checks                         |
-| `GET`  | `/v1/cancers`                     | List all canonical cancers with pagination and anatomical site filter       |
+| `GET`  | `/v1/cancers`                     | List taxonomy entries with `has_published_content` support flags            |
 | `GET`  | `/v1/cancers/{cancer}`            | Detail view: canonical name, ICD codes, aliases, and available sections     |
 | `GET`  | `/v1/cancers/{cancer}/sections`   | Summary of populated categories, record counts, and jurisdictions           |
 | `GET`  | `/v1/cancers/{cancer}/sources`    | Sources linked to active records; source-rights gating remains open         |

@@ -100,7 +100,11 @@ class VersionSourceNoticeOut(BaseModel):
     document_title: Optional[str] = None
     attribution_text: Optional[str] = None
     reuse_conditions: Optional[str] = None
-    copied_at: str
+    copied_at: Optional[str] = None
+    source_updated_at: Optional[str] = None
+    required_attribution: Optional[str] = Field(
+        None, description="Current required credit when it differs from the version's recorded attribution."
+    )
 
 
 class ContentVersionOut(BaseModel):

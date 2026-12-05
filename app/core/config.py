@@ -19,7 +19,9 @@ class Settings(BaseSettings):
     APP_NAME: str = "CancerInfo API"
     APP_DESCRIPTION: str = (
         "A free, structured, global, source-transparent public REST API aggregating "
-        "normalized cancer knowledge with fact-level provenance from authoritative health organizations."
+        "normalized cancer knowledge with fact-level provenance from authoritative health organizations. "
+        "Launch coverage: 6 supported cancer profiles with published content; "
+        "the 25-entry taxonomy remains for resolution."
     )
     APP_VERSION: str = "1.0.0"
     API_V1_STR: str = "/v1"

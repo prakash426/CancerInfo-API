@@ -48,13 +48,26 @@ rights absent from the underlying permission.
 
 ## WHO remains restricted
 
-Request 202610792 supports selected structured facts, concise paraphrased
-summaries and limited attributed excerpts, subject to its conditions. It does
-not establish commercial downstream rights. Keep commercial approval false.
-Do not approve WHO downstream noncommercial distribution until the scope
-questions about standalone distribution, developer republication, future pages
-and AI processing are resolved in writing. No WHO review or API key is granted
-by this change. Do not treat research/staging records as cleared public data.
+Permission chronology (historical licence records and owner decisions unchanged):
+
+- October 23, 2026: original WHO licence for request 202610792, with its
+  stated limitations. Commercial downstream rights were not established.
+- November 3, 2026: owner-approved noncommercial implementation. 48 WHO
+  document decisions approved for noncommercial structured extraction
+  (60 active WHO records), recorded in the noncommercial manifest. See
+  [WHO noncommercial publication](WHO_NONCOMMERCIAL_PUBLICATION.md).
+- November 24, 2026: WHO clarification. Paid API access does not in itself
+  invalidate the permission, and WHO-derived outputs can be incorporated
+  into third-party applications within the existing licence. No independent
+  WHO sublicensing rights are granted. Standalone WHO redistribution and
+  unrestricted extraction remain prohibited.
+
+Commercial and default API responses exclude WHO; keep commercial approval
+false. Noncommercial delivery requires an explicitly approved key and the
+existing document-level restrictions. No WHO review or API key is granted
+by this change. Do not treat research/staging records as cleared public
+data. No further WHO contact is planned at this stage; remaining questions
+stay documented with the existing restrictive behavior retained.
 
 ## Release procedure
 

@@ -168,9 +168,11 @@ def test_administrator_credentials_and_uniform_denials(client, monkeypatch, head
 
 def assert_headers(response):
     for name in ["X-Request-ID", "X-Response-Time-MS", "X-Disclaimer", "X-Medical-Disclaimer",
-                 "X-CancerInfo-API-Version", "X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset"]:
+                 "X-CancerInfo-API-Version", "X-Content-Type-Options",
+                 "X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset"]:
         assert name in response.headers
     assert response.headers["cache-control"] == "private, no-store"
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
     assert "X-API-Key" in response.headers["vary"]
 
 

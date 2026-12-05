@@ -20,7 +20,10 @@ class CanonicalCategoryOut(BaseModel):
 @router.get("", response_model=StandardResponse[List[CanonicalCategoryOut]])
 def list_canonical_categories():
     """
-    List all 37 canonical knowledge categories supported by CancerInfo API.
+    List the 37 recognized canonical knowledge categories (taxonomy).
+
+    Inclusion here does not mean every cancer has content in every category;
+    see `/v1/coverage` and each cancer's sections for populated categories.
     """
     data = []
     # Invert alias map for quick lookup

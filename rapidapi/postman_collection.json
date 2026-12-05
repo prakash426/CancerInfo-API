@@ -42,7 +42,7 @@
       }
     },
     {
-      "name": "List Approved Cancers",
+      "name": "List Cancers (support flags)",
       "request": {
         "method": "GET",
         "header": [
@@ -60,7 +60,8 @@
             "v1",
             "cancers"
           ]
-        }
+        },
+        "description": "List taxonomy entries. has_published_content marks the 6 supported launch profiles; false marks taxonomy-only entries."
       }
     },
     {
@@ -117,7 +118,7 @@
       }
     },
     {
-      "name": "Get Screening Guidelines (UK / NHS)",
+      "name": "Get Screening Guidelines (US / CDC)",
       "request": {
         "method": "GET",
         "header": [
@@ -127,7 +128,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/v1/cancers/colorectal-cancer/screening?country=GB",
+          "raw": "{{baseUrl}}/v1/cancers/colorectal-cancer/screening?country=US",
           "host": [
             "{{baseUrl}}"
           ],
@@ -140,10 +141,11 @@
           "query": [
             {
               "key": "country",
-              "value": "GB"
+              "value": "US"
             }
           ]
-        }
+        },
+        "description": "Returns the published CDC screening record. Other country filters may return an empty record list when no published record matches."
       }
     },
     {
