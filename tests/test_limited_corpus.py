@@ -5,9 +5,13 @@ jurisdiction signals must follow publication rules, and the administrator
 key must confer no publication approval. Synthetic fixtures only.
 """
 import pytest
+from sqlalchemy import event
 
 from test_public_contract import db_session  # noqa: F401: parametrized database fixture
 from publication_support import add_public_document
+from app.core.constants import CANONICAL_CATEGORIES
+from app.repositories.coverage_repo import CoverageRepository
+from scripts.export_coverage_matrix import coverage_rows
 from app.core.config import settings
 from app.core.publication_access import approved_use
 from app.models import Cancer, ContentRecord, ContentSource, SourceDocument
@@ -102,3 +106,36 @@ def test_categories_catalog_does_not_promise_populated_content():
     description = spec["paths"]["/v1/categories"]["get"]["description"]
     assert "taxonomy" in description.lower()
     assert "supported by" not in description.lower()
+
+
+def test_coverage_loads_citations_in_bulk(db_session, scope_data):
+    lazy_loads = []
+
+    def track_load(state):
+        if state.is_relationship_load and state.lazy_loaded_from is not None:
+            lazy_loads.append(str(state.loader_strategy_path))
+
+    db_session.expire_all()
+    event.listen(db_session, "do_orm_execute", track_load)
+    try:
+        result = CoverageRepository(db_session).get_coverage("scope-supported")
+    finally:
+        event.remove(db_session, "do_orm_execute", track_load)
+    assert result["total_content_records"] == 2
+    assert lazy_loads == []
+
+
+@pytest.mark.parametrize("scope", ["COMMERCIAL", "NONCOMMERCIAL"])
+def test_matrix_counts_visible_records_and_includes_empty_categories(db_session, scope_data, scope):
+    rows = coverage_rows(db_session, scope)
+    supported = [row for row in rows if row[1] == "scope-supported"]
+    assert {row[2] for row in supported} == set(CANONICAL_CATEGORIES)
+    # The fixture grants commercial use only.
+    expected = [
+        (scope, "scope-supported", "statistics", "NL", "nci-us", 1),
+        (scope, "scope-supported", "symptoms", "US", "nci-us", 1),
+    ]
+    assert sorted(row for row in supported if row[-1]) == (expected if scope == "COMMERCIAL" else [])
+    taxonomy_only = [row for row in rows if row[1] == "scope-taxonomy-only"]
+    assert len(taxonomy_only) == len(CANONICAL_CATEGORIES)
+    assert all(row[3:] == ("", "", 0) for row in taxonomy_only)

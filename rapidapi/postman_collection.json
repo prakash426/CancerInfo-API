@@ -13,7 +13,7 @@
     },
     {
       "key": "factId",
-      "value": "replace-with-search-result-id",
+      "value": "47567f24-2d21-4ab3-929b-6fc95ccfe758",
       "type": "string"
     }
   ],
@@ -39,7 +39,20 @@
           ]
         },
         "description": "Check service health and registry counts."
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Database is connected\", () => pm.expect(body.database === \"connected\").to.equal(true));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "List Cancer Taxonomy and Publication Flags",
@@ -62,7 +75,20 @@
           ]
         },
         "description": "has_published_content indicates whether the caller can retrieve at least one published record for a cancer."
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Taxonomy flags are present\", () => pm.expect(body.data.length > 0 && body.data.every(r => typeof r.has_published_content === \"boolean\")).to.equal(true));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Get Cancer Detail (Breast Cancer)",
@@ -85,7 +111,20 @@
             "breast-cancer"
           ]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Breast cancer resolved\", () => pm.expect(body.data.slug === \"breast-cancer\").to.equal(true));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Get Symptoms with US Provenance",
@@ -115,7 +154,20 @@
             }
           ]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Cited US records\", () => pm.expect(body.data.records.length > 0 && body.data.records.every(r => r.jurisdiction.country === \"US\" && r.sources.length > 0)).to.equal(true));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Get Symptoms with UK / NHS Provenance",
@@ -145,7 +197,20 @@
             }
           ]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Cited GB records\", () => pm.expect(body.data.records.length > 0 && body.data.records.every(r => r.jurisdiction.country === \"GB\" && r.sources.length > 0)).to.equal(true));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Search by Abbreviation (CRC)",
@@ -173,7 +238,20 @@
             }
           ]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"CRC resolves to colorectal cancer\", () => pm.expect(body.data.results.some(r => r.cancer.slug === \"colorectal-cancer\")).to.equal(true));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Revalidate Saved Fact IDs",
@@ -201,8 +279,21 @@
             }
           ]
         },
-        "description": "Copy a public record.id or consensus_item.id from a search result into factId. Unknown or withdrawn IDs return an empty data array with HTTP 200."
-      }
+        "description": "The default factId identifies a cited record in the frozen release. Substitute a published ID from search to check another result. A withdrawn or unknown ID returns an empty array and fails this published-ID check."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Lookup returns the saved ID and citations\", () => pm.expect(body.data.some(r => (r.record && r.record.id === pm.variables.get(\"factId\") && r.record.sources.length > 0) || (r.consensus_item && r.consensus_item.id === pm.variables.get(\"factId\") && r.consensus_item.corroborated_by.length > 0))).to.equal(true));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Authoritative Source Registry",
@@ -224,7 +315,20 @@
             "sources"
           ]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Registry contains sources\", () => pm.expect(Array.isArray(body.data) && body.data.length > 0).to.equal(true));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Coverage Transparency",
@@ -246,7 +350,180 @@
             "coverage"
           ]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Coverage counts are present\", () => pm.expect(body.data.total_content_records > 0 && body.data.total_cancers >= body.data.supported_cancers).to.equal(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Browse the Second Page",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cancers?page=2&limit=2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "cancers"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "limit",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Second page contains two entries\", () => pm.expect(body.pagination.page === 2 && body.pagination.has_prev && body.data.length === 2).to.equal(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Known Category with No Published Records",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cancers/bladder-cancer/symptoms",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "cancers",
+            "bladder-cancer",
+            "symptoms"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Valid empty result\", () => pm.expect((body.data.items === null || body.data.items.length === 0) && body.data.records.length === 0 && body.pagination.total_records === 0).to.equal(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown Category",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cancers/breast-cancer/unknown-category",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "cancers",
+            "breast-cancer",
+            "unknown-category"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();",
+              "pm.test(\"Unknown category error\", () => pm.expect(body.error.code === \"CATEGORY_NOT_FOUND\").to.equal(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid Page Number",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cancers?page=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "cancers"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const body = pm.response.json();",
+              "pm.test(\"Validation error\", () => pm.expect(body.error.code === \"VALIDATION_ERROR\").to.equal(true));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

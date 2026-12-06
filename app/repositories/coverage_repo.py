@@ -1,7 +1,10 @@
 """Coverage of publishable evidence, distinct from the source registry."""
+from collections import defaultdict
 from typing import Any, Dict, Optional
 
-from app.models import Cancer, ContentRecord
+from sqlalchemy.orm import joinedload
+
+from app.models import Cancer, ContentRecord, ContentSource
 from app.repositories.publication import PublicEvidence
 
 
@@ -18,7 +21,10 @@ class CoverageRepository:
         records = self.db.query(ContentRecord).filter(
             ContentRecord.canonical_cancer_id.in_([c.id for c in cancers]),
             evidence.records(),
-        ).all()
+        ).options(joinedload(ContentRecord.sources).joinedload(ContentSource.source)).all()
+        by_cancer = defaultdict(list)
+        for record in records:
+            by_cancer[record.canonical_cancer_id].append(record)
         sources = {link.source_id: link.source for rec in records for link in rec.sources}
         documents = {link.source_document_id for rec in records for link in rec.sources}
         tiers = {}
@@ -26,7 +32,7 @@ class CoverageRepository:
             tiers[source.trust_tier] = tiers.get(source.trust_tier, 0) + 1
         coverage = []
         for cancer in cancers:
-            visible = [rec for rec in records if rec.canonical_cancer_id == cancer.id]
+            visible = by_cancer[cancer.id]
             links = [link for rec in visible for link in rec.sources]
             verified = max((link.last_verified_at for link in links
                             if link.last_verified_at is not None), default=None)
