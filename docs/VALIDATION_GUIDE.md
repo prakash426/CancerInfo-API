@@ -28,7 +28,7 @@ python scripts/export_coverage_matrix.py /path/to/frozen.sqlite > coverage-matri
 
 Each row gives the publication scope, cancer slug, category, record jurisdiction, sorted set of citing source IDs and record count. A record with multiple citations counts once. A zero means the publication gate returned no records for that cancer and category. Sum within one scope at a time. Each scope applies its own document permissions.
 
-The frozen release has 25 cancers × 37 categories per scope, including empty combinations. Six cancers have eligible records. COMMERCIAL totals 264 and NONCOMMERCIAL totals 324. The export contains counts only. An editorial reviewer still needs to assess the information in populated categories.
+The frozen release has 25 cancers × 37 categories per scope, including empty combinations. COMMERCIAL totals 264 records across six cancers. NONCOMMERCIAL totals 324 across 21 cancers. The export contains counts only. An editorial reviewer still needs to assess the information in populated categories.
 
 ## HTTP smoke test
 
