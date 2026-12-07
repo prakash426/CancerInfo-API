@@ -6,7 +6,7 @@ This document defines the stable response behavior of the public API. It does no
 
 Exact cancer ID and slug take precedence. Canonical names and space/hyphen variations resolve deterministically. Only aliases with `review_status=APPROVED` may resolve. Multiple reviewed aliases identifying different cancers return HTTP 409 with `AMBIGUOUS_CANCER`; use a canonical ID or slug. Unknown or unreviewed-only identifiers return 404 `CANCER_NOT_FOUND`.
 
-Public category parameters accept canonical categories, their space/hyphen forms, and explicit entries in `CATEGORY_ALIASES`. Unknown categories return 404 `CATEGORY_NOT_FOUND`. Document-heading heuristics remain confined to ingestion. A valid category without content returns 200 with empty collections and zero record totals.
+Public category parameters accept canonical categories, their space/hyphen forms, and explicit entries in `CATEGORY_ALIASES`. Unknown categories return 404 `CATEGORY_NOT_FOUND`. Document-heading heuristics remain confined to ingestion. A valid category without content returns 200 with an empty `records` array and zero record totals. The optional consensus fields can be null.
 
 ## Country and filtering
 

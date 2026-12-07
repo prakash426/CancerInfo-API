@@ -16,7 +16,19 @@ Covered areas include cancer and category resolution, search ranking and paginat
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every pull request to `main`. It rejects tracked local data and credentials, installs the hash-locked dependencies, runs the full suite on SQLite, re-runs the database-sensitive tests against PostgreSQL 15, applies migrations with an `alembic check` drift test, exercises the bootstrap CLI (including repeat refusal) and validates the Docker image.
+`.github/workflows/ci.yml` runs on pull requests to `launch_blockers`, `main` and `master`. It rejects tracked local data and credentials, installs the hash-locked dependencies, runs the full suite on SQLite, re-runs the database-sensitive tests against PostgreSQL 15, applies migrations with an `alembic check` drift test, exercises the bootstrap CLI (including repeat refusal) and validates the Docker image.
+
+## Reproduce the frozen release coverage matrix
+
+Run the export against a frozen SQLite copy. It opens the file read-only and counts both publication scopes in one database snapshot.
+
+```bash
+python scripts/export_coverage_matrix.py /path/to/frozen.sqlite > coverage-matrix.csv
+```
+
+Each row gives the publication scope, cancer slug, category, record jurisdiction, sorted set of citing source IDs and record count. A record with multiple citations counts once. A zero means the publication gate returned no records for that cancer and category. Sum within one scope at a time. Each scope applies its own document permissions.
+
+The frozen release has 25 cancers × 37 categories per scope, including empty combinations. COMMERCIAL totals 264 records across six cancers. NONCOMMERCIAL totals 324 across 21 cancers. The export contains counts only. An editorial reviewer still needs to assess the information in populated categories.
 
 ## HTTP smoke test
 

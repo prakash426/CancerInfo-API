@@ -5,6 +5,10 @@
 | [`rapidapi-openapi.json`](rapidapi-openapi.json) | Public OpenAPI 3.1 contract: the 15 public `GET` routes, with administrative routes removed. Server: `https://cancerinfo-api.onrender.com`. |
 | [`postman_collection.json`](postman_collection.json) | Ready-to-run Postman collection. `baseUrl` defaults to the hosted API; set it to `http://localhost:3000` for local work. |
 
+## Run the collection against a release candidate
+
+Set `baseUrl` to the candidate URL and run the collection in Postman. The 13 examples check response bodies and status codes, including a cited fact, country filters, pagination, an empty category (200), an unknown category (404) and an invalid page number (422). Several assertions use the frozen release dataset. For a different dataset, select a currently published fact ID and update the country and empty-category examples to match its coverage.
+
 ## Regenerating the public contract
 
 The public file is generated from the running application's schema, and checked against the committed export in CI:

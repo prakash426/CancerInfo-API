@@ -47,7 +47,7 @@ compliance, no quarantine, and a resolved third-party decision of NOT_APPLICABLE
 or GRANTED. GRANTED requires supporting evidence notes. Missing decisions fail.
 
 Anonymous/commercial delivery requires commercial_redistribution_allowed=True.
-Approved noncommercial delivery requires a reviewed developer key, explicit
+Approved noncommercial delivery requires the verified RapidAPI gateway, the approved subscriber identity, that subscriber’s assigned CancerInfo key, explicit
 noncommercial_redistribution_allowed=True, and an exact output type in
 approved_publication_content_types. Free access does not establish approval.
 
@@ -64,7 +64,7 @@ content type and the server-approved request use through the shared evaluator.
 
 ## 4. Source-by-Source Policy & Candidate URL Audit Requirements
 
-The launch candidate inventory comprises **32 unique URLs** across 5 health authorities (20 normal content URLs, 20 consensus URLs, 8 overlapping, 12 consensus-only). Currently, **0 of 32 documents are marked `ELIGIBLE`**; all 32 remain fail-closed awaiting manual verification.
+The September pre-launch audit covered **32 unique URLs** across 5 health authorities (20 normal content URLs, 20 consensus URLs, 8 overlapping, 12 consensus-only). At that point, **0 of 32 documents were marked `ELIGIBLE`**. The frozen release counts by access scope appear in section 12.
 
 ```
 Total Candidate URLs: 32
