@@ -30,7 +30,7 @@ Examples:
   # Check schema parity without stamping (dry run):
   python scripts/adopt_existing_schema.py --validate-only
 
-  # Adopt verified existing schema by stamping Alembic to head:
+  # Adopt verified existing schema by stamping the pinned baseline revision:
   python scripts/adopt_existing_schema.py
 """,
     )
@@ -39,7 +39,7 @@ Examples:
         "--dry-run",
         dest="dry_run",
         action="store_true",
-        help="Verify schema parity across all 11 tables without stamping Alembic version.",
+        help="Verify schema parity across the current model tables without stamping Alembic version.",
     )
 
     args = parser.parse_args()
@@ -49,7 +49,7 @@ Examples:
     print(" CancerInfo API - Pre-Alembic Schema Adoption")
     print("=" * 70)
     print(f"Target Database: {masked_url}")
-    print(f"Mode:            {'VALIDATE PARITY ONLY' if args.dry_run else 'APPLY ADOPTION (STAMP HEAD)'}")
+    print(f"Mode:            {'VALIDATE PARITY ONLY' if args.dry_run else 'APPLY ADOPTION (STAMP BASELINE)'}")
     print("-" * 70)
 
     try:
