@@ -108,7 +108,7 @@ alembic current
 # Run migrations to head
 alembic upgrade head
 ```
-- Migrates all 11 current-model tables without altering or dropping legacy tables.
+- Migrates all 13 application-managed tables without altering or dropping legacy tables.
 - Legacy table `cancer_content` (5,628 rows, 22 columns) is strictly preserved and excluded from Alembic autogenerate schema changes via `include_object` filters.
 
 ### Controlled CLI bootstrap
@@ -122,7 +122,7 @@ python scripts/bootstrap.py
 - The bootstrap script validates that the database is at Alembic head revision.
 - Refuses to run against populated current-model databases to prevent data corruption or duplicate rows.
 - Runs entirely within a single atomic database transaction. If any error occurs, the entire operation is rolled back with zero leftover rows.
-- Seeds all 191 baseline records across sources, cancers, aliases, source documents, content records, citations, and consensus facts with full provenance.
+- Seeds 203 development baseline rows across sources, cancers, aliases, source documents, content records, citations, and consensus facts with full provenance.
 
 ### Production startup safety
 - Startup `lifespan` in `app/main.py` is strictly non-mutating: it never calls `Base.metadata.create_all` and never calls `seed_database`.

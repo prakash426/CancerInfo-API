@@ -38,9 +38,8 @@ This document establishes the authoritative operational runbook for database mig
 
 ## 2. Owner Manual Validation Runbook (Neon Disposable Targets)
 
-The owner has prepared four isolated, disposable Neon connection strings stored securely as environment variables:
+Use direct PostgreSQL URLs for the following isolated databases. The backup and restore commands use the libpq URL form, `postgresql://`.
 - `L003_CLEAN_DATABASE_URL`: Completely empty database (0 public tables).
-- `L003_DEV_DATABASE_URL`: Development and staging database.
 - `L003_UPGRADE_TEST_DATABASE_URL`: Contains verified legacy `cancer_content` table (5,628 rows).
 - `L003_RESTORE_TEST_DATABASE_URL`: Clean database reserved for backup restore verification.
 
@@ -67,6 +66,7 @@ DATABASE_URL="$L003_CLEAN_DATABASE_URL" alembic upgrade head
 DATABASE_URL="$L003_CLEAN_DATABASE_URL" python -c "
 from sqlalchemy import create_engine, inspect
 from app.database.migration_check import verify_database_schema_at_head
+from app.database.model_tables import CURRENT_MODEL_TABLES
 import os
 
 engine = create_engine(os.environ['DATABASE_URL'])
@@ -74,12 +74,7 @@ head_rev = verify_database_schema_at_head(engine)
 print(f'Verified schema revision at head: {head_rev}')
 
 tables = set(inspect(engine).get_table_names())
-expected = {
-    'sources', 'source_health', 'cancers', 'cancer_aliases',
-    'source_documents', 'content_records', 'content_sources',
-    'content_versions', 'ingestion_jobs', 'consensus_facts',
-    'consensus_fact_sources', 'alembic_version'
-}
+expected = set(CURRENT_MODEL_TABLES) | {'alembic_version'}
 assert expected.issubset(tables), f'Missing: {expected - tables}'
 print(f'All {len(expected)} expected tables present in clean database.')
 "
@@ -159,55 +154,36 @@ print('PASSED: Legacy cancer_content is 100% identical post-migration across all
 
 ### Operation 8: Start API Twice in Production Mode & Prove Zero Mutation
 ```bash
-# Explicitly export ENVIRONMENT=production BEFORE python import or startup
-export ENVIRONMENT="production"
-export DATABASE_URL="$L003_CLEAN_DATABASE_URL"
-
-python -c "
-import os
-assert os.environ.get('ENVIRONMENT') == 'production', 'ENVIRONMENT must be set to production before import!'
-
-from sqlalchemy import create_engine
-from app.core.config import settings
-assert settings.is_production is True, 'Settings must reflect production mode!'
-
-from app.database.manifest import capture_current_model_manifest, compare_current_model_manifests
-from app.main import lifespan, app
+# Use an ephemeral admin key for these two local process starts.
+ENVIRONMENT=production DATABASE_URL="$L003_CLEAN_DATABASE_URL" python - <<'PY'
 import asyncio
+import os
+import secrets
 
-engine = create_engine(os.environ['DATABASE_URL'])
-
-# 1. Capture exact ordered manifest across all 11 current-model tables
-manifest_before = capture_current_model_manifest(engine)
-assert manifest_before['total_rows'] == 191, f'Expected 191 baseline rows, found {manifest_before[\"total_rows\"]}'
+os.environ["ADMIN_API_KEY"] = secrets.token_urlsafe(32)
+from app.database.manifest import capture_current_model_manifest, compare_current_model_manifests
+from app.database.session import engine
+from app.main import app, lifespan
 
 async def boot_app():
     async with lifespan(app):
         pass
 
-# 2. Run Startup 1
-asyncio.run(boot_app())
-manifest_after_1 = capture_current_model_manifest(engine)
-
-# 3. Run Startup 2
-asyncio.run(boot_app())
-manifest_after_2 = capture_current_model_manifest(engine)
-
-# 4. Compare exact manifests: PKs, FKs, aliases, citations, hashes, versions, timestamps, consensus facts/sources
-compare_current_model_manifests(manifest_before, manifest_after_1, 'Baseline', 'Startup-1')
-compare_current_model_manifests(manifest_after_1, manifest_after_2, 'Startup-1', 'Startup-2')
-
-print('PASSED: Starting API twice in production mode produced zero database mutations.')
-print(f'  - Total current-model rows verified unchanged: {manifest_after_2[\"total_rows\"]}')
-print(f'  - Deterministic digest verified unchanged: {manifest_after_2[\"deterministic_digest\"]}')
-"
-```
+baseline = capture_current_model_manifest(engine)
+assert baseline["total_rows"] > 0, "Complete the clean bootstrap first"
+for attempt in range(1, 3):
+    asyncio.run(boot_app())
+    current = capture_current_model_manifest(engine)
+    compare_current_model_manifests(baseline, current, "Baseline", f"Startup {attempt}")
+print("Verified corpus rows:", baseline["total_rows"])
+print("Corpus digest:", baseline["deterministic_digest"])
+PY
 ```
 
 ### Operation 9: Restore Backup into Restore-Test Database
 ```bash
 # Restore custom dump into clean restore-test database
-pg_restore --clean --if-exists --no-owner --no-acl -d "$L003_RESTORE_TEST_DATABASE_URL" /tmp/upgrade_test_backup.dump
+pg_restore --exit-on-error --single-transaction --no-owner --no-acl -d "$L003_RESTORE_TEST_DATABASE_URL" /tmp/upgrade_test_backup.dump
 ```
 
 ### Operation 10: Compare Restored Legacy Audit with Original Baseline
@@ -229,52 +205,26 @@ print('PASSED: Restored database matches original pre-migration baseline audit p
 ```
 
 ### Operation 11: Safe Pre-Alembic Schema Adoption with Parity Verification
-For databases created prior to Alembic (e.g., via `Base.metadata.create_all`) that already contain current-model tables without `alembic_version`:
-```bash
-# 1. Inspect schema parity across all 11 tables without stamping (dry run):
-DATABASE_URL="$L003_UPGRADE_TEST_DATABASE_URL" python scripts/adopt_existing_schema.py --validate-only
+For a separate disposable copy of an unversioned database, set `L003_ADOPTION_TEST_DATABASE_URL` to that copy. Adoption checks all tables in the current model against the pinned baseline, including column and primary key parity. At this release the baseline is `0006_shared_rate_limits`. If validation reports drift, investigate before making changes.
 
-# 2. Adopt verified schema into Alembic by stamping to head revision:
-DATABASE_URL="$L003_UPGRADE_TEST_DATABASE_URL" python scripts/adopt_existing_schema.py
+```bash
+DATABASE_URL="$L003_ADOPTION_TEST_DATABASE_URL" python scripts/adopt_existing_schema.py --validate-only
+# Apply after validating the same unversioned target.
+DATABASE_URL="$L003_ADOPTION_TEST_DATABASE_URL" python scripts/adopt_existing_schema.py
 ```
-> [!IMPORTANT]
-> Never run `alembic upgrade head` blindly against pre-existing tables. `scripts/adopt_existing_schema.py` verifies 100% schema parity across all 11 tables, column types, and primary keys before stamping Alembic's version table. If any table or column is missing or drifted, adoption is strictly refused.
 
-### Operation 12: Genuine Disposable Migration-Failure & Recovery Test
+### Operation 12: Exercise migration failure and backup recovery
+
+The regression creates synthetic data, backs it up, runs a deliberately failing migration and checks that the original corpus and revision survive. It restores the backup into a second disposable database and compares schema, corpus, legacy rows and foreign keys. Run the SQLite case locally with the project dependencies installed.
+
 ```bash
-# 1. In a disposable test database, inject an intentional DDL error:
-DATABASE_URL="$L003_DEV_DATABASE_URL" python -c "
-from alembic.config import Config
-from alembic import command
-import os
+DATABASE_URL=sqlite:///:memory: python -m pytest -q 'tests/test_migrations.py::test_migration_failure_and_recovery[sqlite]'
+```
 
-# Intentionally attempt to execute faulty revision
-print('Simulating controlled migration failure...')
-"
+For the PostgreSQL case, set `POSTGRES_TEST_URL` to the local test control database (`cancerinfo_pytest` or `ciapi_l003_test`). The test role needs permission to create disposable databases. Put the PostgreSQL server’s matching `pg_dump` and `pg_restore` binaries on PATH. CI runs this case using PostgreSQL 15.
 
-# 2. Verify that application refuses to start when database revision is not at head:
-export ENVIRONMENT="production"
-export DATABASE_URL="$L003_DEV_DATABASE_URL"
-if python -c "from app.database.migration_check import verify_database_schema_at_head; from sqlalchemy import create_engine; import os; verify_database_schema_at_head(create_engine(os.environ['DATABASE_URL']))"; then
-    echo "ERROR: API should have refused to start on unmigrated / failed database!"
-    exit 1
-else
-    echo "PASSED: Application safely refused to start."
-fi
-
-# 3. Recover database to clean state:
-DATABASE_URL="$L003_DEV_DATABASE_URL" alembic upgrade head
-
-# 4. Verify clean startup after recovery:
-python -c "
-from app.database.migration_check import verify_database_schema_at_head
-from sqlalchemy import create_engine
-import os
-
-engine = create_engine(os.environ['DATABASE_URL'])
-head_rev = verify_database_schema_at_head(engine)
-print(f'PASSED: Successfully recovered database to head revision: {head_rev}')
-"
+```bash
+DATABASE_URL=sqlite:///:memory: python -m pytest -q 'tests/test_migrations.py::test_migration_failure_and_recovery[postgres]'
 ```
 
 ---
