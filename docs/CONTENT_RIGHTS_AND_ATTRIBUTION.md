@@ -303,7 +303,7 @@ When publishing or documenting the CancerInfo API on public portals (such as Rap
 - Documents held under `REVIEW_REQUIRED`, `QUARANTINED`, or `PERMISSION_PENDING` must **never** be advertised as commercially cleared or unrestricted API coverage.
 
 ### 2. Truthful Representation of Current Clearance Status
-- (December 1, 2026 correction: the "0 of 32" sentence below was the September pre-launch audit state and is retained as history. Current verified manifests are 264 published records for commercial/default access and 324 for approved noncommercial access, per [publication policy](publication-use-policy.md) and the [WHO noncommercial record](WHO_NONCOMMERCIAL_PUBLICATION.md). Listings must reflect the current manifests and the varying coverage across six cancer types, never the old audit counts.)
+- (December 1, 2026 correction: the "0 of 32" sentence below was the September pre-launch audit state and is retained as history. The corrected statistics candidate has 260 published records for commercial/default access and 320 for approved noncommercial access, per [publication policy](publication-use-policy.md) and the [WHO noncommercial record](WHO_NONCOMMERCIAL_PUBLICATION.md). Listings must reflect the current manifests and the varying coverage across six cancer types, never the old audit counts.)
 - In the original September pre-launch audit, exactly **0 of 32 candidate documents were marked `ELIGIBLE`**; all 32 remained quarantined or in review pending manual audit by the repository owner (Prakash).
 - Marketplace listings and documentation must truthfully state the current clearance state and must not make misleading claims of full commercial clearance.
 

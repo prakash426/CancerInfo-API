@@ -28,7 +28,19 @@ python scripts/export_coverage_matrix.py /path/to/frozen.sqlite > coverage-matri
 
 Each row gives the publication scope, cancer slug, category, record jurisdiction, sorted set of citing source IDs and record count. A record with multiple citations counts once. A zero means the publication gate returned no records for that cancer and category. Sum within one scope at a time. Each scope applies its own document permissions.
 
-The frozen release has 25 cancers × 37 categories per scope, including empty combinations. COMMERCIAL totals 264 records across six cancers. NONCOMMERCIAL totals 324 across 21 cancers. The export contains counts only. An editorial reviewer still needs to assess the information in populated categories.
+The corrected statistics candidate has 25 cancers × 37 categories per scope, including empty combinations. COMMERCIAL totals 260 records across six cancers. NONCOMMERCIAL totals 320 across 21 cancers. The export contains counts only. An editorial reviewer still needs to assess the information in populated categories.
+
+### Prepare the statistics candidate
+
+The release worksheet matched 49 ovarian statistics to source observations. The candidate adds context to 40 Australian rates, seven Canadian trends and two European counts. Four other Canadian records remain stored and inactive because each could refer to two distinct source vectors. Their historical versions remain available to the operator.
+
+With the frozen SQLite snapshot, the retained L027 observations database and the reviewed private ID map (`matches.json`), run the following command from this checkout. Supply a fresh output filename in a private directory.
+
+```bash
+python scripts/prepare_statistics_candidate.py frozen.db l027-reviewed-candidate.db matches.json candidate.db
+```
+
+The builder checks the three input fingerprints, creates a new SQLite file and appends one audit version per affected record. IDs, citation dates and rights decisions are preserved. Rebuilding records a new creation time and version ID for each audit entry. Use the digest of the specific verified candidate when handing it to staging. Run the coverage export above against the output.
 
 ## HTTP smoke test
 

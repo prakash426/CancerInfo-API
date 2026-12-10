@@ -180,11 +180,11 @@ The live registry, with full reuse policies, is at [`/v1/sources`](https://cance
 
 ### Coverage
 
-Default access covers **264 published records across six cancer types**. Coverage varies by cancer, category and country. The table shows which categories contain at least one published record.
+The corrected release candidate has **260 published records across six cancer types**. Coverage varies by cancer, category and country. The table shows which categories contain at least one published record.
 
 | Cancer | Default records | Categories with records |
 | --- | ---: | --- |
-| Ovarian | 251 | 27 categories |
+| Ovarian | 247 | 27 categories |
 | Breast | 4 | Overview, screening, symptoms, treatment |
 | Colorectal | 3 | Overview, screening, symptoms |
 | Lung | 2 | Overview, symptoms |

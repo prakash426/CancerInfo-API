@@ -1,8 +1,8 @@
 # Hosted API access and usage
 
-## Launch coverage, December 1, 2026
+## Candidate coverage, December 10, 2026
 
-The frozen default corpus has 264 published records across six cancer types with varying coverage: ovarian-cancer (251), breast-cancer (4), colorectal-cancer (3), lung-cancer (2), pancreatic-cancer (2) and prostate-cancer (2). The cancer directory also includes entries with no published records. Approved RapidAPI subscribers presenting their assigned CancerInfo key through the gateway can access WHO-gated structured content (324 published records across 21 cancers with content). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
+The corrected candidate has 260 published records across six cancer types with varying coverage: ovarian-cancer (247), breast-cancer (4), colorectal-cancer (3), lung-cancer (2), pancreatic-cancer (2) and prostate-cancer (2). The cancer directory also includes entries with no published records. Approved RapidAPI subscribers presenting their assigned CancerInfo key through the gateway can access WHO-gated structured content (320 published records across 21 cancers with content). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
 
 ## Basic subscription
 
