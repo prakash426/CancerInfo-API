@@ -77,9 +77,12 @@ async def request_metrics_and_rate_limit(request: Request, call_next):
     request_id = str(uuid.uuid4())
     request.state.request_id = request_id
     start_time = time.monotonic()
-    from app.core.publication_access import publication_use, approved_use
+    from app.core.publication_access import (
+        publication_use, approved_use, noncommercial_access_denied, access_denied,
+    )
     use = approved_use(request.headers)
     token = publication_use.set(use)
+    denied_token = noncommercial_access_denied.set(access_denied(request.headers, use))
     limit, remaining, reset = settings.RATE_LIMIT_PER_MINUTE, settings.RATE_LIMIT_PER_MINUTE, 60
     path = request.url.path
     exempt = path in {"/", "/docs", "/docs/oauth2-redirect", "/redoc", "/openapi.json",
@@ -108,6 +111,7 @@ async def request_metrics_and_rate_limit(request: Request, call_next):
                 logging.getLogger(__name__).error("request_failed request_id=%s error_type=%s", request_id, type(exc).__name__)
                 response = await generic_exception_handler(request, exc)
     finally:
+        noncommercial_access_denied.reset(denied_token)
         publication_use.reset(token)
     # Apply the same privacy and compliance contract to success and failure paths.
     response.headers["X-Publication-Use"] = use
