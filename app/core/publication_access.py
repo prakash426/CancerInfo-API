@@ -8,6 +8,18 @@ from starlette.datastructures import Headers
 from app.core.config import settings
 
 publication_use = ContextVar("publication_use", default="COMMERCIAL")
+noncommercial_access_denied = ContextVar("noncommercial_access_denied", default=False)
+
+NONCOMMERCIAL_ACCESS_DENIED = "NONCOMMERCIAL_ACCESS_DENIED"
+NONCOMMERCIAL_ACCESS_DENIED_MESSAGE = (
+    "The supplied CancerInfo API key could not authorize noncommercial access for this request. "
+    "Verify your assigned key and subscriber account. Only commercially eligible content is available."
+)
+
+
+def access_denied(headers: Headers, use: str) -> bool:
+    """Only explicit key attempts receive generic feedback, including malformed headers."""
+    return use == "COMMERCIAL" and bool(headers.getlist("X-API-Key"))
 
 
 def _single_header(headers: Headers, name: str) -> str:
