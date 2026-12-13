@@ -26,3 +26,9 @@
 | [Access, rate limits and readiness](ACCESS_RATE_READINESS.md) | Admin secrets, proxy trust, shared rate limiting and readiness probes |
 | [Admin verification and Render release](ADMIN_VERIFICATION_AND_RENDER_RELEASE.md) | Credential checks and the release checklist |
 | [Testing and validation](VALIDATION_GUIDE.md) | Test suite, CI pipeline, smoke tests and container validation |
+
+## Staging acceptance checkpoint (December 13, 2026)
+
+- [L009 checkpoint and evidence](L009_CHECKPOINT_2026-12-13.md)
+- [Issue and resolution log](L009_ISSUE_LOG.md)
+- [Staging acceptance runbook](L009_STAGING_RUNBOOK.md)
