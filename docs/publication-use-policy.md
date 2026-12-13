@@ -50,7 +50,11 @@ Configure the origin through deployment secrets:
   digest keeps restricted access disabled. Remove the binding and reload all
   instances to revoke access, or replace its digest to rotate the key.
 
-Responses include `X-Publication-Use`, document permissions and attribution.
+Successful standard content responses include `meta.publication_use` and `meta.warnings` as well as `X-Publication-Use`, document permissions and attribution. If an `X-API-Key` header is supplied but the request cannot authorize noncommercial access, the response retains its commercial scope and includes one generic warning with code `NONCOMMERCIAL_ACCESS_DENIED` and message:
+
+> The supplied CancerInfo API key could not authorize noncommercial access for this request. Verify your assigned key and subscriber account. Only commercially eligible content is available.
+
+No key supplied or successful authorization produces an empty warnings array. The warning does not distinguish invalid, revoked, cross-account, malformed or untrusted-gateway requests. Existing HTTP statuses, error envelopes, cache directives and publication gates are unchanged.
 They use `Cache-Control: private, no-store` and vary on the subscriber key,
 gateway identity and proxy secret. Preserve these directives through the gateway.
 Developer keys constrain API access; they cannot prevent copying or grant
