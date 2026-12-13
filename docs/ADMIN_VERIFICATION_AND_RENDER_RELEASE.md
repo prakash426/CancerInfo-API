@@ -34,3 +34,7 @@ Use `/health` for process liveness and `/v1/ready` for database readiness. Recor
 - Rotate any administrator credential that has ever been exposed, then confirm with `GET /v1/admin/verify` that the new key succeeds and the retired key fails.
 - Validate the Render public-ingress client-identity mode in staging before relying on it for rate limiting.
 - WHO content remains restricted to approved noncommercial access.
+
+## December 13 staging checkpoint
+
+PR #34 is merged into launch_blockers and passed pre-merge CI. Verify the deployed staging commit, rotate exposed credentials under authorized cutover, and confirm revocation plus the new warning metadata before formal acceptance. Use the [L009 staging runbook](L009_STAGING_RUNBOOK.md) and [checkpoint](L009_CHECKPOINT_2026-12-13.md). No production deployment or main merge is authorized by this checkpoint.
