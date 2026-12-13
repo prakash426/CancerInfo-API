@@ -3188,6 +3188,23 @@
             "type": "string",
             "title": "Disclaimer",
             "default": "CancerInfo API provides public informational data aggregated from authoritative health organizations for developers and researchers. It does not provide medical diagnosis, personal treatment recommendations, individualized drug selection or dosage, or replace licensed medical professionals."
+          },
+          "publication_use": {
+            "type": "string",
+            "enum": [
+              "COMMERCIAL",
+              "NONCOMMERCIAL"
+            ],
+            "title": "Publication Use",
+            "description": "Effective publication scope for this request"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/ResponseWarning"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "Generic authorization feedback; empty when no warning applies"
           }
         },
         "type": "object",
@@ -3413,6 +3430,25 @@
         ],
         "title": "ProvenanceSourceOut"
       },
+      "ResponseWarning": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "const": "NONCOMMERCIAL_ACCESS_DENIED",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ResponseWarning"
+      },
       "SearchResultItem": {
         "properties": {
           "match_type": {
@@ -3423,7 +3459,7 @@
           "score": {
             "type": "number",
             "title": "Score",
-            "default": 1.0
+            "default": 1
           },
           "cancer": {
             "$ref": "#/components/schemas/CancerSummaryOut"
