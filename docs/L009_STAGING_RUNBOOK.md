@@ -15,3 +15,6 @@ For each case capture UTC, request ID, status, X-Publication-Use, Cache-Control 
 
 ## Post-merge checks (not executed at checkpoint)
 Confirm merged SHA dc5a204 (or reviewed descendant) is running on staging. Standard content responses must include meta.publication_use matching header and meta.warnings: [] for absent or valid key, one NONCOMMERCIAL_ACCESS_DENIED warning for supplied but denied key, generic message from publication-use-policy.md. Rotate exposed credentials with authorization; verify old key denied, new key approved, cross-account denied and commercial unaffected. Repeat live controls; verify gateway cache and public schema, optional header and consumer examples. Do not expose secrets or change production. Formal L009 sign-off and Notion/Drive evidence updates are separate.
+
+## Mandatory additional pre-launch gate (December 16)
+Complete the [IARC/GCO exclusion audit and staging regression](IARC_GCO_LAUNCH_GATE.md) in both publication scopes before release approval. Do not count existing WHO tests as proof of IARC exclusion.
