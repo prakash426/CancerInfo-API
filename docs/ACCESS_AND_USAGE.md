@@ -48,3 +48,6 @@ This policy supersedes earlier unrestricted-access and permanent charge-free pro
 ## December 13 staging access checkpoint
 
 The private listing successfully exercised commercial access with both test subscribers without a CancerInfo key and WHO access only with the approved account/key/gateway combination in tested scenarios. Current gateway response headers showed 500,000-request limits during testing; this is not confirmation of current public pricing or quota enforcement. Reconcile the live plan settings before publication. The optional CancerInfo header is `X-API-Key`, distinct from the marketplace `X-RapidAPI-Key`. PR #34 adds generic denial metadata; post-merge staging and marketplace schema verification remain open. See [checkpoint](L009_CHECKPOINT_2026-12-13.md).
+
+## IARC/GCO permission decision (December 16 addendum)
+IARC declined the proposed API reuse on November 2, 2026, and allowed direct links. The intended release policy excludes IARC/GCO-derived material from both publication scopes; direct linking only. Enforcement is pending verification under the [blocking launch gate](IARC_GCO_LAUNCH_GATE.md).
