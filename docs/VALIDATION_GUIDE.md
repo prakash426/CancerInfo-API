@@ -141,3 +141,7 @@ python scripts/bootstrap.py
 - When `ENVIRONMENT=production` or `CHECK_MIGRATIONS_ON_STARTUP=true`, the API validates that the connected database schema is at Alembic head revision before serving traffic. If unmigrated or unreachable, startup fails with a clean, actionable error.
 - Production environment requires PostgreSQL (`postgresql+psycopg2://`); SQLite and missing connection URLs are rejected at configuration load time.
 - In-flight admin seed endpoint `POST /v1/admin/seed` returns HTTP 403 Forbidden in production, directing operators to use the controlled CLI bootstrap script.
+
+## December 13 L009 checkpoint
+
+See [checkpoint](L009_CHECKPOINT_2026-12-13.md) for verified staging outcomes, PR #34 and CI #89. See [staging acceptance runbook](L009_STAGING_RUNBOOK.md) for repeatable positive, negative and commercial controls. Credential rotation and post-merge staging validation remain open; the working checklist is not release approval.

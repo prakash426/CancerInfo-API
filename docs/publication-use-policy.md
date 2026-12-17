@@ -121,3 +121,6 @@ mandatory notices on category, search and history responses. The original
 paraphrases stay internal; WHO remains permission-pending. Apply migration
 0005 first, deploy the new notice-aware code, then activate the reviewed plan.
 This prevents the preceding release from publishing history without notices.
+
+## IARC / GCO (December 16 addendum)
+The November 2, 2026 written denial covers the proposed structured reuse of IARC material and GCO statistics; direct linking was allowed. The operational release decision is link-only, with no IARC/GCO-derived material authorized for either publication scope. WHO permission does not extend to this source. Verify actual enforcement before launch under the [IARC/GCO blocking gate](IARC_GCO_LAUNCH_GATE.md); this policy entry alone does not establish database or runtime compliance.

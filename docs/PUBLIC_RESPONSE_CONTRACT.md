@@ -68,3 +68,7 @@ The current runtime OpenAPI contains 18 paths: 15 public and 3 administrative. F
 ### Citation dates
 
 New adapter records preserve an unknown or malformed publisher update as `null`. A fetch records retrieval time. Verification requires separate evidence. Older records can contain operational timestamps from previous importers. A timestamp alone does not establish clinical review or freshness.
+
+## Publication feedback (PR #34)
+
+Standard successful content envelopes include `meta.publication_use` (`COMMERCIAL` or `NONCOMMERCIAL`) and `meta.warnings`. An explicitly supplied `X-API-Key` that fails the approved gateway/subscriber/key binding gives one generic `NONCOMMERCIAL_ACCESS_DENIED` warning while preserving HTTP status and commercial-only filtering. Absent keys and valid approvals give an empty warning array. See [publication policy](publication-use-policy.md). The public export matched the runtime schema in CI #89; post-merge live staging verification remains pending. See [L009 checkpoint](L009_CHECKPOINT_2026-12-13.md).
