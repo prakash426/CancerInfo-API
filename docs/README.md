@@ -32,3 +32,5 @@
 - [L009 checkpoint and evidence](L009_CHECKPOINT_2026-12-13.md)
 - [Issue and resolution log](L009_ISSUE_LOG.md)
 - [Staging acceptance runbook](L009_STAGING_RUNBOOK.md)
+
+- [IARC/GCO exclusion — mandatory launch gate](IARC_GCO_LAUNCH_GATE.md)
