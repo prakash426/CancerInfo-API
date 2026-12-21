@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 from starlette.datastructures import Headers
 
-from publication_support import approve_test_document
+from publication_support import approve_test_document, approve_test_who_fact
 from app.core.rights_validation import evaluate_publication_eligibility
 from app.core.config import Settings, settings
 from app.database.session import get_db
@@ -96,12 +96,14 @@ def test_noncommercial_access_and_revocation_across_public_surfaces(client, db_s
     doc.source_id = link.source_id = citation.source_id = "who-global"
     db_session.flush()
     assert_withheld(client)
+    approve_test_who_fact(db_session, doc, record, link)
     client.headers.update(approved_headers)
     result = client.get("/v1/cancers/gate-cancer/symptoms")
-    assert len(result.json()["data"]["records"]) == len(result.json()["data"]["items"]) == 1
+    assert len(result.json()["data"]["records"]) == 1
+    assert not result.json()["data"]["items"]  # WHO consensus has no fact-level linkage
     assert result.headers["Cache-Control"] == "private, no-store"
     assert "X-API-Key" in result.headers["Vary"]
-    assert client.get("/v1/search?q=gatedneedle").json()["pagination"]["total_records"] == 2
+    assert client.get("/v1/search?q=gatedneedle").json()["pagination"]["total_records"] == 1
     assert client.get("/v1/coverage?cancer=gate-cancer").json()["data"]["total_content_records"] == 1
     assert len(client.get("/v1/cancers/gate-cancer/sections").json()["data"]) == 1
     # Historical type was not captured; current summary approval cannot clear it.

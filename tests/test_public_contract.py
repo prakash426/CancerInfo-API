@@ -68,7 +68,8 @@ def contract_data(db_session):
         db.add(fact)
         db.flush()
         # GLOBAL deliberately inserted first to verify country ordering.
-        for source_id, country, suffix in [("who-global", "GLOBAL", "global"),
+        # Synthetic global jurisdiction, NOT an approval of WHO consensus.
+        for source_id, country, suffix in [("nhs-uk", "GLOBAL", "global"),
                                            ("nci-us", "US", "us")]:
             url = f"https://example.invalid/{suffix}/{i}"
             doc = add_public_document(db, source_id, url, country)

@@ -23,29 +23,29 @@ def test_biological_category_decoupled_symptoms(client):
 
     # Verify consensus summary
     assert data["consensus_summary"] is not None
-    assert data["consensus_summary"]["total_items"] == 3
+    assert data["consensus_summary"]["total_items"] == 2
     assert data["consensus_summary"]["consensus_status"] == "VERIFIED_MULTI_AUTHORITY"
     assert "nci-us" in data["consensus_summary"]["participating_sources"]
     assert "nhs-uk" in data["consensus_summary"]["participating_sources"]
 
     # Verify items array
     assert data["items"] is not None
-    assert len(data["items"]) == 3
+    assert len(data["items"]) == 2
 
-    # Verify first item (Lump or thickening)
-    lump_item = next((item for item in data["items"] if item["fact_key"] == "sym-breast-lump"), None)
-    assert lump_item is not None
-    assert "lump or area of thickened tissue" in lump_item["sign"].lower()
-    assert lump_item["corroboration_count"] == 3
-    assert len(lump_item["corroborated_by"]) == 3
+    # The seed lump item includes a WHO citation without fact-level linkage,
+    # so the whole mixed consensus stays internal, not merely its WHO tag.
+    assert not any(item["fact_key"] == "sym-breast-lump" for item in data["items"])
+    item = data["items"][0]
+    assert item["corroboration_count"] >= 2
+    assert len(item["corroborated_by"]) >= 2
 
-    # Check authority tags have both organization and authority_type
-    orgs = [s["organization"] for s in lump_item["corroborated_by"]]
+    # Check the remaining authority tags.
+    orgs = [s["organization"] for s in item["corroborated_by"]]
     assert "National Cancer Institute" in orgs
     assert "National Health Service" in orgs
-    assert "World Health Organization" in orgs
+    assert "World Health Organization" not in orgs
 
-    first_source = lump_item["corroborated_by"][0]
+    first_source = item["corroborated_by"][0]
     assert first_source["authority_type"] is not None
     assert first_source["trust_tier"].startswith("Tier 1")
     assert first_source["url"].startswith("https://")
@@ -62,15 +62,15 @@ def test_biological_category_country_tag_personalization(client):
     res = response.json()
     data = res["data"]
 
-    # All universal symptoms still returned (none hidden)
-    assert len(data["items"]) == 3
+    # All eligible universal symptoms remain; unreviewed WHO consensus does not.
+    assert len(data["items"]) == 2
 
     # Note explains universality
     assert data["consensus_summary"]["note"] is not None
     assert "universal across borders" in data["consensus_summary"]["note"]
     assert "US" in data["consensus_summary"]["note"]
 
-    # Sources for first item should be US-relevant (NCI or GLOBAL WHO)
+    # Sources for first item should be US-relevant or globally applicable.
     lump_item = data["items"][0]
     for s in lump_item["corroborated_by"]:
         assert s["country_code"] in ["US", "GLOBAL"]

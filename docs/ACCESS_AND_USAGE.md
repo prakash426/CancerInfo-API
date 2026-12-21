@@ -2,7 +2,7 @@
 
 ## Candidate coverage, December 10, 2026
 
-The corrected candidate has 260 published records across six cancer types with varying coverage: ovarian-cancer (247), breast-cancer (4), colorectal-cancer (3), lung-cancer (2), pancreatic-cancer (2) and prostate-cancer (2). The cancer directory also includes entries with no published records. Approved RapidAPI subscribers presenting their assigned CancerInfo key through the gateway can access WHO-gated structured content (320 published records across 21 cancers with content). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
+The earlier corrected candidate contained 260 published records across six cancer types, with 320 in the historical approved-noncommercial manifest. Those historical counts do not describe the December 20 staging rights reconciliation. The cancer directory includes entries with no published records. Approved RapidAPI subscribers presenting their assigned CancerInfo key through the gateway can access only individually cleared WHO facts whose source documents are also eligible. Staging currently withholds all audited WHO records; see the [WHO record rights checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
 
 ## Basic subscription
 

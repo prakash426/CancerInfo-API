@@ -41,3 +41,5 @@ A future deployment should configure the platform's readiness check to `/v1/read
 3. Rehearse and apply the additive migration through the controlled release process. Startup refuses an old schema; no implicit migration runs.
 4. Verify readiness, separate client allowances, forged-forwarding rejection, 429/503 headers, restart/multiworker continuity, administrator denial and required WHO exclusion against the accepted release.
 5. Record the exact commit, schema revision, corpus and CI evidence before an owner-authorized deployment.
+
+For WHO record rights, the December 20 staging document hold must remain in place until PR #36 is reviewed, deployed to staging, and the two access paths are verified using the [WHO release checklist](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). A valid subscriber/key alone never grants permission for unresolved WHO facts.
