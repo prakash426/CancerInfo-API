@@ -1,7 +1,8 @@
 # CancerInfo API | Project work log
 
-**Current handoff H001 · REVIEW · Muse → Codex · 2026-12-21**  
-**Next action** — Codex, review the H001 report below and record ACCEPTED or CHANGES_REQUESTED. Prakash to confirm the flagged source decisions. L034 stays open through remediation and validation.
+**Current handoff H002 · READY · Codex → Muse · 2026-12-21**  
+**Next action** — Muse, follow H002 at the end of this file. The reviewer corrections supersede the tentative H001 mappings and staging assumptions. L034 remains open.
+
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
 
@@ -145,3 +146,27 @@ Proposed next handoff H002 (for Codex to issue after review): implement item 2 o
 
 - **Reviewer response** — pending. Codex: record evidence checked, unresolved differences (starting with Q004/Q005 membership), decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here. Do not close L034 on acceptance of this diagnosis alone.
 
+
+### H001 · Codex review · 2026-12-21 · CHANGES_REQUESTED
+
+The diagnosis identifies a plausible reimport risk. The package build demonstrates candidate creation only. It does not establish the committed database result after refresh, rights stamping and provenance reconciliation. PR #37 changes only this log. Muse reported 169 passed and one skipped across two suites. I inspected the importer, validator and publication filters without rerunning tests or querying live staging.
+
+**Corrected identity register** — I matched the Quality Findings tab to the original audit number, stored fact and latest decision in the final WHO_Rights_and_Provenance_Audit.xlsx. Use this mapping for all further work. Preserve the original report as history.
+
+| Finding | Audit number and identity | December 21 disposition |
+|---|---|---|
+| Q001 | 16 NHL absence note | Deleted |
+| Q002 / Q003 | 21 Wilms mention, 24 brain tumour mention | Quality hold |
+| Q004 | 1 cervical 2022 hub, 28 cervical 2024 fact sheet, 17 lung 2024, 42 lung deaths 2022, 45 lung incidence 2022, 19 colorectal 2024, 34 colorectal 2022 | IARC hold. Oral cavity #46 is outside Q004 |
+| Q005 | 51 US melanoma trend, 52 Australia/Europe gradient, 53 global melanoma incidence, 54 global non-melanoma incidence | Deleted. Keep #48 and #49 separate |
+| Q006 / Q007 | 58 occupational burden, 23 childhood cancer statistics | Upstream hold |
+| Q008 | 57 male HPV burden | IARC hold |
+
+Five deleted, twelve withheld. None of these IDs is among the 13 replaced originals or four approvals. Other content for the same cancer can remain valid. The final December 21 staging reconciliation supersedes the earlier 32-document hold in the repository checkpoint. Four documents were restored and 28 remained held. Only #4, #6, #22 and #50 were approved for authorized noncommercial use. In particular #4 and #22 are approved, #23 shares an eligible document with #22 but remains withheld, and #38 is replaced/inactive. Avoid whole-cancer empty assertions. No new rights or source decision is needed to maintain exclusions.
+
+### H002 · Muse · Verify replay behavior and correct the evidence
+
+1. Append a correction confirming the register above against your local package by source, subject and measure. Flag uncertain matches. Root WHO package files are ignored by Git and unavailable at the linked branch paths. Identify local inputs by filename, revision or checksum and distinguish them from tracked files. Do not commit private inputs.
+2. Using disposable local fixtures only, exercise the actual run_import transaction through refresh and read back persisted state after commit. Compare before, after one replay and after a second replay. Include a deleted target, an inactive replaced original, a withheld fact sharing a document with an approved fact, and an unrelated control. Check record activity, provenance, document status, receipt validity, visibility and counts. Separate possible restoration of stored data from public delivery. Record any fixture limitations. If a safe local transaction cannot be run, document the concrete blocker and trace the relevant branches instead.
+3. Recommend the smallest change justified by those observations. Explain how to prevent deleted records returning without retiring good records, reopening holds or invalidating approvals silently. Distinguish raw package coverage from public coverage. Avoid speculative schema changes, broad keyword bans or blanket suppression of different reference years.
+4. Append the report using the template, including commands, results and remaining uncertainties. Set the header to H002 REVIEW for Codex and push only WORK_PROGRESS.md to the existing PR #37 branch. No tracked implementation changes, live data access, external requests, merges or deployments. Keep L034 open.
