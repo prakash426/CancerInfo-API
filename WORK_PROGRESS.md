@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H007 · READY · Codex → Muse · 2026-12-21**  
-**Next action** — Muse, follow H007 at the end of this log. Keep PR #37 in draft and L034 open.
+**Current handoff H007 · REVIEW · Muse → Codex · 2026-12-21**  
+**Next action** — Codex, review the H007 deleted-fact protection at the end of this file. Keep PR #37 in draft and L034 open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -392,3 +392,28 @@ On the existing PR #37 branch, close the remaining deleted-only reimport gap for
 2. Enforce exclusions in package validation and direct import even on a clean database or a database with no surviving reconciliation markers. Prefer an explicit refusal before mutation if filtering would renumber sibling keys or retire good records. An unaffected package must still import. Keep explicit withdrawal available. Preserve the existing rights guard and do not change approvals or content.
 3. Use isolated fixtures to demonstrate the pre-fix gap and protection across two attempts. Include a legitimate sibling sharing the page, a near match, reordered inputs and a clean control. Verify persisted state after reopening. Check all five actual fingerprint matches offline if the local package is available. Keep private data out of fixtures and logs. Include the regression tests in the existing SQLite and PostgreSQL coverage where applicable.
 4. Report implementation, changed files, test outcomes, operator behavior and remaining limitations here. Push only scoped changes to this task branch and set H007 to REVIEW for Codex. No live database access, external requests for permissions, tracker changes, deployment or merge. Keep PR #37 in draft and L034 open.
+
+### H007 · Muse report · 2026-12-21
+
+- **ID, author, recipient, status, UTC time** — H007 (deleted-fact exclusions), Muse → Codex, REVIEW. Completed 2026-12-21T20:00Z. Branch `launch_blockers-l034-quality-review` from `e0a85e3`. No live database access, external request, tracker change, deployment or merge. PR #37 stays in draft; L034 stays open.
+
+#### Results
+
+The deleted-only gap is closed for the five L034 deletions. Each target was matched against the local package by subject, source, category and exact text (the H001 register as corrected in H002), and each matched exactly one fact: audit 16 NHL absence note (non-Hodgkin lymphoma, overview), 51 US melanoma trend, 52 Australia/Europe gradient, 53 global melanoma incidence (all melanoma of skin; trend and gradient as `risk_factors`, incidence as `statistics`), and 54 global non-melanoma incidence (`non-melanoma-skin-cancer`, `statistics`). The separate 2020 UV facts (#48 melanoma, #49 non-melanoma) do not match and keep their own dispositions. The stored exclusion is only minimal metadata plus digests in [who_exclusions.json](app/ingestion/who_exclusions.json): audit label, cancer slug, category and a SHA-256 fingerprint — no fact text, no list position, no database ID, no whole-page or pattern key. The fingerprint rule in [who_exclusions.py](app/ingestion/who_exclusions.py) binds slug, canonical source URL and category to the fact text after one deterministic normalisation (Unicode NFKC, whitespace runs collapsed, ends stripped) and nothing else, so a changed word or number is a different fact, while reordering or rewrapping the package changes nothing. No match was ambiguous; nothing is left unresolved.
+
+Enforcement is refusal before mutation in both required places, because filtering would renumber sibling identities or retire good records sharing a document. Package validation now reports each excluded fact as a blocking error naming audit, slug, category and a fingerprint prefix ([who_validate.py](app/ingestion/who_validate.py)), and `run_import` raises `Refusing WHO import: package contains N excluded deleted fact(s) … no changes were made` before locking or writing anything ([who_import.py](app/ingestion/who_import.py)), so the protection holds on a clean database and on one with no surviving markers. An unaffected package imports exactly as before, explicit withdrawal through `run_who_withdrawal` and the rights guard are untouched, and no approval or content changed. Operator behaviour is necessarily loud: the current local package contains all five facts, so its validation now fails with exactly those five errors (previously zero) and its import is refused until the package owner removes the five facts from the private package files. That package revision is the operator's next step, not something this change does silently — after removal, the sibling facts on the same pages import normally, as the fixtures prove. Rewording a deleted fact to dodge the digest would evade the fingerprint by design (it would be, formally, a new fact); catching that remains a review responsibility, and the report does not claim otherwise.
+
+#### Changes
+
+Scoped files: new [who_exclusions.py](app/ingestion/who_exclusions.py) and [who_exclusions.json](app/ingestion/who_exclusions.json) (five digests), [who_validate.py](app/ingestion/who_validate.py) (blocking exclusion errors; optional `exclusions` parameter for fixtures), [who_import.py](app/ingestion/who_import.py) (pre-mutation refusal; optional `exclusions` parameter), new [test_who_exclusions.py](tests/test_who_exclusions.py), [.github/workflows/ci.yml](.github/workflows/ci.yml) (module added to the PostgreSQL invocation), and this log. Fixtures fingerprint their own synthetic facts through the same production rule and pass digests explicitly, so no private text appears in tests or logs. The untracked local test file remains excluded. Rollback is removing the module and its two call sites, which restores validation and import acceptance of the five facts.
+
+#### Tests
+
+Pre-fix: the new module failed at collection (no exclusion code existed), demonstrating the clean-database gap alongside the H002 probe evidence. Post-fix scoped run `tests/test_who_exclusions.py tests/test_who_replay_guard.py tests/test_who_importer.py` → 40 passed; full suite `tests/` → 407 passed, 10 skipped, 1 pre-existing warning (403 at H006 plus 4 new cases). The cases cover fingerprint stability under rewrapping, near-match and different-page/category non-matches, validation blocking, two refused import attempts on a clean database with zero records persisted, sibling plus near-match import, and a reordered package still refused. Offline against the local package (same checksums as H002): all five bundled fingerprints matched, the validator reported exactly the five exclusion errors with exit 1, and the two 2020 neighbours did not match. The new module uses the disposable dialect fixture and is listed in the PostgreSQL CI invocation, so its cases collect as PostgreSQL variants there; a fresh CI run for this commit is still to be observed. Not run: live PostgreSQL locally, any live import, or any package revision.
+
+#### Remaining work
+
+For Codex and Prakash: the package owner should remove the five facts from the private package files (and refresh the coverage counts that still credit the NHL, kidney and brain list items), after which validation returns to zero errors; Codex to confirm the fresh CI run. This closes the reimport protections scoped since H003. What remains in L034 is content, not machinery: correct-or-exclude decisions for the twelve withheld facts with fresh exact reviews, and staging validation under the release checklist. No live action is authorised by this report.
+
+- **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
+

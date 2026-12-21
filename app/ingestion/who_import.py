@@ -442,8 +442,22 @@ def run_who_withdrawal(db, decisions, reason="Explicitly rejected by approver"):
     return manifest
 
 
-def run_import(db, pkg, decisions, parser_version="who-handoff-v1"):
+def run_import(db, pkg, decisions, parser_version="who-handoff-v1",
+               exclusions=None):
     """Execute the load inside the caller transaction. Returns a manifest."""
+    from app.ingestion.who_exclusions import find_excluded_facts
+    excluded = find_excluded_facts(pkg, exclusions)
+    if excluded:
+        # Refuse before any mutation: filtering would renumber sibling
+        # identities or retire good records sharing the document.
+        raise ValueError(
+            "Refusing WHO import: package contains %d excluded deleted "
+            "fact(s) (%s). Remove them from the package; deletions are "
+            "permanent and no changes were made."
+            % (len(excluded), ", ".join(
+                "audit %s %s" % (entry.get("audit", "?"),
+                                 entry["fingerprint"][:12])
+                for entry in excluded)))
     documents, provenance, metadata_pairs, skipped, warnings = \
         build_documents(pkg, decisions)
     cancers = {}

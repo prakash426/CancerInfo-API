@@ -91,11 +91,18 @@ def _norm_text(text):
     return re.sub(r"\s+", " ", (text or "").strip().lower())
 
 
-def validate_package(pkg, register, live_db_path=None):
+def validate_package(pkg, register, live_db_path=None, exclusions=None):
     """Validate a loaded package. Returns a report dict."""
+    from app.ingestion.who_exclusions import find_excluded_facts
     errors, warnings = [], []
     pages, sections = pkg["pages"], pkg["sections"]
     facts, coverage = pkg["facts"], pkg["coverage"]
+    for entry in find_excluded_facts(pkg, exclusions):
+        errors.append(
+            "Excluded deleted fact present (audit %s, %s/%s, fingerprint "
+            "%s): remove it from the package; deletions are permanent."
+            % (entry.get("audit", "?"), entry.get("cancer_slug", "?"),
+               entry.get("category", "?"), entry["fingerprint"][:12]))
 
     cov_ids = [r["cancer_id"] for r in coverage]
     want_ids = ["CL%02d" % i for i in range(1, 26)]
