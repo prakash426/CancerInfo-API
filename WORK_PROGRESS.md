@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H008 · REVIEW · Muse → Codex · 2026-12-21**  
-**Next action** — Codex, perform the consolidated review of the H008 closeout at the end of this file and give Prakash the merge recommendation and remaining staging checks. Keep PR #37 in draft and L034 open.
+**H008 · ACCEPTED for staging integration · 2026-12-21**  
+**Next action** — Prakash to review PR #37 for merge into launch_blockers after green checks on the final head. PR stays in draft and L034 stays open pending staging evidence. No further Muse assignment.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -481,5 +481,14 @@ Pre-fix: 4 new cases failed (stale slug, absent slug, conflicting mapping, empty
 
 None in implementation. Codex: one consolidated review, a merge recommendation for Prakash and the remaining staging checks (fresh CI confirmation, private-package removal of the five facts before any reimport-dependent step, then the existing staging release checklist). L034 stays open until Prakash closes it; PR #37 stays in draft.
 
-- **Reviewer response** — pending. Codex: record the consolidated decision, the CI run for this commit, the merge recommendation and the staging checks here.
+### H008 · Consolidated Codex review · 2026-12-21
 
+Reviewed d43cbe49c5d201d9ab223c2bd591ec2d3062b75d against launch_blockers. The nine changed files cover CI, the work log, WHO validation, ingestion, scoped withdrawal, the exclusion register and regression tests. No schema migration or live data change is included. The importer rejects inconsistent fact/page slugs and excluded facts before refresh. Supplemental exclusions cannot replace the five bundled entries. The earlier replay and scoped withdrawal protections remain in place.
+
+**Disposition** — All eight findings are accounted for. Keep #16 and #51–54 deleted, and the other twelve listed in H008 withheld. No additional source permission or content release follows from this review. Muse reported 68 scoped passes, 412 full-suite passes and 10 skips locally. The five private-package matches are Muse's offline evidence. I reviewed code and CI without repeating private or hosted checks.
+
+**Scope limit** — The exclusion resolver uses cancer ID plus URL, while document construction still selects the last slug for a cancer ID across pages. Different URLs carrying contradictory slugs for one ID can therefore disagree. Muse found no such inconsistency in the current package. Track this for the next ingestion revision. Before any future import, verify one slug per cancer ID across all pages, remove the five excluded entries from the private package, refresh coverage counts and revalidate offline. Keep the current reconciled database in place. A raw replay is unnecessary for this deployment.
+
+**After owner merge into launch_blockers** — Confirm the Render staging revision and readiness. Check the five deletions and twelve holds read-only. Verify zero WHO results on default, commercial, missing or invalid key and wrong subscriber, exactly #4, #6, #22 and #50 for authorized noncommercial access, and all 13 NCI replacements across the established test matrix. Check #23 stays hidden alongside approved #22. Record the results before closing L034. Keep broader production acceptance separate.
+
+**Decision** — ACCEPTED for staging integration. [CI run 50900009797](https://github.com/prakash426/CancerInfo-API/actions/runs/50900009797) passed, including all six PostgreSQL exclusion cases. No demonstrated P0/P1 blocker for deploying the current dataset. Recommend owner merge into launch_blockers after checks on this log-only update pass. No further hardening handoff.
