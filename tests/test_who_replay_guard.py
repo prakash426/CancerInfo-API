@@ -14,7 +14,9 @@ from sqlalchemy.orm import sessionmaker
 
 from app.core.publication_access import publication_use
 from app.core.who_record_rights import review_snapshot, reviewed_who_fact
-from app.ingestion.who_import import run_import
+from app.ingestion.who_import import run_import, run_who_withdrawal
+from app.repositories.content_repo import ContentRepository
+from app.repositories.search_repo import SearchRepository
 from app.models import (Cancer, ContentRecord, ContentSource, ContentVersion,
                         Source, SourceDocument, WhoFactProvenance)
 from app.repositories.publication import PublicEvidence
@@ -216,12 +218,26 @@ def _snapshot(db):
             content_record_id=approved.id).one_or_none()
         receipt_ok = bool(provenance and reviewed_who_fact(
             approved, link, doc, provenance))
-    token = publication_use.set("NONCOMMERCIAL")
-    try:
-        evidence = PublicEvidence(db)
-        visible = set(evidence.reviewed_who_records)
-    finally:
-        publication_use.reset(token)
+    cancer = db.query(Cancer).one()
+
+    def gated(use, category):
+        token = publication_use.set(use)
+        try:
+            records, _total = ContentRepository(db).get_records(
+                cancer.id, category)
+            return sorted(r.content for r in records)
+        finally:
+            publication_use.reset(token)
+
+    withheld = _find(db, "Withheld cases")
+    by_id = []
+    if withheld is not None:
+        token = publication_use.set("NONCOMMERCIAL")
+        try:
+            by_id = SearchRepository(db).by_ids([withheld.id])
+        finally:
+            publication_use.reset(token)
+    noncommercial_stats = gated("NONCOMMERCIAL", "statistics")
     return {
         "approved": info("Approved cases"),
         "withheld": info("Withheld cases"),
@@ -230,7 +246,21 @@ def _snapshot(db):
         "control": info("Independent NCI control"),
         "doc_status": doc_status,
         "receipt_ok": receipt_ok,
-        "approved_visible": bool(approved and approved.id in visible),
+        # Actual gated queries, not set membership alone.
+        "approved_visible": any("Approved cases" in text
+                                for text in noncommercial_stats),
+        "withheld_visible_noncommercial": any(
+            "Withheld cases" in text for text in noncommercial_stats),
+        "withheld_visible_commercial": any(
+            "Withheld cases" in text
+            for text in gated("COMMERCIAL", "statistics")),
+        "approved_visible_commercial": any(
+            "Approved cases" in text
+            for text in gated("COMMERCIAL", "statistics")),
+        "control_visible_commercial": any(
+            "Independent NCI control" in text
+            for text in gated("COMMERCIAL", "overview")),
+        "withheld_by_id": len(by_id),
         "records": db.query(ContentRecord).count(),
         "provenance": db.query(WhoFactProvenance).count(),
         "versions": db.query(ContentVersion).count(),
@@ -281,30 +311,194 @@ def test_changed_evidence_is_refused_on_reconciled_data(isolated_db):
         reopened.close()
 
 
-def test_explicit_rejection_with_override_still_withdraws(isolated_db):
+def _reject_row(url):
+    return {"canonical_url": url, "decision": "REJECT",
+            "reviewer": "T. Approver", "reviewed_at": "2026-11-01",
+            "permissible_use": "x",
+            "rights_evidence_url": "https://www.who.int/about/policies",
+            "notes": ""}
+
+
+def test_withdrawal_only_retires_target_without_collateral(isolated_db):
     _reconciled_db(isolated_db)
-    # Without acknowledgement the refusal is honest: nothing pretends success.
-    with pytest.raises(ValueError, match="Refusing WHO reimport"):
-        run_import(isolated_db, _package(),
-                   _decisions(**{URL_A: dict(
-                       {"canonical_url": URL_A, "decision": "REJECT"},
-                       reviewer="T. Approver", reviewed_at="2026-11-01",
-                       permissible_use="x",
-                       rights_evidence_url="https://www.who.int/about/policies",
-                       notes="")}))
-    isolated_db.rollback()
-    assert _snapshot(isolated_db)["approved_visible"] is True
-    # With explicit acknowledgement, rejection really retires the content.
+    before = _snapshot(isolated_db)
+    # A package replay carrying the rejection still refuses honestly.
     decisions = _decisions()
-    decisions[URL_A] = dict(decisions[URL_A], decision="REJECT")
-    result = run_import(isolated_db, _package(), decisions,
-                        allow_reconciled_replay=True)
+    decisions[URL_A] = _reject_row(URL_A)
+    with pytest.raises(ValueError, match="Refusing WHO reimport"):
+        run_import(isolated_db, _package(), decisions)
+    isolated_db.rollback()
+    assert _snapshot(isolated_db) == before
+    # The scoped operation retires only the rejected document.
+    result = run_who_withdrawal(isolated_db, {URL_A: _reject_row(URL_A)})
     isolated_db.commit()
-    assert result["retired"] >= 2
+    assert result["withdrawn"] == [URL_A]
+    assert result["retired"] == 2
     reopened = _reopen(isolated_db)
     try:
         snap = _snapshot(reopened)
         assert snap["approved"][0] is False
         assert snap["approved_visible"] is False
+        assert snap["withheld"][0] is False
+        # URL_B and the independent control are exactly as before.
+        assert snap["deleted"] is None
+        assert snap["replaced"] == before["replaced"]
+        assert snap["control"] == before["control"]
+        assert snap["provenance"] == before["provenance"]
+        # Repeat withdrawal is an accurate no-op, not an error or revival.
+        again = run_who_withdrawal(reopened, {URL_A: _reject_row(URL_A)})
+        reopened.commit()
+        assert again["retired"] == 0
+        assert _snapshot(reopened)["deleted"] is None
     finally:
         reopened.close()
+
+
+def test_withdrawal_ambiguous_requests_refuse_before_mutation(isolated_db):
+    _reconciled_db(isolated_db)
+    before = _snapshot(isolated_db)
+    for bad in ({URL_A: dict(_reject_row(URL_A), decision="APPROVE_SUMMARIES")},
+                {URL_A: _reject_row(URL_A), URL_B: _decisions()[URL_B]},
+                {}):
+        with pytest.raises(ValueError, match="Refusing WHO withdrawal"):
+            run_who_withdrawal(isolated_db, bad)
+        isolated_db.rollback()
+    assert _snapshot(isolated_db) == before
+
+
+def test_withdrawal_rolls_back_with_caller_transaction(isolated_db):
+    _reconciled_db(isolated_db)
+    run_who_withdrawal(isolated_db, {URL_A: _reject_row(URL_A)})
+    assert _find(isolated_db, "Approved cases").active is False
+    isolated_db.rollback()
+    reopened = _reopen(isolated_db)
+    try:
+        snap = _snapshot(reopened)
+        assert snap["approved"][0] is True
+        assert snap["approved_visible"] is True
+    finally:
+        reopened.close()
+
+
+@pytest.mark.parametrize("marker", [
+    "approved", "withheld", "replaced_inactive", "receipt", "eligible",
+])
+def test_each_reconciled_marker_alone_refuses_replay(isolated_db, marker):
+    run_import(isolated_db, _package(), _decisions())
+    approved = _find(isolated_db, "Approved cases")
+    withheld = _find(isolated_db, "Withheld cases")
+    replaced = _find(isolated_db, "Replaced cases")
+    if marker == "approved":
+        db_prov = isolated_db.query(WhoFactProvenance).filter_by(
+            content_record_id=approved.id).one()
+        db_prov.rights_review_status = "approved_noncommercial"
+    elif marker == "withheld":
+        isolated_db.query(WhoFactProvenance).filter_by(
+            content_record_id=withheld.id).one().rights_review_status = \
+            "withheld_upstream"
+    elif marker == "replaced_inactive":
+        isolated_db.query(WhoFactProvenance).filter_by(
+            content_record_id=replaced.id).one().rights_review_status = \
+            "replaced_inactive"
+        replaced.active = False
+    elif marker in ("receipt", "eligible"):
+        doc, _prov = _approve(isolated_db, approved)
+        if marker == "receipt":
+            isolated_db.query(WhoFactProvenance).filter_by(
+                content_record_id=approved.id).one().rights_review_status = \
+                "pending"
+            doc.publication_status = "REVIEW_REQUIRED"
+        else:
+            doc.publication_record_reviews = None
+            isolated_db.query(WhoFactProvenance).filter_by(
+                content_record_id=approved.id).one().rights_review_status = \
+                "pending"
+    isolated_db.commit()
+    with pytest.raises(ValueError, match="Refusing WHO reimport"):
+        run_import(isolated_db, _package(), _decisions())
+    isolated_db.rollback()
+
+
+def test_cli_withdraw_only_dry_run_and_apply(tmp_path):
+    """CLI withdrawal on a disposable file database; no package files used."""
+    import csv
+    import json
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    from alembic import command
+    from app.database.migration_check import get_alembic_config, set_alembic_url_safe
+
+    root = Path(__file__).resolve().parent.parent
+    db_path = tmp_path / "cli.db"
+    url = "sqlite:///%s" % db_path
+    cfg = get_alembic_config()
+    set_alembic_url_safe(cfg, url)
+    command.upgrade(cfg, "head")
+    engine = create_engine(url)
+    session = sessionmaker(bind=engine)()
+    session.add(Source(
+        id="who-global", organization_name="World Health Organization",
+        source_name="WHO", base_url="https://www.who.int",
+        country_code="GLOBAL", source_type="international_agency",
+        trust_tier="TIER_1", authority_type="UN Agency",
+        license_type="CC BY-NC-SA 3.0 IGO", license_status="REVIEW_REQUIRED",
+        active=True))
+    session.add(Cancer(slug="lung-cancer", canonical_name="Lung cancer"))
+    session.commit()
+    run_import(session, _package(), _decisions())
+    approved = _find(session, "Approved cases")
+    _approve(session, approved)
+    session.commit()
+    session.close()
+    engine.dispose()
+
+    sheet = tmp_path / "decisions.csv"
+    fields = ["canonical_url", "page_title", "cancers", "best_classification",
+              "third_party_content_flag", "suggested_decision",
+              "suggestion_reason", "decision", "reviewer", "reviewed_at",
+              "permissible_use", "rights_evidence_url", "notes"]
+    with open(sheet, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for target, decision in ((URL_A, "REJECT"),
+                                 (URL_B, "Approved")):
+            writer.writerow({"canonical_url": target, "decision": decision,
+                             "reviewer": "T. Approver",
+                             "reviewed_at": "2026-11-01",
+                             "permissible_use": "x",
+                             "rights_evidence_url":
+                                 "https://www.who.int/about/policies"})
+
+    def run_cli(*extra):
+        manifest = tmp_path / "manifest.json"
+        proc = subprocess.run(
+            [sys.executable, str(root / "scripts" / "import_who_package.py"),
+             "--database-url", url, "--decisions", str(sheet),
+             "--manifest-out", str(manifest), "--withdraw-only", *extra],
+            capture_output=True, text=True, cwd=str(root))
+        assert proc.returncode == 0, proc.stderr
+        return json.loads(manifest.read_text(encoding="utf-8")), proc.stdout
+
+    def active(needle):
+        check = create_engine(url)
+        probe = sessionmaker(bind=check)()
+        try:
+            record = _find(probe, needle)
+            return None if record is None else record.active
+        finally:
+            probe.close()
+            check.dispose()
+
+    dry, dry_out = run_cli()
+    assert dry["committed"] is False
+    assert dry["withdrawn"] == [URL_A]
+    assert URL_B in " ".join(dry["skipped"])
+    assert "committed=False" in dry_out
+    assert active("Approved cases") is True  # dry run rolled back
+    applied, _ = run_cli("--apply")
+    assert applied["committed"] is True
+    assert applied["retired"] == 2
+    assert active("Approved cases") is False
+    assert active("Deleted cases") is True  # URL_B replayed by nobody; intact

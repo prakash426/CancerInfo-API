@@ -291,7 +291,8 @@ def _reconciled_markers(db, source, incoming_urls):
         .distinct()
     }
     reconciled = sorted(s for s in statuses
-                          if s == WHO_APPROVED or s.startswith("withheld_"))
+                          if s == WHO_APPROVED or s == "replaced_inactive"
+                          or s.startswith("withheld_"))
     if reconciled:
         markers.append("reconciled provenance statuses (%s)"
                        % ", ".join(reconciled))
@@ -328,16 +329,65 @@ def _assert_replay_safe(db, source, incoming_urls):
         "package replay would resurrect deleted records, reactivate "
         "inactive records and reset approvals, withheld decisions and "
         "document status without an error. No changes were made. Import "
-        "into an empty store, or reapply the reconciliation after the "
-        "import. To proceed anyway, rerun with "
-        "allow_reconciled_replay=True (CLI: --allow-reconciled-replay) "
-        "only with a verified backup and a plan to reapply every "
-        "decision before serving traffic."
+        "into an empty store instead. For an explicit rejection, use "
+        "the scoped withdrawal operation (run_who_withdrawal, CLI: "
+        "--withdraw-only), which retires only the rejected documents "
+        "without replaying the package."
         % "; ".join(markers))
 
 
-def run_import(db, pkg, decisions, parser_version="who-handoff-v1",
-               allow_reconciled_replay=False):
+def run_who_withdrawal(db, decisions, reason="Explicitly rejected by approver"):
+    """Retire only explicitly rejected WHO documents, under the source lock.
+
+    Every supplied entry must be an explicit REJECT; approvals, metadata
+    decisions and missing decisions are ambiguous here and refuse the
+    whole request before any mutation. Omitted URLs are never treated
+    as withdrawals. The caller owns the transaction: commit to apply,
+    roll back for a dry run. Returns withdrawn/skipped work accurately.
+    """
+    source = lock_source(db, SOURCE_ID)
+    targets, ambiguous = [], []
+    for url in sorted(decisions):
+        sheet = decisions[url]
+        try:
+            decision = normalize_decision(
+                sheet.get("decision") if isinstance(sheet, dict) else None)
+        except ValueError:
+            decision = ""
+        if decision == REJECT:
+            targets.append(url)
+        else:
+            ambiguous.append(url)
+    if ambiguous:
+        raise ValueError(
+            "Refusing WHO withdrawal: %s are not explicit REJECT "
+            "decisions. Supply only documents to withdraw; no changes "
+            "were made." % ", ".join(ambiguous))
+    if not targets:
+        raise ValueError(
+            "Refusing WHO withdrawal: no explicit REJECT targets were "
+            "supplied. No changes were made.")
+    manifest = {"withdrawn": [], "documents": 0, "retired": 0, "skipped": []}
+    for url in targets:
+        docs = db.query(SourceDocument).filter_by(
+            source_id=source.id, original_url=url,
+        ).order_by(SourceDocument.id).all()
+        if not docs:
+            manifest["skipped"].append("%s (no document)" % url)
+            continue
+        manifest["withdrawn"].append(url)
+        for doc in docs:
+            doc.publication_status = PublicationStatus.QUARANTINED.value
+            doc.processing_status = "REJECTED"
+            doc.derived_summary_allowed = False
+            doc.quarantine_reason = reason
+            manifest["documents"] += 1
+            manifest["retired"] += _withdraw_document(db, doc, reason)
+    db.flush()
+    return manifest
+
+
+def run_import(db, pkg, decisions, parser_version="who-handoff-v1"):
     """Execute the load inside the caller transaction. Returns a manifest."""
     documents, provenance, metadata_pairs, skipped, warnings = \
         build_documents(pkg, decisions)
@@ -347,11 +397,10 @@ def run_import(db, pkg, decisions, parser_version="who-handoff-v1",
     page_by_pair = {(r["cancer_id"], r["canonical_url"]): r
                     for r in pkg["pages"]}
     source = lock_source(db, SOURCE_ID)
-    if not allow_reconciled_replay:
-        incoming_urls = ({doc.original_url for doc in documents}
-                         | {url for _cid, url in metadata_pairs}
-                         | {url for _cid, url, _reason in skipped})
-        _assert_replay_safe(db, source, incoming_urls)
+    incoming_urls = ({doc.original_url for doc in documents}
+                     | {url for _cid, url in metadata_pairs}
+                     | {url for _cid, url, _reason in skipped})
+    _assert_replay_safe(db, source, incoming_urls)
 
     manifest = {"documents": 0, "created": 0, "updated": 0, "retired": 0,
                 "provenance_rows": 0, "metadata_docs": 0,
