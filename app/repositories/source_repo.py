@@ -5,6 +5,7 @@ from typing import List, Optional, Tuple
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 from app.repositories.publication import PublicEvidence
+from app.core.who_record_rights import WHO_SOURCE_ID
 from app.models import ContentRecord, ContentSource, Source, SourceDocument, SourceHealth
 
 
@@ -41,6 +42,15 @@ class SourceRepository:
     def get_source_metrics(self, source_id: str) -> dict:
         evidence = PublicEvidence(self.db)
         doc_count = self.db.query(func.count(SourceDocument.id)).filter(SourceDocument.source_id == source_id, SourceDocument.id.in_(evidence.documents)).scalar() or 0
+        if source_id == WHO_SOURCE_ID:
+            # A document with no cleared WHO facts is not a publicly supported
+            # document, even when its document-level rights permit delivery.
+            doc_count = (
+                self.db.query(func.count(func.distinct(ContentSource.source_document_id)))
+                .join(ContentRecord, ContentRecord.id == ContentSource.content_record_id)
+                .filter(ContentSource.source_id == source_id, evidence.records())
+                .scalar() or 0
+            )
         record_count = (
             self.db.query(func.count(func.distinct(ContentRecord.id)))
             .join(ContentSource, ContentSource.content_record_id == ContentRecord.id)
