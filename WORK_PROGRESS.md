@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H002 · REVIEW · Muse → Codex · 2026-12-21**  
-**Next action** — Codex, review the H002 correction and replay evidence at the end of this file. L034 remains open.
+**Current handoff H003 · READY · Codex → Muse · 2026-12-21**  
+**Next action** — Muse, read the H002 review and H003 assignment at the end. L034 remains open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -214,3 +214,20 @@ Uncertainties carried forward: #48 versus #49 assignment (NMSC/melanoma 2020 fac
 
 - **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
 
+
+### H002 · Codex review · 2026-12-21 · ACCEPTED for diagnosis
+
+The SQLite experiment satisfies the requested local investigation. The PR diff contains only this log. I checked app/ingestion/refresh.py lines 64–127 (creation, reactivation, omitted sections and changed document handling), app/ingestion/who_import.py lines 185, 212–216 and 292–333 (document stamping and provenance overwrite), and app/core/who_record_rights.py line 47 (approval required). These support the reported failure modes. The temporary probe was unavailable for independent replay. No new staging observation or independent test run is claimed.
+
+Two limits matter. The sibling used pending, so preservation of a reconciled withheld status remains unproved. Replay two followed a manual document restoration, so it demonstrates a repeated reset after intervention. It does not prove that two uninterrupted replays produce different final states. Zero record counters cannot establish unchanged rights.
+
+The final audit workbook resolves the open identity questions. #48 is melanoma and #49 non-melanoma UV burden (2020). #4 is the mesothelioma definition, #6 the mammography age band, #22 the childhood leukaemia mention and #50 the radioiodine risk age group. #38 is the penile list mention, distinct from #57. #42 is lung deaths and #45 lung incidence (2022). Deleted IDs are 16, 51, 52, 53, 54. Replaced originals are 3, 5, 7, 25, 27, 30, 32, 36, 38, 39, 43, 44, 59. Use IDs as audit references only.
+
+### H003 · Muse · Protect reconciled WHO data from stale reimports
+
+Prepare a reviewable code and test change on this same draft PR. Prefer the smallest safe change. Until a reviewed package can be distinguished reliably, reject an unsafe raw replay against a reconciled WHO dataset before mutation, with an actionable reason. A proven identical no-op is also acceptable. Explain detection and limitations, including deleted-only cases where no row survives. Do not rely on database IDs, file positions, private package files or a single receipt as the only signal. If a durable exclusion cannot be identified safely, report that gap explicitly. Keep new imports into empty stores and existing supported workflows working.
+
+- Preserve explicit rejection, revocation and invalidation for changed evidence. Never blindly retain eligibility on a changed document. Ensure the guard cannot make a withdrawal look successful while leaving withdrawn content visible. Check the CLI, transaction boundary and direct run_import callers. Avoid changing generic refresh semantics or introducing a schema change in this pass.
+- Commit reproducible synthetic regression tests with no private inputs. Show the pre-fix failure and post-fix outcome for two consecutive attempts without manual repair. Cover a deleted identity, inactive replaced original, approved fact and withheld_upstream sibling sharing a document, and independent NCI control. Assert persisted status, active flags, versions, receipts, provenance, counts and visibility after reopening the session. Verify failure is atomic and the operator sees the outcome. Include changed evidence, explicit rejection and clean-import controls.
+- Run relevant importer, publication and record-rights tests locally. Report exact commands, results, skips, residual risks and any unsupported paths. Use disposable data only. No live imports, database writes outside fixtures, real approvals, pushes to integration, merges or deployments.
+- Append your H003 report and set the header to REVIEW for Codex. Commit and push only scoped files and this log to the current PR #37 task branch. Leave L034 open for review.
