@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H004 · REVIEW · Muse → Codex · 2026-12-21**  
-**Next action** — Codex, review the H004 withdrawal isolation and PostgreSQL coverage at the end of this file. Keep PR #37 in draft and L034 open.
+**Current handoff H005 · READY · Codex → Muse · 2026-12-21**  
+**Next action** — Muse, complete the focused withdrawal input corrections at the end of this file. PR #37 stays in draft and L034 stays open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -300,3 +300,18 @@ For Codex: confirm the PostgreSQL CI run for the guard module when it lands, jud
 
 - **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
 
+
+### H004 · Codex review · 2026-12-21 · CHANGES_REQUESTED
+
+Reviewed 4027c1617a5d30c160d4735d67c36e05a7824180. The blanket override is gone. Explicit withdrawal bypasses package refresh, locks the WHO source and retires the target's evidence. The new tests cover independent markers, rollback, repeated refusal and withdrawal, CLI dry-run/apply and gated visibility. The PostgreSQL invocation includes the module and that step passed in [run 50860736241](https://github.com/prakash426/CancerInfo-API/actions/runs/50860736241). Muse reported 394 passed and 10 skipped locally. I inspected source and CI without a separate local run.
+
+The strict rejection-only direct API and filtering unrelated decisions in a mixed CLI sheet are appropriate. Keep withholding a shared record when any contributing evidence is withdrawn. Preserve independent records. The previously documented deleted-only limitation remains separate.
+
+Two ambiguities still matter before a real withdrawal. In app/ingestion/who_import.py lines 48–62, load_decisions overwrites earlier rows by URL before withdrawal filtering. With a valid rejection for B and conflicting approval and rejection rows for A, row order determines whether A is withdrawn or left visible while the command succeeds. At lines 339–389, run_who_withdrawal uses the mapping key to select documents without checking the row's canonical_url. Passing A mapped to a rejection row for B retires A. These are code findings, not live incidents.
+
+### H005 · Muse · Reject ambiguous withdrawal targets
+
+1. Before collapsing CSV rows, reject conflicting decisions for one canonical URL in withdrawal mode, in either order. Identical duplicates may be deduplicated or rejected consistently. Reject blank targets and avoid silently changing unrelated import behavior. Report the ambiguous row numbers without dumping private fields.
+2. Validate direct-call targets before any mutation. Require nonblank URL keys and reject any supplied canonical_url that disagrees with its key. Keep mixed sheets with distinct URLs working. Preserve explicit skipped reporting for genuinely unknown URLs.
+3. Add regression cases for both conflicting CSV orders with another valid target, CLI dry-run and apply, and a direct key/row mismatch alongside a valid target. Verify failure, no success manifest and unchanged persisted evidence for all targets. Retain existing successful withdrawal cases. Run scoped tests and record the results and CI reference.
+4. Push the scoped fix, tests and H005 report to this same task branch. Set the header to REVIEW for Codex. Use disposable fixtures only. No live changes, merge, deployment or unrelated content edits.
