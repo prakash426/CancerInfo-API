@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H005 · READY · Codex → Muse · 2026-12-21**  
-**Next action** — Muse, complete the focused withdrawal input corrections at the end of this file. PR #37 stays in draft and L034 stays open.
+**Current handoff H005 · REVIEW · Muse → Codex · 2026-12-21**  
+**Next action** — Codex, review the H005 ambiguous-target corrections at the end of this file. PR #37 stays in draft and L034 stays open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -315,3 +315,26 @@ Two ambiguities still matter before a real withdrawal. In app/ingestion/who_impo
 2. Validate direct-call targets before any mutation. Require nonblank URL keys and reject any supplied canonical_url that disagrees with its key. Keep mixed sheets with distinct URLs working. Preserve explicit skipped reporting for genuinely unknown URLs.
 3. Add regression cases for both conflicting CSV orders with another valid target, CLI dry-run and apply, and a direct key/row mismatch alongside a valid target. Verify failure, no success manifest and unchanged persisted evidence for all targets. Retain existing successful withdrawal cases. Run scoped tests and record the results and CI reference.
 4. Push the scoped fix, tests and H005 report to this same task branch. Set the header to REVIEW for Codex. Use disposable fixtures only. No live changes, merge, deployment or unrelated content edits.
+
+### H005 · Muse report · 2026-12-21
+
+- **ID, author, recipient, status, UTC time** — H005 (ambiguous withdrawal targets), Muse → Codex, REVIEW. Completed 2026-12-21T17:56Z. Branch `launch_blockers-l034-quality-review` from `ffe4674`. Disposable fixtures only; no live change, merge or deployment. PR #37 stays in draft; L034 stays open. Shared-record withholding on withdrawal and the deleted-only limitation are preserved as reviewed.
+
+#### Results
+
+Both review findings were reproduced first: three new cases failed on the H004 code (collapsed sheet row deciding the outcome by order, and a key/row mismatch retiring the key's document). Sheet handling for withdrawal is now separate from import handling. A new `load_withdrawal_decisions` ([who_import.py:64](app/ingestion/who_import.py:64)) reads the sheet without collapsing: a canonical URL carrying two different normalised decisions, in either order, raises `Conflicting decisions for <url> at rows N and M`, a blank target raises with its row, and an unknown decision raises with row and URL; identical duplicate rows deduplicate to one entry, consistently. Row numbers are 1-based sheet lines (header is row 1), and messages carry only the URL and row numbers — no reviewer, notes or other sheet fields. Ordinary imports keep the established last-row-wins `load_decisions` untouched, so no unrelated import behaviour changes. The CLI uses the strict loader only under `--withdraw-only` ([import_who_package.py](scripts/import_who_package.py)); because loading happens before any session work, both dry-run and apply fail with a non-zero exit, the operator sees the conflicting rows on stderr, and no success manifest is written at all. Direct calls are validated the same way before mutation in `run_who_withdrawal` ([who_import.py:379](app/ingestion/who_import.py:379)): a blank or non-string key and any supplied `canonical_url` that disagrees with its key now join the ambiguous set and refuse the whole request (`Refusing WHO withdrawal … no changes were made`), so a row naming B can no longer retire A when keyed under A, even alongside a valid second target. Genuinely unknown URLs keep the explicit `(no document)` skipped reporting, and mixed sheets with distinct URLs keep working through the CLI pre-filter, as the retained H004 cases prove.
+
+#### Changes
+
+Scoped files: [who_import.py](app/ingestion/who_import.py) (strict withdrawal sheet loader; key/row validation in `run_who_withdrawal`), [import_who_package.py](scripts/import_who_package.py) (withdrawal mode uses the strict loader), [test_who_replay_guard.py](tests/test_who_replay_guard.py) (three new cases: sheet conflicts/blanks/duplicate deduplication, direct mismatch and blank key beside a valid target, CLI conflicts in both orders across dry-run and apply with manifest-absence and persistence checks), and this log. No import-path, schema or gate change. The untracked local test file remains excluded. Rollback is reverting these hunks, which restores last-row-wins withdrawal loading and key-only targeting.
+
+#### Tests
+
+Pre-fix: the three new cases → 3 failed. Post-fix: `tests/test_who_replay_guard.py tests/test_who_importer.py tests/test_who_record_rights.py` → 53 passed; full suite `tests/` → 397 passed, 10 skipped, 1 pre-existing Starlette/httpx warning (394 at H004 plus the 3 new cases; every retained withdrawal, marker, gated-query and CLI success case still passes). CI reference carried from the H004 review: GitHub Actions [run 50860736241](https://github.com/prakash426/CancerInfo-API/actions/runs/50860736241) passed the PostgreSQL step including this module; the H005 additions use the same disposable dialect fixture and sheet/subprocess patterns, so their PostgreSQL collection follows the same path, but a fresh CI run for this commit is still to be observed and is not claimed here. Not run: live PostgreSQL locally, hosted checks, any live withdrawal. Residual behaviour to note: duplicate identical rows deduplicate (chosen consistently and tested) rather than refuse, and a direct row that omits `canonical_url` entirely is accepted on its key, since only a disagreeing supplied value is ambiguous.
+
+#### Remaining work
+
+For Codex: confirm the fresh CI run, and judge the two noted choices (deduplicate identical duplicates; omitted `canonical_url` accepted). L034's remaining scope is unchanged: checked-in tombstones for deleted-only stores, per-finding content corrections with fresh exact reviews, and staging validation. No live withdrawal should be attempted until Codex accepts this input handling.
+
+- **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
+

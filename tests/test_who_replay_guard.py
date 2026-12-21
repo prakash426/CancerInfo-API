@@ -502,3 +502,120 @@ def test_cli_withdraw_only_dry_run_and_apply(tmp_path):
     assert applied["retired"] == 2
     assert active("Approved cases") is False
     assert active("Deleted cases") is True  # URL_B replayed by nobody; intact
+
+
+SHEET_FIELDS = ["canonical_url", "page_title", "cancers", "best_classification",
+                "third_party_content_flag", "suggested_decision",
+                "suggestion_reason", "decision", "reviewer", "reviewed_at",
+                "permissible_use", "rights_evidence_url", "notes"]
+
+
+def _write_sheet(path, rows):
+    import csv
+    with open(path, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=SHEET_FIELDS)
+        writer.writeheader()
+        for url, decision in rows:
+            writer.writerow({"canonical_url": url, "decision": decision,
+                             "reviewer": "T. Approver",
+                             "reviewed_at": "2026-11-01",
+                             "permissible_use": "x",
+                             "rights_evidence_url":
+                                 "https://www.who.int/about/policies"})
+    return path
+
+
+def test_withdrawal_sheet_conflicts_and_blanks_are_rejected(tmp_path):
+    from app.ingestion.who_import import load_withdrawal_decisions
+    # Identical duplicates deduplicate consistently.
+    sheet = _write_sheet(tmp_path / "dup.csv",
+                         [(URL_A, "REJECT"), (URL_A, "REJECT")])
+    assert list(load_withdrawal_decisions(str(sheet))) == [URL_A]
+    for rows in ([(URL_A, "REJECT"), (URL_A, "Approved")],
+                 [(URL_A, "Approved"), (URL_A, "REJECT")]):
+        sheet = _write_sheet(tmp_path / "conflict.csv", rows)
+        with pytest.raises(ValueError, match="Conflicting decisions"):
+            load_withdrawal_decisions(str(sheet))
+    sheet = _write_sheet(tmp_path / "blank.csv",
+                         [("", "REJECT"), (URL_A, "REJECT")])
+    with pytest.raises(ValueError, match="blank canonical_url"):
+        load_withdrawal_decisions(str(sheet))
+
+
+def test_direct_withdrawal_key_row_mismatch_refuses_all(isolated_db):
+    _reconciled_db(isolated_db)
+    before = _snapshot(isolated_db)
+    mismatched = dict(_reject_row(URL_B))  # row says B, key says A
+    with pytest.raises(ValueError, match="Refusing WHO withdrawal"):
+        run_who_withdrawal(isolated_db,
+                           {URL_A: mismatched, URL_B: _reject_row(URL_B)})
+    isolated_db.rollback()
+    with pytest.raises(ValueError, match="Refusing WHO withdrawal"):
+        run_who_withdrawal(isolated_db,
+                           {"": _reject_row(URL_B), URL_B: _reject_row(URL_B)})
+    isolated_db.rollback()
+    assert _snapshot(isolated_db) == before
+
+
+def test_cli_conflicting_sheet_fails_without_manifest(tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    from alembic import command
+    from app.database.migration_check import get_alembic_config, set_alembic_url_safe
+
+    root = Path(__file__).resolve().parent.parent
+    db_path = tmp_path / "cli.db"
+    url = "sqlite:///%s" % db_path
+    cfg = get_alembic_config()
+    set_alembic_url_safe(cfg, url)
+    command.upgrade(cfg, "head")
+    engine = create_engine(url)
+    session = sessionmaker(bind=engine)()
+    session.add(Source(
+        id="who-global", organization_name="World Health Organization",
+        source_name="WHO", base_url="https://www.who.int",
+        country_code="GLOBAL", source_type="international_agency",
+        trust_tier="TIER_1", authority_type="UN Agency",
+        license_type="CC BY-NC-SA 3.0 IGO", license_status="REVIEW_REQUIRED",
+        active=True))
+    session.add(Cancer(slug="lung-cancer", canonical_name="Lung cancer"))
+    session.commit()
+    run_import(session, _package(), _decisions())
+    session.commit()
+    session.close()
+    engine.dispose()
+
+    def active(needle):
+        check = create_engine(url)
+        probe = sessionmaker(bind=check)()
+        try:
+            record = _find(probe, needle)
+            return None if record is None else record.active
+        finally:
+            probe.close()
+            check.dispose()
+
+    orders = [
+        [(URL_A, "REJECT"), (URL_B, "REJECT"), (URL_A, "Approved")],
+        [(URL_A, "Approved"), (URL_B, "REJECT"), (URL_A, "REJECT")],
+    ]
+    for index, rows in enumerate(orders):
+        sheet = _write_sheet(tmp_path / ("sheet%d.csv" % index), rows)
+        for extra in ([], ["--apply"]):
+            manifest = tmp_path / ("manifest%d.json" % index)
+            if manifest.exists():
+                manifest.unlink()
+            proc = subprocess.run(
+                [sys.executable,
+                 str(root / "scripts" / "import_who_package.py"),
+                 "--database-url", url, "--decisions", str(sheet),
+                 "--manifest-out", str(manifest), "--withdraw-only", *extra],
+                capture_output=True, text=True, cwd=str(root))
+            assert proc.returncode != 0
+            assert "Conflicting decisions" in proc.stderr
+            assert not manifest.exists()  # no success manifest
+            # Every target's persisted evidence is unchanged.
+            assert active("Approved cases") is True
+            assert active("Deleted cases") is True

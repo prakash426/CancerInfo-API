@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from app.ingestion.who_import import load_decisions, run_import, run_who_withdrawal
+from app.ingestion.who_import import (load_decisions, load_withdrawal_decisions,
+                                      run_import, run_who_withdrawal)
 from app.ingestion.who_validate import load_package
 
 STAGING_URL = "sqlite:////tmp/cancerinfo_staging.db"
@@ -33,7 +34,10 @@ def main():
                              "is not loaded or replayed.")
     args = parser.parse_args()
 
-    decisions = load_decisions(args.decisions)
+    # Withdrawal refuses collapsed or blank sheet targets; ordinary
+    # imports keep the established last-row-wins sheet behaviour.
+    decisions = (load_withdrawal_decisions(args.decisions)
+                 if args.withdraw_only else load_decisions(args.decisions))
     engine = create_engine(args.database_url)
     session = sessionmaker(bind=engine)()
     try:

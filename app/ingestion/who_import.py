@@ -61,6 +61,46 @@ def load_decisions(path):
     return decisions
 
 
+def load_withdrawal_decisions(path):
+    """Read a decision sheet for withdrawal without collapsing conflicts.
+
+    Unlike load_decisions (whose last-row-wins behaviour for ordinary
+    imports is unchanged), withdrawal refuses a canonical URL carrying
+    two different decisions, in either order, and refuses blank targets.
+    Identical duplicate rows deduplicate to one entry. Errors name the
+    URL and the 1-based sheet row numbers only; no other sheet fields
+    are reported.
+    """
+    with open(path, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    decisions, seen = {}, {}
+    for offset, row in enumerate(rows):
+        line = offset + 2  # header occupies row 1
+        url = (row.get("canonical_url") or "").strip()
+        if not url:
+            raise ValueError(
+                "Refusing WHO withdrawal: blank canonical_url at row "
+                "%d. Supply an explicit target for every row; no "
+                "changes were made." % line)
+        try:
+            row["decision"] = normalize_decision(row.get("decision"))
+        except ValueError:
+            raise ValueError(
+                "Refusing WHO withdrawal: unknown decision at row %d "
+                "for %s. No changes were made." % (line, url))
+        if url in seen:
+            first_line, first_decision = seen[url]
+            if first_decision != row["decision"]:
+                raise ValueError(
+                    "Conflicting decisions for %s at rows %d and %d. "
+                    "Resolve the sheet to one decision per target; no "
+                    "changes were made." % (url, first_line, line))
+            continue  # identical duplicate
+        seen[url] = (line, row["decision"])
+        decisions[url] = row
+    return decisions
+
+
 def _slugify(text, fallback):
     base = re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
     return base[:44] or fallback
@@ -347,8 +387,16 @@ def run_who_withdrawal(db, decisions, reason="Explicitly rejected by approver"):
     """
     source = lock_source(db, SOURCE_ID)
     targets, ambiguous = [], []
-    for url in sorted(decisions):
+    for url in sorted(decisions, key=str):
         sheet = decisions[url]
+        if not isinstance(url, str) or not url.strip():
+            ambiguous.append("<blank target>")
+            continue
+        supplied = sheet.get("canonical_url") if isinstance(sheet, dict) else None
+        if supplied is not None and str(supplied).strip() \
+                and str(supplied).strip() != url:
+            ambiguous.append("%s (row names %s)" % (url, str(supplied).strip()))
+            continue
         try:
             decision = normalize_decision(
                 sheet.get("decision") if isinstance(sheet, dict) else None)
@@ -360,9 +408,10 @@ def run_who_withdrawal(db, decisions, reason="Explicitly rejected by approver"):
             ambiguous.append(url)
     if ambiguous:
         raise ValueError(
-            "Refusing WHO withdrawal: %s are not explicit REJECT "
-            "decisions. Supply only documents to withdraw; no changes "
-            "were made." % ", ".join(ambiguous))
+            "Refusing WHO withdrawal: %s are not unambiguous explicit "
+            "REJECT decisions. Supply only documents to withdraw, keyed "
+            "by the URL their row names; no changes were made."
+            % ", ".join(ambiguous))
     if not targets:
         raise ValueError(
             "Refusing WHO withdrawal: no explicit REJECT targets were "
