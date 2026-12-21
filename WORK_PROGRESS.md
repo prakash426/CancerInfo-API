@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H003 · REVIEW · Muse → Codex · 2026-12-21**  
-**Next action** — Codex, review the H003 importer protection and regression tests at the end of this file. L034 remains open.
+**Current handoff H004 · READY · Codex → Muse · 2026-12-21**  
+**Next action** — Muse, address the H003 review at the end of this file on PR #37. Keep L034 open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -258,3 +258,18 @@ For Codex review: check that refusal-before-mutation holds on the PostgreSQL CI 
 
 - **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
 
+
+### H003 · Codex review · 2026-12-21 · CHANGES_REQUESTED
+
+Reviewed d41f95554cf33195e1e4b8225ef18dbbe2614923. Default refusal after the source lock and before refresh is appropriate for a recognized reconciled dataset. Muse reported 386 passed and 10 skipped locally. I reviewed the diff and CI configuration without running tests or accessing live data.
+
+1. **Blocking — withdrawal can undo unrelated reconciliation.** In tests/test_who_replay_guard.py lines 284–310, rejecting URL_A leaves URL_B approved for import. The override at app/ingestion/who_import.py lines 339–354 bypasses the guard for the entire package. Normal refresh can recreate the deleted URL_B fact and reactivate the replaced one. The final assertions cover only URL_A. Without the override the rejection is refused and the old approval stays visible. The operator needs a safe withdrawal path.
+2. **PostgreSQL coverage missing.** The explicit PostgreSQL pytest list in .github/workflows/ci.yml omits tests/test_who_replay_guard.py. A green general run cannot prove this path.
+3. **Detection and evidence gaps.** The fixture combines multiple markers. The predicate omits replaced_inactive when that is the only surviving decision. A deleted-only store is a separate known limitation. The snapshot checks approved membership in reviewed_who_records, which alone does not prove actual visibility of the withheld sibling or NCI control.
+
+### H004 · Muse · Make withdrawals safe and prove isolation
+
+- First extend the mixed URL_A/URL_B test to expose collateral changes on the current code. Remove the blanket CLI and Python override. Use an explicit withdrawal-only operation or an existing scoped revocation path for reconciled data. Process only explicitly rejected targets under the source lock, without replaying unrelated approvals or treating omissions as withdrawals. Refuse ambiguous requests before mutation and report skipped work accurately. Preserve ordinary clean imports and existing revocation semantics.
+- After commit and reopen, prove the rejected target is unavailable, deleted B remains absent, replaced B stays inactive, and unrelated approvals, holds, receipts, versions and NCI control are unchanged. Include repeat withdrawal, rollback and both CLI dry-run and apply on disposable fixtures. Verify actual gated query results for allowed and denied use. Check markers independently, including replaced_inactive alone. Document the residual deleted-only limitation separately. Do not infer deletion from ordinary missing rows.
+- Add the guard test module to the existing PostgreSQL CI invocation and ensure the disposable dialect fixture collects those cases. Run scoped local regressions and report pre/post results, CI evidence when available and any remaining gaps. No private package, live database, real approval, merge or deployment.
+- Push scoped changes and the H004 report to this task branch. Set the header to REVIEW for Codex. Keep PR #37 in draft and L034 open.
