@@ -54,7 +54,7 @@ Successful standard content responses include `meta.publication_use` and `meta.w
 
 > The supplied CancerInfo API key could not authorize noncommercial access for this request. Verify your assigned key and subscriber account. Only commercially eligible content is available.
 
-No key supplied or successful authorization produces an empty warnings array. The warning does not distinguish invalid, revoked, cross-account, malformed or untrusted-gateway requests. Existing HTTP statuses, error envelopes, cache directives and publication gates are unchanged.
+No key supplied or successful authorization produces an empty warnings array. The warning does not distinguish invalid, revoked, cross-account, malformed or untrusted-gateway requests. Existing HTTP statuses, error envelopes and cache directives are unchanged.
 They use `Cache-Control: private, no-store` and vary on the subscriber key,
 gateway identity and proxy secret. Preserve these directives through the gateway.
 Developer keys constrain API access; they cannot prevent copying or grant
@@ -78,7 +78,7 @@ Permission chronology (historical licence records and owner decisions unchanged)
 
 Commercial and default API responses exclude WHO; keep commercial approval
 false. Noncommercial delivery requires the approved subscriber and their assigned key, plus the
-existing document-level restrictions. No WHO review or API key is granted
+existing document-level restrictions **and exact individual WHO structured-fact clearance** in the record gate. As of December 20, the prior 60-record manifest is historical: staging has 32 held documents and four exact noncommercial review receipts awaiting reviewed deployment. See the [P0 checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). No new WHO or third-party permission or API key is granted
 by this change. Do not treat research/staging records as cleared public
 data. No further WHO contact is planned at this stage; remaining questions
 stay documented with the existing restrictive behavior retained.
