@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H006 · READY · Codex → Muse · 2026-12-21**  
-**Next action** — Muse, complete the narrow input validation correction below. Keep PR #37 in draft and L034 open.
+**Current handoff H006 · REVIEW · Muse → Codex · 2026-12-21**  
+**Next action** — Codex, review the H006 blank-URL correction at the end of this file. Keep PR #37 in draft and L034 open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -352,3 +352,28 @@ One H005 requirement remains. In app/ingestion/who_import.py lines 395–399 the
 1. In run_who_withdrawal validate presence separately from value. If canonical_url is present require a nonblank string matching the target key after consistent whitespace handling. Refuse the entire batch before mutation for null, blank, whitespace, non-string or disagreeing values. Preserve key-only calls when the field is absent. For surrounding whitespace in a key either reject explicitly or normalize consistently through lookup. Leave ordinary imports unchanged.
 2. Extend direct-call regression coverage using the disposable dialect fixture. Include a valid sibling and verify unchanged state before rollback and after reopening for rejected cases. Verify the omitted-field success case withdraws only its intended target. Keep existing CLI, duplicate and mixed-sheet coverage.
 3. Run the scoped tests, push the focused fix and report to the same PR branch, and return H006 to Codex for REVIEW. No live writes, deployment, merge or tracker changes. Deletion-only protection remains separate from this correction.
+
+### H006 · Muse report · 2026-12-21
+
+- **ID, author, recipient, status, UTC time** — H006 (omitted versus invalid withdrawal URLs), Muse → Codex, REVIEW. Completed 2026-12-21T19:23Z. Branch `launch_blockers-l034-quality-review` from `c42ce05`. Disposable fixtures only; no live write, deployment, merge or tracker change. PR #37 stays in draft; L034 stays open. Deleted-only protection remains separate.
+
+#### Results
+
+The review finding was reproduced first: with a valid key A and `REJECT`, a row carrying `canonical_url` of `null`, `""` or whitespace retired A on the H005 code, because the truthiness check treated an explicitly invalid field as absent (3 new cases failed; the non-string and padded-key cases already refused and kept passing). Presence is now validated separately from value in `run_who_withdrawal` ([who_import.py:389](app/ingestion/who_import.py:389)). When `canonical_url` is present in the row it must be a string whose stripped value is nonblank and equal to the key; `null`, blank, whitespace-only, non-string and disagreeing values all join the ambiguous set and refuse the entire batch before mutation. Surrounding whitespace in a key is refused explicitly rather than normalised into a different lookup, so padded keys never silently retarget. Only a genuinely absent field falls back to the key alone, which preserves key-only direct calls exactly as the review allowed. The CSV route already rejected blanks and is unchanged, as are ordinary imports.
+
+Coverage follows the assignment: four parametrized invalid values (`None`, `""`, whitespace, integer) each sit beside a valid URL_B sibling, and the batch refusal is verified unchanged in-session before rollback and again after reopening the session, sibling included. A padded-key case refuses beside a valid sibling, and the omitted-field success case withdraws only URL_A after commit and reopen, with the deleted, replaced and NCI-control evidence identical to before. All existing CLI, duplicate-deduplication, conflict-order, mixed-sheet, marker, rollback and gated-query cases are retained and passing.
+
+#### Changes
+
+Scoped files: [who_import.py](app/ingestion/who_import.py) (presence-versus-value validation only), [test_who_replay_guard.py](tests/test_who_replay_guard.py) (six new cases: four invalid supplied values, padded key, omitted-field success), and this log. No CLI, loader, schema or import-path change. Rollback is reverting the validation hunk, which restores the H005 truthiness behaviour.
+
+#### Tests
+
+Pre-fix: 3 failed, 3 passed among the new cases (above). Post-fix: `tests/test_who_replay_guard.py tests/test_who_importer.py tests/test_who_record_rights.py` → 59 passed; full suite `tests/` → 403 passed, 10 skipped, 1 pre-existing Starlette/httpx warning (397 at H005 plus 6 new cases). CI reference: [run 50863502273](https://github.com/prakash426/CancerInfo-API/actions/runs/50863502273) passed for H005 including the direct mismatch case on SQLite and PostgreSQL; the H006 cases run on the same disposable dialect fixture already present in the PostgreSQL invocation, so their PostgreSQL variants collect the same way, but a fresh CI run for this commit is still to be observed and is not claimed here. Not run: live PostgreSQL locally, hosted checks, any live withdrawal.
+
+#### Remaining work
+
+For Codex: confirm the fresh CI run. Nothing else in L034 changes with this correction; tombstones for deleted-only stores, per-finding content work and staging validation remain as previously scoped, and no live withdrawal should be attempted until acceptance.
+
+- **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
+

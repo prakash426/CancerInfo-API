@@ -557,6 +557,60 @@ def test_direct_withdrawal_key_row_mismatch_refuses_all(isolated_db):
     assert _snapshot(isolated_db) == before
 
 
+@pytest.mark.parametrize("bad_value", [None, "", "   ", 123])
+def test_direct_withdrawal_invalid_supplied_url_refuses_all(
+        isolated_db, bad_value):
+    _reconciled_db(isolated_db)
+    before = _snapshot(isolated_db)
+    row = _reject_row(URL_A)
+    row["canonical_url"] = bad_value
+    with pytest.raises(ValueError, match="Refusing WHO withdrawal"):
+        run_who_withdrawal(isolated_db,
+                           {URL_A: row, URL_B: _reject_row(URL_B)})
+    # Unchanged in-session, before any rollback, sibling included.
+    assert _snapshot(isolated_db) == before
+    isolated_db.rollback()
+    reopened = _reopen(isolated_db)
+    try:
+        assert _snapshot(reopened) == before
+    finally:
+        reopened.close()
+
+
+def test_direct_withdrawal_padded_key_refused(isolated_db):
+    _reconciled_db(isolated_db)
+    before = _snapshot(isolated_db)
+    padded = " %s " % URL_A
+    with pytest.raises(ValueError, match="Refusing WHO withdrawal"):
+        run_who_withdrawal(isolated_db,
+                           {padded: _reject_row(URL_A),
+                            URL_B: _reject_row(URL_B)})
+    isolated_db.rollback()
+    assert _snapshot(isolated_db) == before
+
+
+def test_direct_withdrawal_omitted_url_field_withdraws_only_target(
+        isolated_db):
+    _reconciled_db(isolated_db)
+    before = _snapshot(isolated_db)
+    key_only = {"decision": "REJECT", "reviewer": "T. Approver",
+                "reviewed_at": "2026-11-01", "permissible_use": "x",
+                "rights_evidence_url": "https://www.who.int/about/policies",
+                "notes": ""}
+    result = run_who_withdrawal(isolated_db, {URL_A: key_only})
+    isolated_db.commit()
+    assert result["withdrawn"] == [URL_A]
+    reopened = _reopen(isolated_db)
+    try:
+        snap = _snapshot(reopened)
+        assert snap["approved"][0] is False
+        assert snap["deleted"] is None
+        assert snap["replaced"] == before["replaced"]
+        assert snap["control"] == before["control"]
+    finally:
+        reopened.close()
+
+
 def test_cli_conflicting_sheet_fails_without_manifest(tmp_path):
     import subprocess
     import sys

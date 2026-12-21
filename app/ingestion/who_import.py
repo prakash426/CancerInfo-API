@@ -389,14 +389,20 @@ def run_who_withdrawal(db, decisions, reason="Explicitly rejected by approver"):
     targets, ambiguous = [], []
     for url in sorted(decisions, key=str):
         sheet = decisions[url]
-        if not isinstance(url, str) or not url.strip():
-            ambiguous.append("<blank target>")
+        # Keys must be exact: padded keys are refused, never normalised
+        # into a different lookup.
+        if not isinstance(url, str) or not url.strip() or url != url.strip():
+            ambiguous.append("<blank or padded target>")
             continue
-        supplied = sheet.get("canonical_url") if isinstance(sheet, dict) else None
-        if supplied is not None and str(supplied).strip() \
-                and str(supplied).strip() != url:
-            ambiguous.append("%s (row names %s)" % (url, str(supplied).strip()))
-            continue
+        # A present canonical_url must be a nonblank string naming this
+        # key; null, blank, whitespace and non-string values refuse.
+        # Only a genuinely absent field falls back to the key alone.
+        if isinstance(sheet, dict) and "canonical_url" in sheet:
+            supplied = sheet["canonical_url"]
+            if not isinstance(supplied, str) or not supplied.strip() \
+                    or supplied.strip() != url:
+                ambiguous.append("%s (invalid row URL)" % url)
+                continue
         try:
             decision = normalize_decision(
                 sheet.get("decision") if isinstance(sheet, dict) else None)
