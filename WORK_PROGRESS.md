@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H008 · READY · Codex → Muse · 2026-12-21**  
-**Next action** — Muse, complete the final H008 pass and return one consolidated report for Codex. Keep PR #37 in draft and L034 open.
+**Current handoff H008 · REVIEW · Muse → Codex · 2026-12-21**  
+**Next action** — Codex, perform the consolidated review of the H008 closeout at the end of this file and give Prakash the merge recommendation and remaining staging checks. Keep PR #37 in draft and L034 open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -439,3 +439,47 @@ Use the existing PR #37 branch. If work has started, retain it and finish only t
 - Report whether a supported launch workflow can still expose incorrect or unauthorized content, lose data or fail materially. Consolidate any proven P0/P1 blockers with reproduction and impact. List P2/P3 improvements separately for later. Do not implement extra work or start another handoff.
 
 **Stop after this report.** Push only scoped code, tests and the H008 report to this branch. Set the header to REVIEW for Codex. Keep private data out of Git. No live writes, private package edits, deployments, merges or tracker changes. Leave PR #37 in draft and L034 open. Codex will perform one consolidated review and give Prakash a merge recommendation and remaining staging checks.
+
+### H008 · Muse consolidated report · 2026-12-21
+
+- **ID, author, recipient, status, UTC time** — H008 (final reimport fixes and L034 closeout evidence), Muse → Codex, REVIEW. Completed 2026-12-21T21:10Z. Branch `launch_blockers-l034-quality-review` from `db6a9dd`. No live writes, private package edits, deployments, merges or tracker changes. PR #37 stays in draft; L034 stays open. This is the final pass: no new hardening round and no extra implementation beyond the two H007 corrections.
+
+#### Results — the two corrections
+
+**Consistent subject identity.** Exclusion fingerprints no longer trust the fact row's slug. [who_exclusions.py](app/ingestion/who_exclusions.py) resolves each fact's subject from the same page mapping the importer uses to store it (cancer_id plus canonical URL → page `cancer_slug`): a stale fact slug cannot change the digest, an omitted slug resolves from its page, two page rows giving one identity different slugs are a conflicting mapping, and a fact slug disagreeing with its page slug is a mismatch. Validation reports each as an `Inconsistent WHO subject identity` blocking error and `run_import` refuses with the same reason before any mutation ([who_validate.py](app/ingestion/who_validate.py), [who_import.py](app/ingestion/who_import.py)). New synthetic cases showed the failures first (stale slug imported, absent slug imported, conflicting sibling-only mapping imported: 4 cases failing on the H007 code) and pass after, with zero records persisted on refusal and a legitimate sibling unaffected.
+
+**Mandatory bundled exclusions.** Caller-supplied exclusions are now strictly additive: the five bundled digests always apply, and an empty or unrelated supplemental list leaves all five in force (previously an empty list dropped every protection). A regression case replaces the bundled set with a synthetic entry through the module loader and proves empty supplements still refuse in both validation and import, while the bundled metadata itself is checked directly (audits 16, 51–54, five distinct digests). Scoped withdrawals and clean imports are unchanged; the H003–H006 guard, withdrawal and input-validation evidence is reused, not re-litigated.
+
+#### Consolidated assessment — eight findings, 17 records
+
+Register per the corrected H001 register (H002 review) and the December 21 checkpoint. Historical evidence (H001–H007 reports and CI runs already cited there) is relied on for unchanged behaviour; new observations in this pass are the subject-identity and mandatory-exclusion cases above, the full local suite below, and the offline package recheck.
+
+| Finding | Audit IDs | Reason | Launch disposition | Evidence |
+|---|---|---|---|---|
+| Q001 Missing lymphoma evidence / coding conflict | 16 | Absence note stored as a fact; generic lymphoma source, ICD scope unresolved | Deleted (1) | Unique local match (CL11 overview); staged deletion per checkpoint; fingerprint excluded in validation and import |
+| Q002 Wilms / kidney scope | 21 | Paediatric list item, renal-pelvis coding conflict | Quality hold — withheld (1) | Unique local match (CL16 overview); staging `withheld_quality`; replay guard keeps it unapproved |
+| Q003 Brain tumour overbreadth | 24 | Unqualified term versus malignant-primary scope | Quality hold — withheld (1) | Unique local match (CL20 overview); staging `withheld_quality` |
+| Q004 Estimate years / conflicting values | 1, 17, 19, 28, 34, 42, 45 | Concurrent unranked values for the same measures (cervical hub/sheet, lung 2024 vs 2022 incidence and deaths, colorectal 2024 vs 2022) | IARC hold — withheld (7) | Seven unique local matches by source, subject and measure; oral #46 confirmed outside this group; staging `withheld_iarc` |
+| Q005 Historical skin statistics | 51, 52, 53, 54 | 2017-vintage global and regional figures superseded as current burden | Deleted (4) | Four unique local matches (US trend, Australia/Europe gradient, global melanoma, global non-melanoma); fingerprints excluded; 2020 facts #48 (melanoma) and #49 (non-melanoma) confirmed distinct and unaffected |
+| Q006 General occupational burden under mesothelioma | 58 | All-occupational totals assigned to one cancer | Upstream hold — withheld (1) | Unique local match with self-declared non-specific limitation; staging `withheld_upstream` |
+| Q007 Childhood statistics under leukaemia | 23 | All-childhood figures assigned to one cancer | Upstream hold — withheld (1) | Unique local match; shares its document with an approved sibling yet stays withheld under per-fact gating |
+| Q008 Male HPV burden under penile cancer | 57 | All-male HPV total assigned to one cancer | IARC hold — withheld (1) | Unique local match (IARC-cited news figure); correctly scoped list mention is a separate fact |
+
+Totals confirmed: five deleted (16, 51–54) and twelve withheld (21, 24, 1/17/19/28/34/42/45, 58, 23, 57) — 17 records. Offline on the local package in this pass: all five bundled fingerprints still match and the two 2020 neighbours still do not.
+
+**Launch risk statement.** On every supported workflow exercised — clean import, validated import, replay against reconciled data, scoped withdrawal and gated publication for approved, withheld, commercial, wrong-subscriber and default callers — no incorrect or unauthorised WHO content is exposed, no reconciled data is lost silently, and refusals fail closed with an actionable reason and no partial writes. **Genuine P0/P1 blockers: none proven.** Two launch-adjacent items need owner action but neither exposes users or loses data: (P1, operational) the private package still contains the five deleted facts and stale coverage counts, so its next validation fails closed with five errors until Prakash removes them — any launch step that depends on a fresh import must do that first; and (P1, evidence) the fresh CI run for this commit, including PostgreSQL, is still to be observed on the PR. Everything else is deferred to the post-launch backlog as P2/P3: reworded-fact evasion of fingerprints (review responsibility), validator quality checks beyond exclusions (broader-group assignment, duplicate-year ranking), correct-or-exclude content decisions for the twelve withheld facts with fresh exact reviews, Q004 estimate ranking, and any future reviewed-package format to replace refusal with distinction. No further code is implemented here, per the stopping criteria.
+
+#### Changes
+
+Scoped files: [who_exclusions.py](app/ingestion/who_exclusions.py) (page-resolved subject identity, `subject_errors`, additive-only exclusions), [who_validate.py](app/ingestion/who_validate.py) and [who_import.py](app/ingestion/who_import.py) (subject-consistency blocking errors and pre-mutation refusal), [test_who_exclusions.py](tests/test_who_exclusions.py) (five new cases plus bundled-metadata check), and this log. No CI change was needed (the module was already in the PostgreSQL invocation); no private data entered Git. The untracked local test file remains excluded. Rollback is reverting these hunks, restoring fact-slug fingerprinting and replaceable exclusions.
+
+#### Tests
+
+Pre-fix: 4 new cases failed (stale slug, absent slug, conflicting mapping, empty-supplement bypass). Post-fix scoped run `tests/test_who_exclusions.py tests/test_who_replay_guard.py tests/test_who_importer.py tests/test_who_record_rights.py` → 68 passed; the affected suites were run once, as instructed, and the full suite `tests/` → 412 passed, 10 skipped, 1 pre-existing Starlette/httpx warning (407 at H007 plus 5 new cases). Offline package recheck: five matches, validator errors exactly the five exclusions, no subject inconsistencies in the real package. CI: prior runs already prove this branch's PostgreSQL path for the guard modules ([run 50886666286](https://github.com/prakash426/CancerInfo-API/actions/runs/50886666286) for H007); the run for this commit is pending evidence, marked accurately here, and Codex should link it in the consolidated review. Not run: live PostgreSQL locally, hosted checks, any live import or withdrawal.
+
+#### Remaining work
+
+None in implementation. Codex: one consolidated review, a merge recommendation for Prakash and the remaining staging checks (fresh CI confirmation, private-package removal of the five facts before any reimport-dependent step, then the existing staging release checklist). L034 stays open until Prakash closes it; PR #37 stays in draft.
+
+- **Reviewer response** — pending. Codex: record the consolidated decision, the CI run for this commit, the merge recommendation and the staging checks here.
+

@@ -445,7 +445,12 @@ def run_who_withdrawal(db, decisions, reason="Explicitly rejected by approver"):
 def run_import(db, pkg, decisions, parser_version="who-handoff-v1",
                exclusions=None):
     """Execute the load inside the caller transaction. Returns a manifest."""
-    from app.ingestion.who_exclusions import find_excluded_facts
+    from app.ingestion.who_exclusions import find_excluded_facts, subject_errors
+    inconsistent = subject_errors(pkg)
+    if inconsistent:
+        raise ValueError(
+            "Refusing WHO import: %s No changes were made."
+            % " ".join(inconsistent))
     excluded = find_excluded_facts(pkg, exclusions)
     if excluded:
         # Refuse before any mutation: filtering would renumber sibling

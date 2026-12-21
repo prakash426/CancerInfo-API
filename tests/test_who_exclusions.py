@@ -113,6 +113,64 @@ def test_clean_import_refuses_twice_without_mutation(isolated_db):
     assert isolated_db.query(ContentRecord).count() == 0
 
 
+def test_bundled_metadata_has_five_distinct_digests():
+    from app.ingestion.who_exclusions import load_exclusions
+    entries = load_exclusions()
+    assert sorted(e["audit"] for e in entries) == ["16", "51", "52", "53", "54"]
+    assert len({e["fingerprint"] for e in entries}) == 5
+    assert all(e["cancer_slug"] and e["category"] for e in entries)
+
+
+def test_stale_slug_cannot_dodge_exclusion(isolated_db):
+    stale = dict(TARGET, cancer_slug="stale-slug")
+    report = validate_package(_package([stale, SIBLING]), {},
+                              exclusions=DIGESTS)
+    assert any("subject" in item.lower() or "Excluded" in item
+               for item in report["errors"])
+    with pytest.raises(ValueError):
+        run_import(isolated_db, _package([stale, SIBLING]), _decisions(),
+                   exclusions=DIGESTS)
+    isolated_db.rollback()
+    assert isolated_db.query(ContentRecord).count() == 0
+
+
+def test_absent_slug_resolves_from_page(isolated_db):
+    absent = dict(TARGET, cancer_slug="")
+    with pytest.raises(ValueError, match="excluded deleted"):
+        run_import(isolated_db, _package([absent, SIBLING]), _decisions(),
+                   exclusions=DIGESTS)
+    isolated_db.rollback()
+    assert isolated_db.query(ContentRecord).count() == 0
+
+
+def test_conflicting_page_mappings_refused(isolated_db):
+    package = _package([SIBLING])
+    clash = dict(package["pages"][0], cancer_slug="other-cancer")
+    package["pages"] = package["pages"] + [clash]
+    report = validate_package(package, {}, exclusions=DIGESTS)
+    assert report["errors"]
+    with pytest.raises(ValueError):
+        run_import(isolated_db, package, _decisions(), exclusions=DIGESTS)
+    isolated_db.rollback()
+    assert isolated_db.query(ContentRecord).count() == 0
+
+
+def test_bundled_exclusions_survive_empty_supplement(isolated_db, monkeypatch):
+    import app.ingestion.who_exclusions as exclusions_module
+    bundled = [{"audit": "T", "cancer_slug": "lung-cancer",
+                "category": "statistics",
+                "fingerprint": next(iter(DIGESTS))}]
+    monkeypatch.setattr(exclusions_module, "load_exclusions",
+                        lambda: bundled)
+    report = validate_package(_package([TARGET, SIBLING]), {}, exclusions=[])
+    assert any("Excluded deleted fact" in item for item in report["errors"])
+    with pytest.raises(ValueError, match="excluded deleted"):
+        run_import(isolated_db, _package([TARGET, SIBLING]), _decisions(),
+                   exclusions=[])
+    isolated_db.rollback()
+    assert isolated_db.query(ContentRecord).count() == 0
+
+
 def test_sibling_and_near_match_still_import(isolated_db):
     package = _package([NEAR, SIBLING])
     manifest = run_import(isolated_db, package, _decisions(),

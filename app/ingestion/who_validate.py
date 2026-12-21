@@ -93,10 +93,11 @@ def _norm_text(text):
 
 def validate_package(pkg, register, live_db_path=None, exclusions=None):
     """Validate a loaded package. Returns a report dict."""
-    from app.ingestion.who_exclusions import find_excluded_facts
+    from app.ingestion.who_exclusions import find_excluded_facts, subject_errors
     errors, warnings = [], []
     pages, sections = pkg["pages"], pkg["sections"]
     facts, coverage = pkg["facts"], pkg["coverage"]
+    errors.extend(subject_errors(pkg))
     for entry in find_excluded_facts(pkg, exclusions):
         errors.append(
             "Excluded deleted fact present (audit %s, %s/%s, fingerprint "
