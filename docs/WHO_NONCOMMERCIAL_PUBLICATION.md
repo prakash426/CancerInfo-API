@@ -2,7 +2,13 @@
 
 The owner reviewed all 48 WHO document entries and instructed the exact noncommercial values on November 3, 2026. A follow-up instruction confirmed that only WHO-owned text is used and third-party components are excluded for the 16 previously pending component reviews. The plans record those owner decisions; they do not claim a new WHO permission or a third-party grant.
 
-## Current applied state
+## December 20, 2026 staging checkpoint (supersedes the historical manifests below)
+
+The 60-record audit identified individual upstream rights and contextual risks that the earlier document-only clearance did not resolve. Staging now holds the 32 audited WHO documents at `REVIEW_REQUIRED`, with the previous permission flags retained. Five inactive, nonpublishable or unavailable WHO originals were removed after a private backup; 13 superseded originals remain inactive, and their independently sourced NCI replacements remain active. Of 42 active WHO originals, four have exact noncommercial assessment receipts, 24 are withheld for IARC, eight for unresolved upstream rights, four for contextual correction, and two for separate quality review. The approved facts remain withheld by the document hold until the reviewed code is deployed and tested. The new record gate does not imply IARC permission or a grant of rights beyond WHO permission 202610792.
+
+See [WHO record rights launch checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md) for the release procedure and evidence. Do not replay the historical document-only plans to reopen WHO publication. Their manifests are historical and do not describe the new gate or staging data. No production update was applied.
+
+## Historical November 3 applied state (not current staging)
 
 All 48 WHO documents are ELIGIBLE, with redistribution and noncommercial redistribution true, commercial redistribution false, and STRUCTURED_EXTRACTION in their approved content-type array. All 48 third-party statuses are now NOT_APPLICABLE. The specified 16 have the note: Owner confirmed that only WHO-owned text is used and third-party components are excluded.
 
@@ -39,4 +45,4 @@ Private production/local backups, before/after snapshots, applied 48-row CSVs an
 
 WHO confirmed for permission 202610792: paid API access does not in itself invalidate the permission, and WHO-derived outputs can be incorporated into third-party applications within the existing licence. No independent WHO sublicensing rights are granted. Standalone WHO redistribution and unrestricted extraction remain prohibited.
 
-This clarification changes no document decision, record, approval flag or API restriction recorded above. The 48 noncommercial document approvals, the 60-record noncommercial WHO manifest and the commercial/default exclusion all stand. No further WHO contact is planned at this stage. Consumer-facing terms must present paid access as service access only, with downstream WHO use bound by the existing licence conditions; see [Hosted API access and usage](ACCESS_AND_USAGE.md).
+This clarification did not itself change any document decision, record, approval flag or API restriction. The historical 60-record noncommercial manifest has since been superseded for staging by the December 20 audit and record-specific decision gate. Commercial/default WHO exclusion remains mandatory. No further WHO contact is planned at this stage. Consumer-facing terms must present paid access as service access only, with downstream WHO use bound by the existing licence conditions; see [Hosted API access and usage](ACCESS_AND_USAGE.md).
