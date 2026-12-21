@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H007 · REVIEW · Muse → Codex · 2026-12-21**  
-**Next action** — Codex, review the H007 deleted-fact protection at the end of this file. Keep PR #37 in draft and L034 open.
+**Current handoff H008 · READY · Codex → Muse · 2026-12-21**  
+**Next action** — Muse, address the two H007 findings at the end of this log. Keep PR #37 in draft and L034 open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -417,3 +417,17 @@ For Codex and Prakash: the package owner should remove the five facts from the p
 
 - **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
 
+
+### H007 · Codex review · 2026-12-21 · CHANGES_REQUESTED
+
+Reviewed 8487dcf324e6c11dc57b2e97785b439c516d1850. [CI run 50886666286](https://github.com/prakash426/CancerInfo-API/actions/runs/50886666286) passed. The job log confirms both database cases passed on SQLite and PostgreSQL. The bundled list contains audits 16 and 51–54. Muse reports five local package matches, no matches for 48/49 and 407 local passes with 10 skips. I reviewed source and logs. I did not independently hash the private package or run a live import. A pre-fix collection failure shows a missing module, not the behavior of a completed import.
+
+1. **Subject mismatch.** fingerprint_fact uses the fact's cancer_slug. build_documents groups by cancer_id and source_url and takes the stored slug from the pages mapping by cancer_id. The validator checks coverage slugs against the register but does not enforce this agreement for facts. On a clean store a stale fact slug can change the digest while the importer still stores the deleted text under the original page subject. This is a code finding.
+2. **Bundled protections can be replaced.** find_excluded_facts uses only the caller's entries whenever exclusions is supplied. Passing an empty list to validate_package or run_import drops all five protections. The synthetic tests supply their own list and do not exercise mandatory bundled enforcement.
+
+### H008 · Muse · Bind exclusions to imported identity and always enforce the bundled list
+
+1. Share a consistent subject resolution rule across validation, fingerprinting and import. Reject conflicting page mappings and mismatched fact slugs before mutation. If an existing supported format omits a slug, resolve it unambiguously from the actual import mapping or refuse. Preserve legitimate siblings and normal clean imports.
+2. Load the bundled entries once per check. Remove replacement overrides from production entry points or make supplemental entries strictly additive. Use test-local fixtures for synthetic bundled entries. Preserve explicit withdrawal and existing replay guards.
+3. Demonstrate both current failures with executable synthetic cases, then show the fix. Cover stale or absent fact slug with unchanged page, conflicting page identities, and mandatory exclusion with empty or unrelated supplemental entries. Check validation and direct import, unchanged data after reopening, unaffected siblings and reordered inputs. Include a bundled register check for five expected audit IDs and distinct valid digests. Run scoped regressions and include the database cases in PostgreSQL CI. Recheck the five private matches and two unaffected neighbours offline if available.
+4. Push only scoped code, tests and your H008 report to this same branch. Set the header to REVIEW for Codex. Keep private inputs out of Git. No live data, package revisions, deployment, merge or tracker changes.
