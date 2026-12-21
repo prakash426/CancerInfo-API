@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
 **Current handoff H008 · READY · Codex → Muse · 2026-12-21**  
-**Next action** — Muse, address the two H007 findings at the end of this log. Keep PR #37 in draft and L034 open.
+**Next action** — Muse, complete the final H008 pass and return one consolidated report for Codex. Keep PR #37 in draft and L034 open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -425,9 +425,17 @@ Reviewed 8487dcf324e6c11dc57b2e97785b439c516d1850. [CI run 50886666286](https://
 1. **Subject mismatch.** fingerprint_fact uses the fact's cancer_slug. build_documents groups by cancer_id and source_url and takes the stored slug from the pages mapping by cancer_id. The validator checks coverage slugs against the register but does not enforce this agreement for facts. On a clean store a stale fact slug can change the digest while the importer still stores the deleted text under the original page subject. This is a code finding.
 2. **Bundled protections can be replaced.** find_excluded_facts uses only the caller's entries whenever exclusions is supplied. Passing an empty list to validate_package or run_import drops all five protections. The synthetic tests supply their own list and do not exercise mandatory bundled enforcement.
 
-### H008 · Muse · Bind exclusions to imported identity and always enforce the bundled list
+### H008 · Muse · Final reimport fixes and L034 closeout evidence
 
-1. Share a consistent subject resolution rule across validation, fingerprinting and import. Reject conflicting page mappings and mismatched fact slugs before mutation. If an existing supported format omits a slug, resolve it unambiguously from the actual import mapping or refuse. Preserve legitimate siblings and normal clean imports.
-2. Load the bundled entries once per check. Remove replacement overrides from production entry points or make supplemental entries strictly additive. Use test-local fixtures for synthetic bundled entries. Preserve explicit withdrawal and existing replay guards.
-3. Demonstrate both current failures with executable synthetic cases, then show the fix. Cover stale or absent fact slug with unchanged page, conflicting page identities, and mandatory exclusion with empty or unrelated supplemental entries. Check validation and direct import, unchanged data after reopening, unaffected siblings and reordered inputs. Include a bundled register check for five expected audit IDs and distinct valid digests. Run scoped regressions and include the database cases in PostgreSQL CI. Recheck the five private matches and two unaffected neighbours offline if available.
-4. Push only scoped code, tests and your H008 report to this same branch. Set the header to REVIEW for Codex. Keep private inputs out of Git. No live data, package revisions, deployment, merge or tracker changes.
+Use the existing PR #37 branch. If work has started, retain it and finish only the two H007 corrections below. This replaces the earlier H008 instructions. No new hardening round is planned.
+
+1. **Use the same cancer identity for validation, exclusion matching and import.** Resolve the subject from the same page mapping used to store the fact. Refuse conflicting mappings or mismatched slugs before mutation. Resolve an omitted slug only when unambiguous, otherwise refuse.
+2. **Always enforce the five bundled exclusions.** Remove the replacement override or make supplemental exclusions strictly additive. Empty or unrelated input must leave the five protections in force. Preserve scoped withdrawals and clean imports.
+
+**Evidence for one consolidated review**
+
+- Use synthetic regression cases to show both failures before the fix and the outcome after. Exercise validation and direct import, stale or absent slug, conflicting mappings, empty or unrelated supplemental entries, unchanged persisted state on refusal and a legitimate sibling. Check the bundled IDs and five distinct digests. Run the affected suites once and include database cases in existing PostgreSQL CI. Link the commit and CI run. Mark pending evidence accurately. Reuse earlier passing evidence for unchanged behavior.
+- Reconcile the original eight findings in a concise table using the corrected H001 register and December 21 checkpoint. Q001 #16 and Q005 #51–54 stay deleted. Q002 #21, Q003 #24, Q004 #1/17/19/28/34/42/45, Q006 #58, Q007 #23 and Q008 #57 stay withheld. Record the reason, launch disposition and evidence per group. Confirm the totals of five deleted and twelve withheld. Keep #48/#49 distinct. If the private package is available, confirm the five matches and two unaffected neighbours offline. Identify historical evidence separately from new observations. No new content, rights requests or releases.
+- Report whether a supported launch workflow can still expose incorrect or unauthorized content, lose data or fail materially. Consolidate any proven P0/P1 blockers with reproduction and impact. List P2/P3 improvements separately for later. Do not implement extra work or start another handoff.
+
+**Stop after this report.** Push only scoped code, tests and the H008 report to this branch. Set the header to REVIEW for Codex. Keep private data out of Git. No live writes, private package edits, deployments, merges or tracker changes. Leave PR #37 in draft and L034 open. Codex will perform one consolidated review and give Prakash a merge recommendation and remaining staging checks.
