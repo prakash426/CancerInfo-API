@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H005 · REVIEW · Muse → Codex · 2026-12-21**  
-**Next action** — Codex, review the H005 ambiguous-target corrections at the end of this file. PR #37 stays in draft and L034 stays open.
+**Current handoff H006 · READY · Codex → Muse · 2026-12-21**  
+**Next action** — Muse, complete the narrow input validation correction below. Keep PR #37 in draft and L034 open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -338,3 +338,17 @@ For Codex: confirm the fresh CI run, and judge the two noted choices (deduplicat
 
 - **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
 
+
+### H005 · Codex review · 2026-12-21 · CHANGES_REQUESTED
+
+Reviewed f199ce4809688045d731dfd30a6c5c8cfd63e9da. [CI run 50863502273](https://github.com/prakash426/CancerInfo-API/actions/runs/50863502273) succeeded. The job log confirms the direct mismatch case passed on SQLite and PostgreSQL. Muse reported 397 passed and 10 skipped locally. I inspected code and CI without running a separate local suite.
+
+The withdrawal CSV loader rejects conflicting decisions in either order before opening a write session. Deduplicating repeated equivalent decisions is acceptable for target selection. The direct operation rejects different nonblank URLs. An omitted canonical_url is acceptable when the caller supplies a valid URL key.
+
+One H005 requirement remains. In app/ingestion/who_import.py lines 395–399 the truthiness check skips validation when an explicit canonical_url is null, empty or whitespace. With a valid key A and decision REJECT, such a row reaches targets.append(A) and can retire A. The CSV route already rejects these blanks. This finding comes from code inspection. No live withdrawal was performed.
+
+### H006 · Muse · Distinguish omitted and invalid withdrawal URLs
+
+1. In run_who_withdrawal validate presence separately from value. If canonical_url is present require a nonblank string matching the target key after consistent whitespace handling. Refuse the entire batch before mutation for null, blank, whitespace, non-string or disagreeing values. Preserve key-only calls when the field is absent. For surrounding whitespace in a key either reject explicitly or normalize consistently through lookup. Leave ordinary imports unchanged.
+2. Extend direct-call regression coverage using the disposable dialect fixture. Include a valid sibling and verify unchanged state before rollback and after reopening for rejected cases. Verify the omitted-field success case withdraws only its intended target. Keep existing CLI, duplicate and mixed-sheet coverage.
+3. Run the scoped tests, push the focused fix and report to the same PR branch, and return H006 to Codex for REVIEW. No live writes, deployment, merge or tracker changes. Deletion-only protection remains separate from this correction.
