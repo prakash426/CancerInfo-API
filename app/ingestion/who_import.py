@@ -13,6 +13,7 @@ import re
 from datetime import datetime
 
 from app.core.constants import PublicationStatus, ThirdPartyPermissionStatus
+from app.core.who_record_rights import WHO_APPROVED, WHO_REVIEW_MODE
 from app.ingestion.history import invalidate_consensus, lock_source, next_version_number
 from app.ingestion.refresh import refresh_document
 from app.ingestion.who_validate import load_package
@@ -271,7 +272,72 @@ def _withdraw_document(db, doc, reason):
     return retired
 
 
-def run_import(db, pkg, decisions, parser_version="who-handoff-v1"):
+def _reconciled_markers(db, source, incoming_urls):
+    """Independent signs that WHO rows were reconciled after a raw import.
+
+    A raw import only writes the package provenance values and never sets
+    ELIGIBLE, so an exact approval, a withheld_* decision, a structured-fact
+    receipt, or a restored incoming document proves later human decisions
+    that a stale replay would overwrite. No single receipt is the only
+    signal, and no database ID or file position is consulted.
+    """
+    markers = []
+    statuses = {
+        row[0] for row in db.query(WhoFactProvenance.rights_review_status)
+        .join(ContentSource,
+              ContentSource.content_record_id == WhoFactProvenance.content_record_id)
+        .filter(ContentSource.source_id == SOURCE_ID,
+                WhoFactProvenance.rights_review_status.isnot(None))
+        .distinct()
+    }
+    reconciled = sorted(s for s in statuses
+                          if s == WHO_APPROVED or s.startswith("withheld_"))
+    if reconciled:
+        markers.append("reconciled provenance statuses (%s)"
+                       % ", ".join(reconciled))
+    receipt_docs = 0
+    for doc in db.query(SourceDocument).filter(
+            SourceDocument.source_id == source.id,
+            SourceDocument.publication_record_reviews.isnot(None)):
+        reviews = doc.publication_record_reviews
+        if isinstance(reviews, dict) and any(
+                isinstance(review, dict)
+                and review.get("mode") == WHO_REVIEW_MODE
+                for review in reviews.values()):
+            receipt_docs += 1
+    if receipt_docs:
+        markers.append("%d document(s) carrying %s receipts"
+                       % (receipt_docs, WHO_REVIEW_MODE))
+    if incoming_urls:
+        eligible = db.query(SourceDocument).filter(
+            SourceDocument.source_id == source.id,
+            SourceDocument.original_url.in_(incoming_urls),
+            SourceDocument.publication_status == PublicationStatus.ELIGIBLE.value,
+        ).count()
+        if eligible:
+            markers.append("%d incoming document(s) already ELIGIBLE" % eligible)
+    return markers
+
+
+def _assert_replay_safe(db, source, incoming_urls):
+    markers = _reconciled_markers(db, source, incoming_urls)
+    if not markers:
+        return
+    raise ValueError(
+        "Refusing WHO reimport: this dataset already carries %s. A raw "
+        "package replay would resurrect deleted records, reactivate "
+        "inactive records and reset approvals, withheld decisions and "
+        "document status without an error. No changes were made. Import "
+        "into an empty store, or reapply the reconciliation after the "
+        "import. To proceed anyway, rerun with "
+        "allow_reconciled_replay=True (CLI: --allow-reconciled-replay) "
+        "only with a verified backup and a plan to reapply every "
+        "decision before serving traffic."
+        % "; ".join(markers))
+
+
+def run_import(db, pkg, decisions, parser_version="who-handoff-v1",
+               allow_reconciled_replay=False):
     """Execute the load inside the caller transaction. Returns a manifest."""
     documents, provenance, metadata_pairs, skipped, warnings = \
         build_documents(pkg, decisions)
@@ -281,6 +347,11 @@ def run_import(db, pkg, decisions, parser_version="who-handoff-v1"):
     page_by_pair = {(r["cancer_id"], r["canonical_url"]): r
                     for r in pkg["pages"]}
     source = lock_source(db, SOURCE_ID)
+    if not allow_reconciled_replay:
+        incoming_urls = ({doc.original_url for doc in documents}
+                         | {url for _cid, url in metadata_pairs}
+                         | {url for _cid, url, _reason in skipped})
+        _assert_replay_safe(db, source, incoming_urls)
 
     manifest = {"documents": 0, "created": 0, "updated": 0, "retired": 0,
                 "provenance_rows": 0, "metadata_docs": 0,

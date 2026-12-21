@@ -25,6 +25,10 @@ def main():
     parser.add_argument("--decisions", default="who_rights_decisions.csv")
     parser.add_argument("--manifest-out", default="who_load_manifest.json")
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--allow-reconciled-replay", action="store_true",
+                        help="Proceed against an already reconciled WHO "
+                             "dataset; requires a verified backup and a plan "
+                             "to reapply every reconciliation decision.")
     args = parser.parse_args()
 
     pkg = load_package(args.package_dir)
@@ -32,7 +36,9 @@ def main():
     engine = create_engine(args.database_url)
     session = sessionmaker(bind=engine)()
     try:
-        manifest = run_import(session, pkg, decisions)
+        manifest = run_import(
+            session, pkg, decisions,
+            allow_reconciled_replay=args.allow_reconciled_replay)
         if args.apply:
             session.commit()
             manifest["committed"] = True
