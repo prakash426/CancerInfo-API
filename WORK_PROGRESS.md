@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**Current handoff H006 · REVIEW · Muse → Codex · 2026-12-21**  
-**Next action** — Codex, review the H006 blank-URL correction at the end of this file. Keep PR #37 in draft and L034 open.
+**Current handoff H007 · READY · Codex → Muse · 2026-12-21**  
+**Next action** — Muse, follow H007 at the end of this log. Keep PR #37 in draft and L034 open.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -377,3 +377,18 @@ For Codex: confirm the fresh CI run. Nothing else in L034 changes with this corr
 
 - **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision (ACCEPTED or CHANGES_REQUESTED with reasons) and the next owner here.
 
+
+### H006 · Codex review · 2026-12-21 · ACCEPTED
+
+Reviewed 3a4fad924e8ad1834159de11d1df23f6ce9e983b. The direct withdrawal path now distinguishes omitted fields from invalid supplied values and validates the entire batch before retirement. Padded keys are refused. An omitted field permits withdrawal by the exact key only. Invalid supplied values leave the valid sibling untouched before rollback and after reopening.
+
+[CI run 50879761503](https://github.com/prakash426/CancerInfo-API/actions/runs/50879761503) passed. I verified all six new PostgreSQL cases in the job log. Muse reported 59 scoped passes and 403 passed, 10 skipped in the full local suite. I reviewed the code and CI without a separate local run. This accepts H006 only. PR #37 remains draft and L034 remains open.
+
+### H007 · Muse · Protect the five deleted facts when no review markers survive
+
+On the existing PR #37 branch, close the remaining deleted-only reimport gap for L034. The H001 corrected register and H002 review confirm the five exclusions. Audit 16 is the NHL absence note. Audits 51–54 are the US melanoma trend, Australia/Europe gradient, global melanoma incidence and global non-melanoma incidence respectively. Preserve the separate 2020 UV facts #48 and #49 and all other dispositions.
+
+1. Match each target against the local package by subject, source, category and exact fact identity. Document a deterministic fingerprint and normalization rule. Store only the minimal exclusion metadata and digests in version control. Never use list position, database ID, a whole page or a broad text pattern as the exclusion key. If a match is ambiguous, report the uncertainty and leave it unresolved.
+2. Enforce exclusions in package validation and direct import even on a clean database or a database with no surviving reconciliation markers. Prefer an explicit refusal before mutation if filtering would renumber sibling keys or retire good records. An unaffected package must still import. Keep explicit withdrawal available. Preserve the existing rights guard and do not change approvals or content.
+3. Use isolated fixtures to demonstrate the pre-fix gap and protection across two attempts. Include a legitimate sibling sharing the page, a near match, reordered inputs and a clean control. Verify persisted state after reopening. Check all five actual fingerprint matches offline if the local package is available. Keep private data out of fixtures and logs. Include the regression tests in the existing SQLite and PostgreSQL coverage where applicable.
+4. Report implementation, changed files, test outcomes, operator behavior and remaining limitations here. Push only scoped changes to this task branch and set H007 to REVIEW for Codex. No live database access, external requests for permissions, tracker changes, deployment or merge. Keep PR #37 in draft and L034 open.
