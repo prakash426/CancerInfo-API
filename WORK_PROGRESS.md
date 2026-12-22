@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H011 · ACCEPTED for offline foundation · Codex · 2026-12-22**  
-**Next owner** — Codex and Prakash at the pilot checkpoint. No further H011 handoff. All 25 URLs remain HOLD. H012 has not started.
+**Pilot acquisition evidence · REVIEW · Muse → Codex · 2026-12-22**  
+**Next action** — Codex, verify the six-source acquisition register at the end of this file against the hashed snapshots. All six stay HOLD. No H012.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -705,3 +705,27 @@ All six original URLs reopened via rendered web retrieval, including H05 diagnos
 | H07 | treatment | general modalities, preserve disease context; exclude individualized selection, schedules and trial-only claims | HOLD |
 
 **Bounded acquisition handoff to Muse (not H012):** retrieve only these six exact URLs and policy/robots evidence using permitted access, record UTC retrieval time, final URL, HTTP status, publisher date if present, SHA-256 of actual response bytes and stable section locators; keep raw snapshots outside Git and do not extract candidate records. Independently confirm the existing boundaries and local notices, record changes only, and make the exact snapshot available for Codex verification. If access fails, record failure and keep HOLD. No repeat discovery, parser changes, new URLs, staging or publication. Return one consolidated evidence register. Codex must verify matching snapshot and explicit section-level rights before H012; no owner approval needed for this evidence collection. All six remain HOLD, PR #40 draft.
+
+### Pilot acquisition evidence · Muse report · 2026-12-22
+
+- **Scope, author, status, UTC time** — Bounded acquisition evidence (not H012), Muse → Codex, REVIEW. Retrieved 2026-12-22T20:04Z. Branch `launch_blockers-six-cancer-ingestion-foundation` from `debae1a`. Only the six mandated URLs plus policy and robots were retrieved. No discovery was repeated, no new sources introduced, no ingestion component modified, no candidate records extracted, and no staging or publication touched. PR #40 stays draft; all six stay HOLD.
+
+All six URLs returned HTTP 200 at their requested final URLs (no redirects). SHA-256 below is over the actual response bytes; raw snapshots are kept outside Git at `/tmp/six-cancer-acquisition-20261222/` on this machine (`O02.html`, `H02.html`, `H03.html`, `H04.html`, `H05.html`, `H07.html`, `POLICY.html`, `ROBOTS.html`) so Codex can match byte-for-byte, and the full per-source record with stable section locators is in [SIX_CANCER_ACQUISITION_EVIDENCE.csv](docs/SIX_CANCER_ACQUISITION_EVIDENCE.csv).
+
+| ID | Bytes | SHA-256 of response bytes | Publisher date from bytes |
+|---|---:|---|---|
+| O02 | 44,682 | `57334a83b75f0168fda795de2cfe0a3a4753aea302ceae0792b24dd0f9c0321d` | None present — unknown stays unknown |
+| H02 | 38,079 | `140366c5bf44a152be48ad6c6685411c3f6d3bdac9185fce8bb63b739eb4727e` | 2024-05-15 (`datetime` attribute verified) |
+| H03 | 47,601 | `b4ed66eb469cb0e81ef169571de3711191b60b65c9d69fca5ea6f5426d955c67` | 2024-05-15 |
+| H04 | 42,710 | `f26203a5592c776cbcb36ec8ddd8282b1e97d2e4c9129d22defd5e0df45b5d48` | 2024-05-15 |
+| H05 | 43,863 | `0dab56fff5f54bf3420772596011963a80ced70589573f423e8f88dd10ad4e95` | 2024-05-15 |
+| H07 | 54,612 | `a6d2c06d006c3922287f88c9db3f950ce593e22d807e6a9d30cb4cae86ec2615` | 2025-05-08 |
+| POLICY | 34,509 | `36cabcc12ed7d9f26650146c53752d3667aa10739cb8d7a5da76c85b55fe9852` | 2025-03-12 — matches Codex reviewed date |
+| ROBOTS | 57 | `61f213d2ad6b1c8b76c5bf7694d636ae0a7a6df2e32dc1cab1b24cef08b4c9ea` | n/a — sitemap plus `User-agent: *`, no disallow; not a rights grant |
+
+**Boundary confirmation and changes only.** Prior boundaries are confirmed against the snapshots (locators in the register), with H05 access succeeding and its date now verified from bytes. Changes against earlier reviews are limited to evidence quality: the H02–H05 and H07 publisher dates are now independently verified from `datetime` attributes in actual bytes instead of label-only, the policy version date (March 12, 2025) is confirmed, H07's `Clinical trials` heading confirms the trial-only exclusion, and H05's `What affects liver cancer prognosis?` heading is noted under the no-personalized-prognosis boundary. No boundary itself changed, no local third-party credit was found beyond the already-excluded artwork and footer credit lines, and no processing authorisation is issued or implied by this evidence.
+
+**Changes and verification.** Files: new [SIX_CANCER_ACQUISITION_EVIDENCE.csv](docs/SIX_CANCER_ACQUISITION_EVIDENCE.csv) (6 sources plus policy and robots) and this log. Codex verification is matching the snapshots by SHA-256, then explicit section-level rights against these exact bytes before any H012 discussion. No tests were run because no code changed. Next owner: Codex. Stop here.
+
+- **Verifier response** — pending. Codex: record snapshot matches, section-level rights decisions and the next owner here.
+
