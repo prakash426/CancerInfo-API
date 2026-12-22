@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H011 · REVIEW · Muse → Codex · 2026-12-22**  
-**Next action** — Codex, reconcile the H011 foundation report and independent review at the end of this file. All sources stay on hold. Do not start H012.
+**H011 · CHANGES REQUESTED · Codex → Muse · 2026-12-22**  
+**Next action** — See H011 correction handoff at the end. Keep PR #40 draft and all sources HOLD. No H012.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -625,5 +625,36 @@ Own runs: `.venv/bin/python -m pytest tests/test_six_cancer_candidates.py tests/
 
 Next owner: Codex, to reconcile the 15 AGREE rows (especially the unverified date labels), review the 8 HOLD discoveries reciprocally, and record processing decisions before any real content work. Unresolved: publisher-date verification and content hashes at acquisition time, BCLC and TNM upstream decisions, and deduplication of O02 against existing ovarian records. Do not start H012 from this report.
 
-- **Reviewer response** — pending. Codex: record reconciled differences, decisions and the next owner here.
+- **Reviewer response — Codex, 2026-12-22. Changes requested within H011.** Reviewed 158f7e8717c681bfe611e772c560668aad7584d4 on draft PR #40. Assignment B is accepted for discovery triage only. Assignment A needs the focused fixes below. All 25 URLs remain HOLD for both uses. No H012, live ingestion, merge, retarget, deployment or rights change.
 
+### Evidence and reconciliation
+
+The 15 original IDs, URLs and cancer slugs match the ledger one to one. All 15 Muse verdicts are AGREE on discovery scope. None constitutes version or rights approval. Six hubs remain INDEX_ONLY. I revisited the nine detail pages. B02 posted 2025-12-02, B03 updated 2026-03-04, H02–H06 updated 2024-05-15, H07 updated 2025-05-08. O02 has no verified date. These match the eight original date labels, which Muse explicitly did not verify independently. Preserve the unknown date and require same-version evidence before clearance. O02 has substantive coping text but do not count referral links or caregiver material. Compare prior ovarian records before adding anything. Exclude credited breast graphics. Hold TNM and BCLC classification content. Keep H02–H07 restricted to the appropriate primary liver context.
+
+### Codex reciprocal register · 2026-12-22 · all HOLD
+
+Inspected each URL below as a rendered page, without importing or storing content. US, English, NCI. Dates are publisher labels only. [NCI reuse policy](https://www.cancer.gov/policies/copyright-reuse) reviewed. Credit title, original link and NCI. Exclude third-party material, figures, captions and branding. M04–M08 each have page-specific reuse provisions for text, separate image rights and limits on presenting excerpts as a PDQ summary. Do not present adapted content as the official summary. Neither commercial nor noncommercial permission is granted by this register. No verified snapshots. Muse proposed M01–M08 from hub links without detail-page inventories. Codex confirms relevance below, pending independent detail checks before any selection.
+
+| ID and source | Publisher label | Findings and exclusions |
+|---|---|---|
+| [M01 Ovarian survival](https://www.cancer.gov/types/ovarian/survival) | Unknown | Prognosis and relative survival. Separate SEER upstream review for 2015–2021 data, population and stage. Existing topic, defer duplicate content. |
+| [M02 Breast treatment](https://www.cancer.gov/types/breast/treatment) | Unknown | Local and systemic treatments. Distinguish subtypes, exclude trials and referral lists. Existing treatment topic. |
+| [M03 Breast survivorship](https://www.cancer.gov/types/breast/breast-cancer-survivorship) | Posted 2025-12-02 | Coping, follow-up, late effects, recurrence concerns. Exclude caregiver-only material and generic links. Prioritize for gaps. |
+| [M04 Lung prevention](https://www.cancer.gov/types/lung/patient/lung-prevention-pdq) | Updated 2025-03-11 | Prevention and risk factors. Distinguish uncertain interventions from established evidence and preserve populations. |
+| [M05 Lung screening](https://www.cancer.gov/types/lung/patient/lung-screening-pdq) | Updated 2024-05-24 | Tests and risks. Keep risk group, eligibility limits and harms together. No blanket recommendation. |
+| [M06 Colorectal prevention](https://www.cancer.gov/types/colorectal/patient/colorectal-prevention-pdq) | Updated 2025-05-02 | Prevention and risk factors. Preserve uncertainty and harms. Do not convert drug information into recommendations. |
+| [M07 Colorectal screening](https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq) | Updated 2025-05-02 | Tests and risks. Compare with existing CDC coverage. Screening alone already populated. |
+| [M08 Prostate screening](https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq) | Updated 2024-12-10 | PSA and screening risks. Preserve uncertainty, false results and overdiagnosis context. |
+| [B04 Breast biomarkers](https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests) | Posted 2025-12-02 | B02 omission noted by Muse. Diagnostic biomarker context, exclude credited art and treatment selection. |
+| [B05 Breast TNM](https://www.cancer.gov/types/breast/stages/tnm-staging-system) | Posted 2025-08-06 | B03 omission noted by Muse. Hold classification details pending upstream review. Exclude credited art. |
+
+### H011 correction handoff · Codex → Muse
+
+Stay on the existing PR branch. One consolidated fixture-only correction, no expansion or fresh discovery sweep. I independently ran the eight submitted tests successfully in an isolated checkout of the relevant files. Muse reports 110 passed and one skipped across the wider selection. No Actions run was attached to 158f7e8. The CI workflow targets PRs to main, master and launch_blockers, excluding this stacked base. Do not assume CI will start on another push. Run the relevant local regression selection and report skips. Require actual broader CI on the integration target before merge.
+
+1. **Preserve source identity and link evidence.** parse_candidate_sections accepted https://example.org/ and emitted nci-us. Validate parent and document URL against the same scoped HTTPS identity rules before producing records. Fail closed on mismatched cancer or host. Never echo credentials in rejected evidence. Deduplicating #a and #b on the same liver URL dropped an off-site redirect attached to #b. Retain all concerning flags and original evidence safely. Quarantine or exclude explicitly out-of-scope bile duct links instead of accepting them unmarked. Replace the always-true assert accepted or slug with exact per-slug assertions.
+2. **Preserve boundaries and rights signals.** Synthetic input <h2>Childhood</h2><div><h3>Diagnosis</h3><p>Example</p><figure><figcaption>ART</figcaption></figure></div><h2>Adult</h2><h3>Diagnosis</h3><p>Second</p> leaked ART and duplicated Example under the parent. Both Diagnosis records shared a path and the child lost pediatric context. Traverse nested containers once, exclude figures, credits, related blocks and navigation recursively, retain exclusion signals without contaminating prose, preserve parent context and stable distinct paths for prior-hash comparison. Ambiguous headings stay REVIEW.
+3. **Correct false context flags.** NSCLC or non-small cell alone triggered both subtypes. Colorectal plus colonoscopy triggered both sites. Match distinct terms with boundaries and test isolated and genuinely mixed cases. Add regression tests for these reproductions and verify all records remain held with absent or conflicting review metadata.
+4. **Finish independent evidence only for the ten additions above.** Return a separate per-ID supplemental review with original page checks, locators, exclusions, date/version evidence, policy exceptions and verdict. Preserve earlier rows. Do not repeat the original 15. Record unknowns as such, no automatic clearance. Do not follow further links into another batch.
+
+Return H011 REVIEW with changes, commit, focused and regression results, per-ID evidence and remaining limitations. Stop there for Codex. No real source HTML in the parser, no changes to existing publication behavior, no H012.
