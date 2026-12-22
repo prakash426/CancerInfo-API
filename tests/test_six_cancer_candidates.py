@@ -41,15 +41,94 @@ DETAIL = """
 """
 
 
+SEGMENTS = {"ovarian-cancer": "ovarian", "breast-cancer": "breast",
+            "colorectal-cancer": "colorectal", "lung-cancer": "lung",
+            "prostate-cancer": "prostate", "liver-cancer": "liver"}
+
+
 def test_all_six_slugs_accepted_and_legacy_scope_rejected():
-    for slug in TARGET_SLUGS:
-        accepted, _ = discover_candidate_links(
-            "https://www.cancer.gov/types/%s" % slug.split("-")[0],
-            slug, '<a href="/types/%s/x">X</a>' % slug.split("-")[0])
-        assert accepted or slug  # segment map exercised below per slug
+    for slug, segment in SEGMENTS.items():
+        accepted, rejected = discover_candidate_links(
+            "https://www.cancer.gov/types/%s" % segment, slug,
+            '<a href="/types/%s/detail">Detail</a>' % segment)
+        assert [item["url"] for item in accepted] == [
+            "https://www.cancer.gov/types/%s/detail" % segment]
+        assert rejected == []
+    assert set(SEGMENTS) == set(TARGET_SLUGS)
     with pytest.raises(ValueError):
         discover_candidate_links("https://www.cancer.gov/types/pancreatic",
                                  "pancreatic-cancer", "<a href='/x'>x</a>")
+
+
+def test_document_identity_fails_closed():
+    with pytest.raises(ValueError, match="scoped identity"):
+        parse_candidate_sections("https://example.org/types/liver/x",
+                                 "liver-cancer", DETAIL)
+    with pytest.raises(ValueError, match="scoped identity"):
+        parse_candidate_sections(
+            "https://www.cancer.gov/types/breast/x", "liver-cancer", DETAIL)
+    with pytest.raises(ValueError, match="scoped identity"):
+        discover_candidate_links("https://example.org/types/liver",
+                                 "liver-cancer", HUB)
+
+
+def test_redirect_flags_survive_dedupe_and_credentials_never_echo():
+    html = ('<a href="/types/liver/what-is-liver-cancer#a">A</a>'
+            '<a href="/types/liver/what-is-liver-cancer#b">B</a>'
+            '<a href="https://user:pass@www.cancer.gov/types/liver/x">C</a>')
+    accepted, rejected = discover_candidate_links(
+        "https://www.cancer.gov/types/liver", "liver-cancer", html,
+        redirect_targets={
+            "/types/liver/what-is-liver-cancer#b": "https://example.org/x"})
+    assert "scope-change-on-redirect" in accepted[0]["flags"]
+    assert accepted[0]["fragments"] == ["a", "b"]
+    assert "user:pass" not in str(rejected) + str(accepted)
+
+
+def test_bile_duct_links_quarantined_not_unmarked():
+    accepted, _ = discover_candidate_links(
+        "https://www.cancer.gov/types/liver", "liver-cancer", HUB)
+    bile = [i for i in accepted if "bile-duct" in i["url"]]
+    assert bile[0]["quarantine"] == "biliary-out-of-scope"
+
+
+def test_nested_boundaries_keep_parent_context_and_exclude_art():
+    html = ("<main><h1>T</h1><h2>Childhood</h2><div>"
+            "<h3>Diagnosis</h3><p>Example</p>"
+            "<figure><figcaption>ART</figcaption></figure></div>"
+            "<h2>Adult</h2><h3>Diagnosis</h3><p>Second</p></main>")
+    records = parse_candidate_sections(
+        "https://www.cancer.gov/types/liver/x", "liver-cancer", html)
+    by_path = {r["section_path"]: r for r in records}
+    assert by_path["Childhood > Diagnosis"]["text"] == "Example"
+    assert by_path["Adult > Diagnosis"]["text"] == "Second"
+    assert all("ART" not in r["text"] for r in records)
+    assert "figure-or-caption-excluded" in \
+        by_path["Childhood > Diagnosis"]["exclusion_reasons"]
+
+
+def test_subtype_and_site_flags_use_term_boundaries():
+    def flags_for(slug, url, heading, body):
+        html = "<main><h1>T</h1><h2>%s</h2><p>%s</p></main>" % (heading, body)
+        (record,) = parse_candidate_sections(url, slug, html)
+        return record["flags"]
+    nsclc = flags_for("lung-cancer", "https://www.cancer.gov/types/lung/x",
+                      "Non-small cell lung cancer", "NSCLC care")
+    assert "subtype:nsclc" in nsclc and "subtype:sclc" not in nsclc
+    sclc = flags_for("lung-cancer", "https://www.cancer.gov/types/lung/x",
+                     "Small cell lung cancer", "SCLC care")
+    assert "subtype:sclc" in sclc and "subtype:nsclc" not in sclc
+    mixed = flags_for("lung-cancer", "https://www.cancer.gov/types/lung/x",
+                      "Lung types", "NSCLC and SCLC differ")
+    assert "subtype:nsclc" in mixed and "subtype:sclc" in mixed
+    scope = flags_for("colorectal-cancer",
+                      "https://www.cancer.gov/types/colorectal/x",
+                      "Screening", "Colonoscopy finds polyps")
+    assert "site:colon" not in scope and "site:rectal" not in scope
+    both = flags_for("colorectal-cancer",
+                     "https://www.cancer.gov/types/colorectal/x",
+                     "Sites", "Colon and rectal cancers differ")
+    assert "site:colon" in both and "site:rectal" in both
 
 
 def test_link_rules_dedupe_fragments_and_scope():
@@ -79,7 +158,8 @@ def test_sections_exclude_boilerplate_and_flag_unknown():
         "liver-cancer", DETAIL, {"updated_at": None})
     by_path = {r["section_path"]: r for r in records}
     assert by_path["What is liver cancer"]["category"] == "overview"
-    assert "Weight loss" in by_path["Signs and symptoms"]["text"]
+    assert "Weight loss" in \
+        by_path["What is liver cancer > Signs and symptoms"]["text"]
     unknown = by_path["Untitled miscellaneous notes"]
     assert unknown["category"] is None
     assert unknown["review_state"] == "REVIEW"

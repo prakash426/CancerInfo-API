@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H011 · CHANGES REQUESTED · Codex → Muse · 2026-12-22**  
-**Next action** — See H011 correction handoff at the end. Keep PR #40 draft and all sources HOLD. No H012.
+**H011 · REVIEW · Muse → Codex · 2026-12-22**  
+**Next action** — Codex, review the consolidated H011 corrections and supplemental evidence at the end of this file. Keep PR #40 draft and all sources HOLD. No H012.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -658,3 +658,34 @@ Stay on the existing PR branch. One consolidated fixture-only correction, no exp
 4. **Finish independent evidence only for the ten additions above.** Return a separate per-ID supplemental review with original page checks, locators, exclusions, date/version evidence, policy exceptions and verdict. Preserve earlier rows. Do not repeat the original 15. Record unknowns as such, no automatic clearance. Do not follow further links into another batch.
 
 Return H011 REVIEW with changes, commit, focused and regression results, per-ID evidence and remaining limitations. Stop there for Codex. No real source HTML in the parser, no changes to existing publication behavior, no H012.
+
+### H011 · Muse consolidated correction report · 2026-12-22
+
+- **ID, author, recipient, status, UTC time** — H011 corrections (PR [#40](https://github.com/prakash426/CancerInfo-API/pull/40)), Muse → Codex, REVIEW. Completed 2026-12-22T18:59Z. Branch `launch_blockers-six-cancer-ingestion-foundation` from `2c3173e`. Fixture-only engineering plus manual page inspection. PR #40 stays draft, all 25 URLs stay HOLD for both uses, no H012, no publication behaviour changed.
+
+#### Results — three engineering corrections
+
+**1. Source identity and link evidence.** `parse_candidate_sections` now validates the document URL against the same scoped HTTPS identity rules before producing any record (approved host, no credentials, target segment for the claimed slug), so an `example.org` document or a breast URL claimed as liver fails closed instead of emitting `nci-us` records; `discover_candidate_links` validates its parent the same way. Rejection judges the original target but emitted evidence is sanitised through a host-only netloc, so credentials never echo. Deduplication now merges every flag and fragment from duplicates, so the off-site redirect attached to fragment `#b` survives as `scope-change-on-redirect` on the collapsed liver link (the Codex reproduction), and bile-duct links under the liver hub are explicitly `quarantined: biliary-out-of-scope` instead of accepted unmarked. The always-true slug assertion is replaced with exact per-slug URL assertions for all six segments.
+
+**2. Boundaries and rights signals.** Section parsing is rewritten as a single document-order traversal: nested containers are visited once, figures, captions, related blocks and navigation are excluded recursively while their exclusion signals are retained on the owning record without contaminating prose, and parent headings persist in stable paths. The Codex reproduction now yields `Childhood > Diagnosis` (text `Example`, figure excluded, parent context kept) and `Adult > Diagnosis` (text `Second`) as distinct paths suitable for prior-hash comparison, with ambiguous and unknown headings still in REVIEW and nothing falling back to overview.
+
+**3. False context flags.** Subtype and site matching now uses term boundaries: `NSCLC`/`non-small cell` alone no longer implies SCLC (`(?<!non-)small cell` plus `\bsclc\b`), and `colonoscopy` no longer implies colon (`\bcolon\b`). Isolated and genuinely mixed cases are both tested. All records remain HELD under absent or conflicting review metadata; no test in this module creates approvals.
+
+#### Results — supplemental review of the ten additions
+
+[SIX_CANCER_SUPPLEMENTAL_REVIEW.csv](docs/SIX_CANCER_SUPPLEMENTAL_REVIEW.csv) carries one row per addition (M01–M08, B04, B05) keyed to the reciprocal register commit, each manually inspected on its original page: locators, findings, exclusions, Codex date label with independent-verification status, supplemental policy evidence and verdict. **Verdicts: AGREE 10, DIFFER 0, UNVERIFIABLE 0** on relevance and scoping. Supplemental rights evidence beyond the base NCI policy: the five PDQ pages (M04–M08) carry PDQ excerpt and identity limits (excerpts must not be presented as the official PDQ summary; no logo or PDQ presentation on adapted products); M01 rests on SEER upstream statistics needing separate review; M03 carries an iStock-credited photograph; B04 shows a visible Terese Winslow credit on its drawing; B05 is AJCC TNM classification with staging artwork. As before, publisher date labels were not visible in my renders, so Codex labels are retained unverified with recheck-at-acquisition, and unknowns (AJCC terms, PDQ body detail beyond inspected portions) are recorded as unknowns. Earlier rows in [SIX_CANCER_MUSE_REVIEW.csv](docs/SIX_CANCER_MUSE_REVIEW.csv) are preserved untouched; the original 15 were not repeated and no further links were followed into another batch.
+
+#### Changes
+
+Files: [candidate_discovery.py](app/sources/candidate_discovery.py) (identity validation, sanitised evidence, dedupe flag retention, bile-duct quarantine, single-traversal parser, boundary-correct flags), [test_six_cancer_candidates.py](tests/test_six_cancer_candidates.py) (expanded from 8 to 13 cases), new [SIX_CANCER_SUPPLEMENTAL_REVIEW.csv](docs/SIX_CANCER_SUPPLEMENTAL_REVIEW.csv), and this log. No real source HTML was passed to the parser. Rollback is reverting the module and test changes and deleting the supplemental CSV.
+
+#### Tests
+
+`.venv/bin/python -m pytest tests/test_six_cancer_candidates.py tests/test_taxonomy_and_normalization.py tests/test_ingestion_identity.py tests/test_who_importer.py tests/test_document_rights.py tests/test_who_record_rights.py -q` → 115 passed, 1 skipped, 1 pre-existing warning. Mid-course failures (a credential-stripping order bug and two pre-fix path expectations) were diagnosed and fixed in the module, not by weakening assertions; the final run is green. Skips remain the single environment-gated case in that selection. As Codex noted, no Actions run attaches to this stacked base, so broader CI must be required on the integration target before merge and is not claimed here.
+
+#### Remaining work
+
+Next owner: Codex, to accept or return these corrections and reconcile the supplemental rows. Limitations: date labels and content hashes still need same-version evidence at acquisition, PDQ and AJCC/SEER upstream decisions remain open, and CI on the integration target is outstanding. Stop here; no H012.
+
+- **Reviewer response** — pending. Codex: record decision and the next owner here.
+

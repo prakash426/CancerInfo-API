@@ -36,15 +36,38 @@ _THIRD_PARTY_SIGNALS = ("terese winslow", "illustration by", "photo by",
                         "credit:", "courtesy of", "reprinted", "©")
 
 
+def _safe_netloc(parts):
+    """Host evidence without ever echoing credentials."""
+    host = (parts.hostname or "").lower()
+    try:
+        port = parts.port
+    except ValueError:
+        port = None
+    return "%s:%d" % (host, port) if port else host
+
+
 def _normalise_url(raw, parent_url):
     """Resolve and normalise a link; fragments stay as evidence."""
     absolute = urljoin(parent_url, raw or "")
     parts = urlsplit(absolute)
     query = urlencode([(k, v) for k, v in parse_qsl(parts.query)
                        if not k.lower().startswith("utm_")])
-    normalised = urlunsplit((parts.scheme.lower(), parts.netloc.lower(),
+    normalised = urlunsplit((parts.scheme.lower(), _safe_netloc(parts),
                              parts.path, query, ""))
     return normalised, parts.fragment
+
+
+def _validate_identity(url, cancer_slug, role):
+    """Fail closed unless a URL is the scoped HTTPS identity expected."""
+    if cancer_slug not in TARGET_SLUGS:
+        raise ValueError("cancer %r is outside the six target slugs"
+                         % cancer_slug)
+    parts = urlsplit(url or "")
+    reason = _link_rejection(parts, cancer_slug)
+    if reason:
+        raise ValueError("%s URL fails scoped identity (%s): %s"
+                         % (role, reason, _safe_netloc(parts)
+                            or "no-host"))
 
 
 def _link_rejection(parts, cancer_slug):
@@ -73,36 +96,52 @@ def discover_candidate_links(parent_url, cancer_slug, html,
     fragment. Redirect targets supplied by the caller are flagged, but
     nothing is fetched.
     """
-    if cancer_slug not in TARGET_SLUGS:
-        raise ValueError("cancer %r is outside the six target slugs"
-                         % cancer_slug)
+    _validate_identity(parent_url, cancer_slug, "parent")
     soup = BeautifulSoup(html or "", "html.parser")
     accepted, rejected, seen = [], [], {}
     for anchor in soup.find_all("a", href=True):
         raw = anchor.get("href")
         normalised, fragment = _normalise_url(raw, parent_url)
-        parts = urlsplit(normalised)
+        # Rejection judges the original target, credentials included;
+        # only the emitted evidence is sanitised.
+        parts = urlsplit(urljoin(parent_url, raw or ""))
         heading = anchor.get_text(" ", strip=True) or None
         reason = _link_rejection(parts, cancer_slug)
         if reason:
-            rejected.append({"original_href": raw, "url": normalised,
-                             "reason": reason})
+            raw_parts = urlsplit(urljoin(parent_url, raw or ""))
+            safe_href = normalised if (raw_parts.username
+                                       or raw_parts.password) else raw
+            rejected.append({"original_href": safe_href,
+                             "url": normalised, "reason": reason})
             continue
         entry = {"parent_url": parent_url, "original_href": raw,
                  "url": normalised, "cancer_slug": cancer_slug,
                  "heading": heading, "fragments": [],
-                 "flags": []}
+                 "flags": [], "quarantine": None}
+        if cancer_slug == "liver-cancer" \
+                and "bile-duct" in parts.path.lower():
+            entry["quarantine"] = "biliary-out-of-scope"
+            entry["flags"].append("quarantined:biliary-out-of-scope")
         if redirect_targets and raw in redirect_targets:
-            entry["flags"].append("redirect:%s" % redirect_targets[raw])
-            target_parts = urlsplit(
-                urljoin(parent_url, redirect_targets[raw]))
+            target = urljoin(parent_url, redirect_targets[raw])
+            target_parts = urlsplit(target)
+            entry["flags"].append(
+                "redirect:%s" % urlunsplit(
+                    (target_parts.scheme.lower(),
+                     _safe_netloc(target_parts), target_parts.path,
+                     "", "")))
             if _link_rejection(target_parts, cancer_slug):
                 entry["flags"].append("scope-change-on-redirect")
         if fragment:
             entry["fragments"].append(fragment)
         if normalised in seen:
-            seen[normalised]["flags"].append("duplicate-link")
+            # Retain every concerning flag and fragment from duplicates.
+            seen[normalised]["flags"] = sorted(set(
+                seen[normalised]["flags"] + entry["flags"]
+                + ["duplicate-link"]))
             seen[normalised]["fragments"].extend(entry["fragments"])
+            if entry["quarantine"] and not seen[normalised]["quarantine"]:
+                seen[normalised]["quarantine"] = entry["quarantine"]
             continue
         seen[normalised] = entry
         accepted.append(entry)
@@ -137,14 +176,16 @@ def _context_flags(slug, heading, text):
         if "metasta" in lower:
             flags.append("metastatic-context")
     if slug == "lung-cancer":
-        if "non-small cell" in lower or "nsclc" in lower:
+        if re.search(r"\bnsclc\b", lower) or "non-small cell" in lower:
             flags.append("subtype:nsclc")
-        if "small cell" in lower or "sclc" in lower:
+        # "small cell" inside "non-small cell" is not an SCLC signal.
+        if re.search(r"\bsclc\b", lower) \
+                or re.search(r"(?<!non-)small cell", lower):
             flags.append("subtype:sclc")
     if slug == "colorectal-cancer":
-        if "colon" in lower:
+        if re.search(r"\bcolon\b", lower):
             flags.append("site:colon")
-        if "rectal" in lower or "rectum" in lower:
+        if re.search(r"\brectal\b|\brectum\b", lower):
             flags.append("site:rectal")
     for term in ("in women", "in men", "children", "adults", "pregnan"):
         if term in lower:
@@ -170,44 +211,75 @@ def parse_candidate_sections(url, cancer_slug, html, metadata=None):
     Unknown headings enter REVIEW with no category instead of falling
     back to overview. No record here is publishable.
     """
-    if cancer_slug not in TARGET_SLUGS:
-        raise ValueError("cancer %r is outside the six target slugs"
-                         % cancer_slug)
+    _validate_identity(url, cancer_slug, "document")
     meta = metadata or {}
     soup = BeautifulSoup(html or "", "html.parser")
     title_node = soup.find("h1")
     title = title_node.get_text(" ", strip=True) if title_node else None
     main = soup.find("article") or soup.find("main") or soup.body or soup
-    for container in main.find_all(_EXCLUDED_CONTAINERS):
-        container.decompose()
-    records, seen_text = [], {}
-    headings = main.find_all(["h2", "h3"])
-    for heading in headings:
-        if _is_boilerplate(heading):
+
+    def excluded(node):
+        """True when a node sits in navigation, related or credit blocks."""
+        for parent in [node] + list(node.parents):
+            if parent.name in _EXCLUDED_CONTAINERS:
+                return True
+            if parent.name in ("figure", "figcaption"):
+                return True
+            classes = " ".join(parent.get("class") or []).lower()
+            node_id = (parent.get("id") or "").lower()
+            if "related" in classes or "nav" in classes \
+                    or "related" in node_id:
+                return True
+        return False
+
+    # Single document-order traversal: nested containers are visited
+    # once, parent headings stay in the section path, and every block
+    # belongs to exactly one section.
+    drafts, current, parents = [], None, []
+    for node in main.find_all(["h2", "h3", "p", "li", "figure"]):
+        if node.name in ("h2", "h3"):
+            if excluded(node) or _is_boilerplate(node):
+                current = None
+                continue
+            heading_text = node.get_text(" ", strip=True)
+            level = int(node.name[1])
+            if level == 2:
+                parents = [heading_text]
+            else:
+                parents = (parents[:1] + [heading_text]) if parents \
+                    else [heading_text]
+            current = {"heading": heading_text, "level": level,
+                       "path": " > ".join(parents),
+                       "locator": node.get("id") or heading_text,
+                       "parts": [], "exclusions": [], "third_party": []}
+            drafts.append(current)
             continue
-        heading_text = heading.get_text(" ", strip=True)
-        level = int(heading.name[1])
-        parts, exclusions, third_party = [], [], []
-        sibling = heading.find_next_sibling()
-        while sibling is not None and sibling.name not in ("h2", "h3"):
-            if sibling.name in ("figure", "figcaption", "img"):
-                exclusions.append("figure-or-caption-excluded")
-            elif not _is_boilerplate(sibling):
-                text = sibling.get_text(" ", strip=True)
-                if text:
-                    lowered = text.lower()
-                    if any(signal in lowered
-                           for signal in _THIRD_PARTY_SIGNALS):
-                        third_party.append("third-party-signal")
-                        exclusions.append("credited-material-excluded")
-                    else:
-                        parts.append(text)
-            sibling = sibling.find_next_sibling()
-        body = "\n\n".join(parts).strip()
+        if current is None:
+            continue
+        if node.name == "figure" or excluded(node):
+            if any(signal in node.get_text(" ", strip=True).lower()
+                   for signal in _THIRD_PARTY_SIGNALS) \
+                    or node.name == "figure":
+                current["exclusions"].append("figure-or-caption-excluded")
+            continue
+        if node.name == "li" and node.find_parent(["p"]):
+            continue  # list text is taken once, never via its paragraph
+        text = node.get_text(" ", strip=True)
+        if not text:
+            continue
+        if any(signal in text.lower() for signal in _THIRD_PARTY_SIGNALS):
+            current["third_party"].append("third-party-signal")
+            current["exclusions"].append("credited-material-excluded")
+            continue
+        current["parts"].append(text)
+
+    records, seen_text = [], {}
+    for draft in drafts:
+        body = "\n\n".join(draft["parts"]).strip()
         if not body:
             continue
-        category = _category_for_heading(heading_text)
-        flags = _context_flags(cancer_slug, heading_text, body)
+        category = _category_for_heading(draft["heading"])
+        flags = _context_flags(cancer_slug, draft["path"], body)
         digest = compute_content_hash(body)
         record = {
             "source_id": SOURCE_ID,
@@ -217,15 +289,15 @@ def parse_candidate_sections(url, cancer_slug, html, metadata=None):
             "jurisdiction": "US",
             "category": category,
             "audience": meta.get("audience", "patient"),
-            "section_path": heading_text,
-            "heading_level": level,
-            "source_locator": heading.get("id") or heading_text,
+            "section_path": draft["path"],
+            "heading_level": draft["level"],
+            "source_locator": draft["locator"],
             "source_published_at": meta.get("published_at"),
             "source_updated_at": meta.get("updated_at"),
             "content_hash": digest,
             "version_identity": "sha256:%s" % digest,
-            "exclusion_reasons": sorted(set(exclusions)),
-            "flags": sorted(set(flags + third_party)),
+            "exclusion_reasons": sorted(set(draft["exclusions"])),
+            "flags": sorted(set(flags + draft["third_party"])),
             "review_state": REVIEW if category is None else HELD,
             "publication_status": HELD,
             "text": body,
@@ -236,13 +308,12 @@ def parse_candidate_sections(url, cancer_slug, html, metadata=None):
                                          + ["duplicate-section"]))
             record["duplicate_of"] = seen_text[key]
         else:
-            seen_text[key] = heading_text
+            seen_text[key] = draft["path"]
         if category is None:
             record["flags"] = sorted(set(record["flags"]
                                          + ["unknown-heading"]))
+            record["review_state"] = REVIEW
         records.append(record)
-    # Deterministic order: document order is already stable; sort only
-    # the flag lists (done above) and never reshuffle records.
     return records
 
 
