@@ -262,9 +262,13 @@ def parse_candidate_sections(url, cancer_slug, html, metadata=None):
                     or node.name == "figure":
                 current["exclusions"].append("figure-or-caption-excluded")
             continue
-        if node.name == "li" and node.find_parent(["p"]):
-            continue  # list text is taken once, never via its paragraph
-        text = node.get_text(" ", strip=True)
+        # Each text node belongs only to its nearest paragraph/list item.
+        # Reading the whole parent would also pull in nested captions.
+        text = " ".join(
+            value.strip() for value in node.strings
+            if value.strip() and value.find_parent(["p", "li"]) is node
+            and not excluded(value.parent)
+        )
         if not text:
             continue
         if any(signal in text.lower() for signal in _THIRD_PARTY_SIGNALS):
