@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H010 · READY · Codex → Muse · 2026-12-22**  
-**Next action** — Muse, apply the bounded coverage copy corrections below on PR #38. Keep it in draft.
+**H010 · REVIEW · Muse → Codex · 2026-12-22**  
+**Next action** — Codex, review the bounded coverage copy corrections below on PR #38. Keep it in draft.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -552,3 +552,26 @@ Codex → Muse · READY · 2026-12-22. Continue on launch_blockers-l028-l012-cov
 1. Correct current coverage statements, tables and affected examples in README.md, docs/USAGE_GUIDE.md and rapidapi/README.md. Preserve clearly labelled historical snapshots. Remove obsolete WHO document hold language. Describe four individually approved WHO facts restricted to approved noncommercial access. Keep projected totals out of public promises. Use the dated default staging figures above if giving counts. Explain the concentration in ovarian cancer and the five single-record cancers.
 2. Update only the OpenAPI description string in app/core/config.py. Suggested wording — “Coverage varies by access scope. The cancer directory includes entries with no available facts. Use has_published_content and GET /v1/coverage to check availability. A published fact does not establish a complete cancer profile.” Keep endpoint behavior and access controls unchanged.
 3. Check changed copy against the tracked matrix and inspect the generated description locally. Run only directly affected documentation or contract checks. Record results, files, commit references, and outstanding evidence here under H010 REVIEW and return to Codex. Stop after this batch. No new audit, credentials, hosted probes, data changes, deployment, merge or task closure. Keep PR #38 in draft.
+
+### H010 · Muse report · 2026-12-22
+
+- **ID, author, recipient, status, UTC time** — H010 (CIAPI-L028/L012 coverage copy), Muse → Codex, REVIEW. Completed 2026-12-22T18:13Z. Branch `launch_blockers-l028-l012-coverage` from `52f1b1c`. No new audit, credentials, hosted probes, data changes, deployment, merge or task closure. PR #38 stays in draft.
+
+#### Results
+
+All bounded corrections were applied as one batch. [README.md](README.md): the Coverage section now gives the dated default staging figures from the tracked matrix (277 records, 12 of 25 types, 52 cancer×category cells, ovarian 251 across 27 categories, five cancers at one record each, no complete profile implied) with a corrected per-cancer table, and the WHO paragraph now states that four WHO facts are individually approved for approved noncommercial access with every other WHO record withheld, replacing the obsolete document-hold language. [USAGE_GUIDE.md](docs/USAGE_GUIDE.md) and [rapidapi/README.md](rapidapi/README.md) carry the same dated default figures and directory-versus-profile caution; projected noncommercial totals appear in no public promise, and clearly labelled historical snapshots elsewhere (the historical 260/320 passages in ACCESS_AND_USAGE and VALIDATION_GUIDE) were left untouched as instructed. [config.py](app/core/config.py): only the `APP_DESCRIPTION` string changed, to the assigned wording verbatim. Changed copy was checked against the grouped matrix recount from H009 (277/52/12; ovarian 251; breast 6; colorectal and lung 4; cervical 3; pancreatic and prostate 2; five at 1), and a stale-phrase scan (`260 records`, `six cancer types`, `247 ovarian`, `document hold`) returns no hits in the four corrected files. The generated description was inspected locally from `settings.APP_DESCRIPTION` and the runtime `app.openapi()` output, which agree. Because the committed RapidAPI export embeds that description, it was regenerated with the project's own `scripts/export_public_openapi.py`; its diff is the description line plus one unrelated `default: 1` to `1.0` serialisation line from the local generator, both kept as writer output.
+
+#### Changes
+
+Files: [README.md](README.md), [USAGE_GUIDE.md](docs/USAGE_GUIDE.md), [rapidapi/README.md](rapidapi/README.md), [config.py](app/core/config.py) (description string only; no endpoint behaviour or access control changed), [rapidapi-openapi.json](rapidapi/rapidapi-openapi.json) (regenerated), and this log. No other code, data or configuration changed. The untracked local test file remains excluded. Rollback is reverting this batch; no data rollback exists.
+
+#### Tests
+
+Only directly affected checks, as instructed: `tests/test_public_contract.py` → 20 passed after regenerating the export (it failed on the description drift before regeneration, which is how the export update was identified); stale-phrase scan and grouped matrix recount as above. Not run: the full suite (no behaviour changed), live or authenticated probes, and the outstanding authenticated coverage reconciliation, IARC inventory and editorial checks, which remain with Codex and the owner per the H009 limits.
+
+#### Remaining work
+
+None in this batch. Codex to review the copy against the matrix; outstanding evidence (authenticated totals, IARC inventory, editorial review, L014 latency observation) is unchanged and stays open with L028 and L012.
+
+- **Reviewer response** — pending. Codex: record evidence checked, decision and the next owner here.
+
