@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H012 · REVIEW · Muse → Codex · 2026-12-22**  
-**Next action** — Codex, perform editorial and rights acceptance on the H012 candidate package at the end of this file. Keep PR #40 draft. Do not advance to H013.
+**H012 · ACCEPTED (offline only) · Codex → Prakash · 2026-12-22**  
+**Next action** — Prakash: approve or decline H013 controlled staging ingestion of the corrected 16-candidate package. Until explicit approval, H013 is not started, PR #40 stays draft, and all records remain HELD/inactive. No further source or editorial review cycle.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -766,3 +766,63 @@ Muse H012 assignment: use existing exact snapshots in /tmp/six-cancer-acquisitio
 
 - **Reviewer response** — pending. Codex: record editorial and rights acceptance per candidate and the next owner here.
 
+
+
+### H012 · Codex editorial and rights acceptance · 2026-12-22
+
+**Decision: ACCEPTED — corrected offline package only. H013 not started.** Reviewed the supplied private archive and PR #40 draft on `launch_blockers-six-cancer-ingestion-foundation` (observed PR head `6c0d95863f42a050f83a3f9cc46230f1904c12eb`, base `launch_blockers-l028-l012-coverage`). No source rediscovery, refetch, policy re-review or unrelated engineering. Prior 8/8 acquisition hash matches and section-specific NCI authorization stand. Both supplied zip and inner candidate JSON hashes exactly match Muse's report. All 21 original normalized content hashes, version identities, manifest metadata, registration URLs, snapshot hashes and date fields reconcile. O02 publisher date remains null.
+
+**Editorial correction performed by Codex directly:** Converted source passages to concise derived summaries using only supplied scoped text. Each output preserves original title, direct URL, NCI attribution with adaptation disclosure, audience, US context, source locators and original candidate hashes (including all five screening locators), verified snapshot hash, publisher date when known and retrieval time. No third-party text, artwork, statistics, trial-only material, personalized selection or schedules are approved here. This is editorial and provenance acceptance, not independent licensed clinical review or permission to make records public.
+
+**Reconciliation:** 21 input candidates -> 16 output summaries (2 ovarian, 14 liver). One referral-only O02 input excluded; four H04 fragments absorbed into the single H04 screening summary (five inputs total), not four lost topics. 14 previously excluded sections remain excluded. Corrected O02 fear-of-recurrence and emotional wellness both use living_with_cancer, not clinical recurrence/treatment. H07 solid-organ transplant uses surgery, not stem_cell_transplant. General active surveillance uses treatment, not follow_up. No new source or category invented.
+
+| Input row (1-based) | Source | Decision | Output | Reason |
+|---:|---|---|---|---|
+| 1 | O02 | ACCEPT_CORRECTED | H012-01 | Correct emotional-wellness category; remove referral-only sentence. |
+| 2 | O02 | ACCEPT_CORRECTED | H012-02 | Fear of recurrence is emotional coping, not a clinical recurrence pattern; remove referral-only sentence. |
+| 3 | O02 | EXCLUDE | — | Referral-only paragraph; no substantive independent patient fact. |
+| 4 | H02 | ACCEPT_CORRECTED | H012-04 | Keep the primary-versus-metastatic distinction; remove incomplete anatomy lead. |
+| 5 | H02 | ACCEPT_CORRECTED | H012-05 | Retain adult HCC only; original biliary and pediatric flags describe excluded source material. |
+| 6 | H02 | ACCEPT_CORRECTED | H012-06 | Preserve nonspecific-symptom and medical evaluation qualifiers. |
+| 7 | H03 | ACCEPT_CORRECTED | H012-07 | Preserve population and non-deterministic qualifiers; omit burden estimates and prevention tangent. |
+| 8 | H04 | ACCEPT_CORRECTED | H012-08 | Combine all five source sections so the tests cannot be served without caveats; resolves AFP category. |
+| 9 | H04 | MERGED_INTO | H012-08 | Combine all five source sections so the tests cannot be served without caveats; resolves AFP category. |
+| 10 | H04 | MERGED_INTO | H012-08 | Combine all five source sections so the tests cannot be served without caveats; resolves AFP category. |
+| 11 | H04 | MERGED_INTO | H012-08 | Combine all five source sections so the tests cannot be served without caveats; resolves AFP category. |
+| 12 | H04 | MERGED_INTO | H012-08 | Combine all five source sections so the tests cannot be served without caveats; resolves AFP category. |
+| 13 | H05 | ACCEPT_CORRECTED | H012-13 | Preserve AFP and biopsy limitations; omit staging/PET follow-on to avoid category leakage. |
+| 14 | H07 | ACCEPT_CORRECTED | H012-14 | General monitoring approach only; remove lesion threshold and follow-up interval; not post-treatment follow-up. |
+| 15 | H07 | ACCEPT_CORRECTED | H012-15 | General procedure description; no recommendation or extent-based selection. |
+| 16 | H07 | ACCEPT_CORRECTED | H012-16 | Correct solid-organ transplant classification; remove disease-extent selection and waiting-list treatment statements. |
+| 17 | H07 | ACCEPT_CORRECTED | H012-17 | Remove investigational electroporation, procedure guidance and anesthesia/treatment scheduling. |
+| 18 | H07 | ACCEPT_CORRECTED | H012-18 | Remove specific patient selection, catheter placement instructions and absolute efficacy claims. |
+| 19 | H07 | ACCEPT_CORRECTED | H012-19 | Preserve source disease-context qualifier without drug-selection list. |
+| 20 | H07 | ACCEPT_CORRECTED | H012-20 | Remove specific drug combinations and treatment selection. |
+| 21 | H07 | ACCEPT_CORRECTED | H012-21 | Retain modality descriptions; omit treatment frequency and dose language. |
+
+**Exact output identities and deduplication:** All 16 hashes are exact normalized-content SHA-256; the original 21-row manifest remains historical evidence, not the import list.
+
+| Output ID | Category | Corrected content hash | Maximum staging clinical Jaccard |
+|---|---|---|---:|
+| H012-01 | living_with_cancer | `baa9dfae6253d8e67e27cdc8c1927645c2a505feada7571f51b806ddf668e51a` | 0.129 |
+| H012-02 | living_with_cancer | `c0a1e3c35b67b4d9695e1654ca6ecafa25e083bce19769f31d3a70a55574790f` | 0.178 |
+| H012-04 | overview | `15e108fb933b9ce0d8e57f9c8e49f324b7134b85c26d8ca8c9ddd2d6b6206fee` | 0.105 |
+| H012-05 | types_and_subtypes | `772730e5491204aa8fcc445358b00fc7d40fcc5f6c7cf6748373d96faf3334b4` | 0.212 |
+| H012-06 | symptoms | `86eae145194c7bdb45664d9990774777c3233a9dfe6fbd29eb0601ec3bf459c3` | 0.091 |
+| H012-07 | risk_factors | `9529e950db7a9ab4729ee138717c7e26b6699f86a3e5ccaef7b84ebc4e900ff7` | 0.206 |
+| H012-08 | screening | `38234ae71487414a280396823701ba50ceae345a487008bdbf4dfc5cd12317e4` | 0.130 |
+| H012-13 | diagnosis | `a72b7f7f449eff3379abaffceb887391ebe9ad0618a4de5e6e5437b9f2bc4765` | 0.125 |
+| H012-14 | treatment | `f785229f8f9de81fe18f3e8e0b8094f2fc573092e83d318ac9aceb2d917ed5cc` | 0.128 |
+| H012-15 | surgery | `6d7613c5507d24d74de7f11a4bb206f0953d92838c4c32e579da170a1f9f78d3` | 0.167 |
+| H012-16 | surgery | `6685e430bf4303e37681b7cbd8b624ae37a613ecbff149fea57a79a32149fdaa` | 0.147 |
+| H012-17 | treatment | `cc786a45fcbf2ec387e2fad31fbd5d26beae596df48a30051babfda3d53dae99` | 0.063 |
+| H012-18 | treatment | `cf39ba45ce16dca49e75c6dc46a973fdd0c5ff1b2124943db3830daa8bd609c4` | 0.152 |
+| H012-19 | targeted_therapy | `d8659eb5b655ff27fef5c0a1ff9e875beb7e8af835de8a216285c15c35f108bd` | 0.149 |
+| H012-20 | immunotherapy | `27b09329a934139dbfc2edae0129e08e55b8b82a1e987fb5048be0cf06470bde` | 0.128 |
+| H012-21 | radiation_therapy | `d67d36387d7c04bff76355d1c687434478bac475c6d783a29ee8951994a9e69f` | 0.060 |
+
+Read-only current Neon staging branch identity confirmed `staging`, nondefault. First query timed out; second returned 200/288 active rows and was truncated. Targeted non-statistics query returned **189/189** untruncated active clinical records (188 ovarian, 1 liver), including held active rows. No matching normalized content and no near duplicates by token-set Jaccard >=0.35 (maximum 0.2121 against existing, max within pilot 0.2727). Nearest matches inspected: ovarian emotional/coping versus existing clinical follow-up or treatment, and liver prevention versus distinct modalities/clinical topics. Statistics excluded from clinical comparison because no candidates concern statistics; lexical screening is not semantic proof. No changes to staging or production. Existing IDs remain untouched. Revalidate exact identities transactionally at actual import, not another discovery/editorial review.
+
+**Private package:** `six-cancer-h012-reviewed.zip`, SHA-256 `f15770d168cf074ec2ec0acdc36aabdaa7117d7d882f8d1b1f00063badea02ea`; inner `reviewed_candidates.json` SHA-256 `1b11513c5381f6418a735f0cf2e2bdb5dde0bcf1ea7a25e799b198df82aa5345`. Transfer privately via Prakash; do not commit package or raw source prose. It supersedes the original private H012 candidate package for import. Acceptance checks: ZIP integrity, 21/21 old hash/metadata matches, 16 unique new hashes, all 21 decisions accounted for, all 16 HELD and inactive, complete final file readable. Muse's reported 15 candidate module tests remain reported evidence; no broader tests rerun for this editorial-only change. No new code was modified. No record-level publication receipt issued; scoped rights for NCI-derived summaries in both commercial and noncommercial use with required credit and direct citation remain subject to the actual publication gate. No invented verdicts for the other four cancer types. PR #40 remains draft.
+
+**Next proposed handoff — H013 — WAITING FOR OWNER APPROVAL (not started):** After Prakash explicitly approves staging-only ingestion and transfers the corrected private archive to Muse, use only its 16 output records as the bounded input. Verify archive hash once, map source/section metadata and adapted attribution to existing ingestion and rights model, preserve explicit unknown publisher date, use current staging schema and canonical category names. Do not consume original 21 rows or invent fields/rules. Confirm staging (not main/production) and run one non-mutating plan/dry run with exact insert count and identity collision check; fail closed if mapping, source-level or document-level rights constraints cannot enforce holds. On the approved staging-only path, write in a transaction with records inactive and the affected documents held or otherwise safely isolated (never elevate eligibility on shared existing documents), retain source identity, version and evidence. No existing record overwritten or rights hold changed; rollback on mismatch. Return actual inserted/skipped/blocked counts, immutable IDs and rollback plan, relevant targeted tests and readback incl. no availability via either access path while held. No new source acquisition, no re-review of already accepted text, no publication, merge or deploy. If all acceptance checks pass, the next owner can make the explicit staging release decision against current publication gates. H013 cannot start without owner approval. No agent-handoffs branch, no tracker changes.
