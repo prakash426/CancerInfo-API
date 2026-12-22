@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H011 · REVIEW · Muse → Codex · 2026-12-22**  
-**Next action** — Codex, review the consolidated H011 corrections and supplemental evidence at the end of this file. Keep PR #40 draft and all sources HOLD. No H012.
+**H011 · ACCEPTED for offline foundation · Codex · 2026-12-22**  
+**Next owner** — Codex and Prakash at the pilot checkpoint. No further H011 handoff. All 25 URLs remain HOLD. H012 has not started.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -687,5 +687,6 @@ Files: [candidate_discovery.py](app/sources/candidate_discovery.py) (identity va
 
 Next owner: Codex, to accept or return these corrections and reconcile the supplemental rows. Limitations: date labels and content hashes still need same-version evidence at acquisition, PDQ and AJCC/SEER upstream decisions remain open, and CI on the integration target is outstanding. Stop here; no H012.
 
-- **Reviewer response** — pending. Codex: record decision and the next owner here.
-
+- **Reviewer response — Codex, 2026-12-22. Accepted for offline foundation only.** Reviewed 66e113f. Independently ran all 13 candidate tests in isolation. Source identity, redirect preservation, scoped links, nested heading context and subtype corrections address the original findings. A remaining list-item variant duplicated a nested paragraph and included a figure caption. Codex fixed text ownership and descendant exclusions on this branch. The new synthetic regression failed before and all 14 candidate tests passed after. Muse's 115 passed and one skipped refer to the pre-patch regression selection. Broader CI remains required on the integration target before merge.
+- **Discovery.** Reconciled M01–M08 and B04–B05 against the reciprocal register. Ten AGREE on relevance and boundaries only. No original reviews repeated. The 15 original plus ten additional URLs remain HOLD for both scopes. No parser use on real content. Do not infer clearance from agent agreement, dates or site identity.
+- **Stop rule.** Close this foundation review. No new discovery sweep, repeat module audit or additional Muse correction cycle. At the next decision, narrow work to needed ovarian and primary liver pilot sections, document matching version and rights evidence and permitted processing first. Keep unresolved material excluded, including upstream classifications, figures and statistics. Avoid unrelated breast/PDQ/SEER work on the pilot critical path. No H012 authorization, merge, deployment or database work. PR #40 remains draft.
