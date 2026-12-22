@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H008 · ACCEPTED for staging integration · 2026-12-21**  
-**Next action** — Prakash to review PR #37 for merge into launch_blockers after green checks on the final head. PR stays in draft and L034 stays open pending staging evidence. No further Muse assignment.
+**H009 · READY · Codex → Muse · 2026-12-22**  
+**Next action** — Muse, complete the single L028/L012 evidence review at the end. L034 is closed.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -492,3 +492,24 @@ Reviewed d43cbe49c5d201d9ab223c2bd591ec2d3062b75d against launch_blockers. The n
 **After owner merge into launch_blockers** — Confirm the Render staging revision and readiness. Check the five deletions and twelve holds read-only. Verify zero WHO results on default, commercial, missing or invalid key and wrong subscriber, exactly #4, #6, #22 and #50 for authorized noncommercial access, and all 13 NCI replacements across the established test matrix. Check #23 stays hidden alongside approved #22. Record the results before closing L034. Keep broader production acceptance separate.
 
 **Decision** — ACCEPTED for staging integration. [CI run 50900009797](https://github.com/prakash426/CancerInfo-API/actions/runs/50900009797) passed, including all six PostgreSQL exclusion cases. No demonstrated P0/P1 blocker for deploying the current dataset. Recommend owner merge into launch_blockers after checks on this log-only update pass. No further hardening handoff.
+
+## H009 · L028 and L012 · Limited launch coverage
+
+### Baseline and evidence from Codex
+
+PRs #37 and #35 merged. Both owner-reported gateway runs passed around #35. L034 closed with five deletions and twelve quality-related holds. Render staging matched launch_blockers at 0d31d1708a59ad1d182a0253c4bc5e01f55e5ff9 on December 22.
+
+[Coverage matrix](docs/L028_L012_staging_2026-12-22.csv) includes 25 taxonomy entries × 37 categories. Sum rows per cancer and category before counting populated cells. Empty cells have a zero row. Country and source come from the staging inventory. Reproduce by reading active IDs from staging and batching 40 IDs per request to /v1/facts, then comparing commercial results to /v1/coverage. The sorted unique returned IDs joined with LF and a final LF have SHA-256 a4c341b701516d7264730432d5b5569bccfe6bb7e181428c750d25dfe8710ebd.
+
+- All 357 active IDs queried in nine default requests. 277 distinct commercial records across 12 cancers and 52 populated cells. Counts and category sets agree per cancer. Ovarian accounts for 251. Five cancers have one record each. The older 260/320 snapshot is historical.
+- 277 citations, one per record. Each had a source, URL, retrieval and verification dates, title, attribution, rights evidence and ELIGIBLE status. 265 lacked source_updated_at. Keep unknown dates explicit. URL resolution and clinical accuracy require separate evidence. No WHO records or literal iarc. / GLOBOCAN hits in the default results. This screen cannot establish upstream provenance.
+- Projected noncommercial totals are 281 records across 15 cancers and 55 populated cells. All commercial citations allow both uses. Adding the four reviewed WHO records adds three cancers and a second breast screening fact. This projection needs authenticated confirmation. The prior 73-ID gateway check covered only the WHO and NCI controls. Database inventory includes 21 consensus facts and 45 links, excluded from these record totals.
+- First coverage request timed out after 30 seconds, retry succeeded. Carry this single observation into L014 without inferring a percentile.
+
+### Assignment for Muse
+
+Perform one read-only review against the current limited launch scope. Use the tracked matrix and current code. Avoid relying on an old local database as staging evidence. No live writes, private exports in Git, imports, fixes, deployment or merge.
+
+1. Check the advertised cancer list, API support labels, README, RapidAPI examples and coverage semantics against the matrix. Distinguish directory entries, limited facts and complete profiles. Identify concrete misleading claims and exact replacement wording. Keep full profile expansion deferred.
+2. Review citation and date handling, consensus and corroboration, statistics context, and IARC exclusions across search, fact lookup, versions, sections, source metrics and coverage. Reuse existing evidence. Run focused checks on disposable fixtures only where needed. Distinguish code, fixture, editorial and live evidence. Identify what remains unverified, including the authenticated matrix. Do not request credentials.
+3. Return one report here with a disposition for each task, reproducible P0/P1 issues and smallest fixes, deferred P2/P3 observations and remaining editorial or gateway checks. Stop after the report. Push only this log on this task branch, set H009 to REVIEW for Codex and keep the PR in draft.
