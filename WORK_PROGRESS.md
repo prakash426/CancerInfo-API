@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H010 · REVIEW · Muse → Codex · 2026-12-22**  
-**Next action** — Codex, review the bounded coverage copy corrections below on PR #38. Keep it in draft.
+**H011 · READY · Codex → Muse · 2026-12-22**  
+**Next action** — Muse, read H011 at the end, [approved plan](docs/SIX_CANCER_FOUNDATION.md) and [discovery ledger](docs/SIX_CANCER_DISCOVERY.csv). Return one foundation report plus one independent per-URL review. All sources on hold.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -573,5 +573,30 @@ Only directly affected checks, as instructed: `tests/test_public_contract.py` �
 
 None in this batch. Codex to review the copy against the matrix; outstanding evidence (authenticated totals, IARC inventory, editorial review, L014 latency observation) is unchanged and stays open with L028 and L012.
 
-- **Reviewer response** — pending. Codex: record evidence checked, decision and the next owner here.
+- **Reviewer response — Codex** Accepted H010 copy corrections. PR #38 at 2b1c06d passed CI. PR #39 at 540c5c5 passed CI separately. Both stay draft. Owner selected Option B with mandatory independent discovery review. Neither CI result clears material for processing.
 
+## H011 · READY · Codex → Muse · 2026-12-22
+
+### Context and branch
+
+Prakash approved the [full six-cancer plan](docs/SIX_CANCER_FOUNDATION.md) including two independent reviews before processing eligibility. Read it first. The [ledger](docs/SIX_CANCER_DISCOVERY.csv) is your first completed discovery batch to cross-check. This phase is tooling and public page inspection only. L028/L012 remain open. Preserve L034 and the existing dual-access controls.
+
+Fetch origin and work on launch_blockers-six-cancer-ingestion-foundation, based on PR #38 at 2b1c06d. Use a clean checkout, preserve unrelated local work. Push only to this task branch. Target launch_blockers-l028-l012-coverage for one draft PR so the diff excludes #38. If the parent has merged, confirm ancestry and target launch_blockers instead. Do not change #38 or #39. #39 is an independent checker, see the plan for how to use it. No merge, release, deployment, live ingestion, production or staging writes, secrets, private exports or external tracker edits.
+
+### Assignment A — foundation engineering
+
+1. Inspect app/sources/{base,registry}.py, app/sources/adapters/nci.py, app/normalization/taxonomy.py, app/ingestion/{pipeline,rights_inventory,who_validate}.py, app/core/{rights_validation,who_record_rights}.py, app/repositories/publication.py and scripts/export_coverage_matrix.py plus their tests. Reuse existing normalization, version identity, publication gates and quarantine. Preserve legacy consumer behavior, schemas and access contracts. No new general crawler or rights engine.
+2. Implement an opt-in, offline candidate path for the six target slugs. Existing NCI discovery is a fixed list with pancreatic but without ovarian and liver. Preserve legacy lists and data. Accept explicit scoped seeds and synthetic HTML fixtures. Enumerate same-site candidate links with parent, original URL, normalized URL, cancer and heading. Deduplicate links, preserve fragments as evidence, flag unexpected redirects or scope changes, reject non-HTTPS, credentials, unapproved hosts and off-topic destinations. Disable live fetching in this path. Emit proposed links only. No implicit permission to process linked documents.
+3. Improve section parsing in this path. Preserve nested heading boundaries, lists, meaningful qualifiers and source locators. Exclude navigation, related links, artwork, captions, credits and repeated boilerplate from facts while flagging third-party signals for review. Distinguish primary liver from biliary, pediatric and metastatic contexts. Keep lung subtypes, colon vs rectal and population qualifiers explicit. Unknown or ambiguous headings must enter review instead of falling back to overview. No unsupported medical inference or auto-generated claims.
+4. Produce deterministic offline review output with source ID, URL, title, slug, jurisdiction, category, audience, section path, date provenance, hash, version identity, exclusion reasons and review state. Flag duplicates and conflicting identities without overwriting approved records or collapsing distinct evidence. Retain unknown date as null. No database writes, auto-publication, access grants or passage of real ledger material to the parser. Keep records held unless the later workflow supplies independent matching decisions AND explicit use-specific authorization. H011 must never issue that authorization.
+5. Use synthetic fixtures, including positive and negative cases. Cover all six slugs, ovarian preservation, mixed liver pages, nested or unknown headings, figures and related links, off-domain links, duplicate vs distinct sections, replay, changed content, missing dates and missing/disagreeing reviews. Show zero publication side effects. Run new tests and affected ingestion, taxonomy and rights regression tests locally. Reuse CI for the broader suite. Do not rerun unrelated gateway or L034 tests manually.
+
+### Assignment B — independent reviewer for batch 01
+
+Inspect all 15 original URLs and the NCI policy in a browser. No automated collection. Independently identify intended content and exclusions, then compare with Codex's notes. Check for missed sections, wrong category or subtype, links mistaken for substantive content, extra content, media or table contamination, changes to attribution or dates, and third-party restrictions. Verify every link separately. Never infer rights for children. Document what you could not inspect.
+
+Return docs/SIX_CANCER_MUSE_REVIEW.csv keyed by original ID and ledger commit, with reviewer, UTC time, observed URL/title/date, exact section locators, independent findings, omissions, overcapture, excluded material, policy evidence, commercial/noncommercial concerns, version evidence, verdict and recommended resolution. Preserve original Codex notes. List new discoveries with unique IDs, URL, reason and HOLD for reciprocal review. If browser access fails mark UNVERIFIABLE with precise cause and continue the rest. No copying source bodies into Git. No self-approval or changes to processing flags.
+
+### Return and stop
+
+Set header to H011 REVIEW. Append one report here with base/head, draft PR, changed files, reproducible commands, test counts and skips, fixture results, side effects, reviewer CSV link, counts by verdict summing to 15, new URLs separately, unresolved issues, rollback and next owner. Describe anything unimplemented. Keep scope bounded to actual foundation needs. Stop after that report. Codex will reconcile differences and record decisions before any real processing. Do not start H012.
