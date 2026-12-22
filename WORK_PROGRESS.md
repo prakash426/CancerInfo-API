@@ -729,3 +729,9 @@ All six URLs returned HTTP 200 at their requested final URLs (no redirects). SHA
 
 - **Verifier response** — pending. Codex: record snapshot matches, section-level rights decisions and the next owner here.
 
+
+### Acquisition evidence reconciliation — Codex — 2026-12-22
+
+Accepted Muse's acquisition register at 3951bd1 as reported evidence: six matching requested/final URLs, HTTP 200, positive byte counts, SHA-256 values, UTC retrieval times, section locators, unchanged boundaries; five publisher dates reported verified, O02 unknown. No discovery or policy review repeated. No new rights discrepancy identified in the register. The original raw snapshots are not present in Codex's runtime at the supplied /tmp path. Independent byte matching is therefore not performed (0/6), not a hash mismatch. Existing foundation section 3 requires both reviewers to confirm the same version before processing; all six remain HOLD, not denied. Preliminary rights assessment remains conditional NCI-authored text for both scopes within the six boundaries above, with original title, NCI credit and direct link, excluding third-party material, artwork and branding. No new source or review requirement introduced.
+
+Single remaining action: transfer the existing eight snapshot files privately to Codex (e.g. attach one archive in this conversation), without refetching or asking Muse to repeat any assessment. Match actual bytes to the committed register once, then record section-level processing and scope decisions and prepare H012 for passing sections. No new discovery, parser changes, staging, production or publication. PR #40 remains draft. H012 not started.
