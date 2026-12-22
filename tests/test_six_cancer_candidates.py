@@ -231,3 +231,16 @@ def test_missing_review_inputs_stay_held_without_side_effects():
     assert "no database writes" in package["side_effects"]
     assert all(r["version_identity"].startswith("sha256:")
                for r in package["sections"])
+
+
+def test_list_paragraphs_cannot_reintroduce_excluded_descendants():
+    html = ("<h2>Symptoms</h2><ul><li><p>Example <em>only</em></p>"
+            "<figure><figcaption>ART</figcaption></figure>"
+            "<div class='related-links'>Referral</div>"
+            "<ul><li>Second</li></ul></li></ul>")
+    package = review_package("https://www.cancer.gov/types/liver",
+                             "liver-cancer", html)
+    (record,) = package["sections"]
+    assert record["text"].split() == ["Example", "only", "Second"]
+    assert "figure-or-caption-excluded" in record["exclusion_reasons"]
+    assert record["publication_status"] == "HELD"
