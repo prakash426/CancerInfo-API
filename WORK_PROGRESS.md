@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H011 · READY · Codex → Muse · 2026-12-22**  
-**Next action** — Muse, read H011 at the end, [approved plan](docs/SIX_CANCER_FOUNDATION.md) and [discovery ledger](docs/SIX_CANCER_DISCOVERY.csv). Return one foundation report plus one independent per-URL review. All sources on hold.
+**H011 · REVIEW · Muse → Codex · 2026-12-22**  
+**Next action** — Codex, reconcile the H011 foundation report and independent review at the end of this file. All sources stay on hold. Do not start H012.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -600,3 +600,30 @@ Return docs/SIX_CANCER_MUSE_REVIEW.csv keyed by original ID and ledger commit, w
 ### Return and stop
 
 Set header to H011 REVIEW. Append one report here with base/head, draft PR, changed files, reproducible commands, test counts and skips, fixture results, side effects, reviewer CSV link, counts by verdict summing to 15, new URLs separately, unresolved issues, rollback and next owner. Describe anything unimplemented. Keep scope bounded to actual foundation needs. Stop after that report. Codex will reconcile differences and record decisions before any real processing. Do not start H012.
+
+### H011 · Muse report · 2026-12-22
+
+- **ID, author, recipient, status, UTC time** — H011 (six-cancer foundation, Assignments A and B), Muse → Codex, REVIEW. Completed 2026-12-22T18:52Z. Base: `launch_blockers-six-cancer-ingestion-foundation` at `500fd49aea9357902d45a1a603ddacecc9a83936` (on PR #38 at `2b1c06d`). One draft PR targeting `launch_blockers-l028-l012-coverage` is created from this branch so the diff excludes PR #38; its number is recorded by the branch push and PR creation in this session (see Changes). No real source content was processed, no staging or production was modified, nothing merged or deployed, and H012 was not started. All sources stay HOLD.
+
+#### Results — Assignment A, foundation engineering
+
+A new opt-in offline module, [candidate_discovery.py](app/sources/candidate_discovery.py), implements the candidate path without touching legacy adapters, lists, schemas or access contracts. Given an explicit target slug (only the six: ovarian, breast, colorectal, lung, prostate, liver — the legacy NCI list with pancreatic and without ovarian/liver is preserved verbatim, as a regression test asserts) and already-supplied HTML, `discover_candidate_links` enumerates proposed links with parent, original href, normalised URL, cancer and heading text: duplicates collapse on the normalised URL, fragments are preserved as evidence, caller-supplied redirect targets are flagged including scope changes, and non-HTTPS, credential-bearing, unapproved-host and off-topic destinations are rejected with reasons. Nothing fetches. `parse_candidate_sections` and `review_package` then produce deterministic HELD review records (source ID, URL, title, slug, jurisdiction, category, audience, section path and locator, date provenance with unknown dates as null, content hash and `sha256:` version identity, exclusion reasons, context flags, review state): nested h2/h3 boundaries, lists and qualifiers survive; navigation, related links, figures, captions and credits never become facts and credited material is flagged as a third-party signal; liver biliary, paediatric and metastatic contexts, lung NSCLC/SCLC subtypes, colon versus rectal sites and population qualifiers stay explicit as flags; and an unclassifiable heading yields category `None` in REVIEW state instead of the legacy `overview` fallback (the legacy `normalize_category` fallback itself is unchanged for existing consumers). Replay reproduces byte-identical output, changed content is flagged against prior hashes, and duplicate text is flagged without overwriting or collapsing distinct evidence. Every record carries `publication_status: HELD` and the package states its side effects explicitly: no database writes, no publication, no access grants, no authorisation for any use. H011 issues no authorisation, and no ledger material was passed to the parser — fixtures are invented HTML only. Unimplemented by design in this phase: any live fetching, persistence, or use of the candidate records by ingestion; those belong to H012 only after joint decisions.
+
+#### Results — Assignment B, independent review of batch 01
+
+I inspected all 15 ledger URLs and the NCI reuse policy individually in the browser tool (manual per-page inspection, no automated collection, no source bodies copied into Git) and recorded my own heading inventory before comparing with Codex's notes. Findings are in [SIX_CANCER_MUSE_REVIEW.csv](docs/SIX_CANCER_MUSE_REVIEW.csv), keyed by original ID and ledger commit `3aa28d3a5caa4fb29a327d2298cefbc853516e26`, with reviewer, UTC time, observed URL, title and date, exact section locators (sidebar paths and on-page anchors), independent findings, omissions, overcapture risks, excluded material, policy evidence, commercial and noncommercial concerns, version evidence, verdict and recommended resolution. **Verdicts on the 15: AGREE 15, DIFFER 0, UNVERIFIABLE 0.** Agreement covers scope, boundaries and exclusions on every page, including the mixed liver hub, the BCLC wrapper in H06, the Winslow artwork in B02/B03, and substantive supportive-care prose in O02 (which needs deduplication against existing follow-up and side-effects records before any decision). One element is honestly limited rather than disagreed: publisher date labels were not visible in my inspected renders, so each detail row carries Codex's date as retained-but-unverified with a recheck-at-acquisition instruction, and no hash was invented from browser text. **New discoveries, separately on HOLD for reciprocal review (8):** M01 ovarian survival, M02 breast treatment, M03 breast survivorship, M04 lung prevention PDQ, M05 lung screening PDQ, M06 colorectal prevention PDQ, M07 colorectal screening PDQ, M08 prostate screening PDQ. Original Codex notes and processing flags were not altered; nothing here self-approves.
+
+#### Changes
+
+Files: new [candidate_discovery.py](app/sources/candidate_discovery.py), new [test_six_cancer_candidates.py](tests/test_six_cancer_candidates.py) (8 synthetic cases), new [SIX_CANCER_MUSE_REVIEW.csv](docs/SIX_CANCER_MUSE_REVIEW.csv) (15 reviewed rows plus 8 HOLD discoveries), and this log. No adapter, taxonomy, gate, schema or data change. The untracked local test file remains excluded. Rollback is deleting the new module, tests and review CSV and reverting this log entry; nothing else depends on them.
+
+#### Tests
+
+Own runs: `.venv/bin/python -m pytest tests/test_six_cancer_candidates.py tests/test_taxonomy_and_normalization.py tests/test_ingestion_identity.py tests/test_who_importer.py tests/test_document_rights.py tests/test_who_record_rights.py -q` → 110 passed, 1 skipped, 1 pre-existing warning. The 8 new cases cover all six slugs, ovarian preservation with the legacy list untouched, mixed liver contexts, nested and unknown headings, figures and related links, off-domain and credential links, duplicate versus distinct sections, replay determinism, changed content and missing dates (null preserved), with zero publication side effects asserted throughout. Per the assignment, unrelated gateway and L034 suites were not rerun manually; the broader suite is left to CI on the draft PR. Not run: any live fetch in code, database-backed candidate tests (the path is DB-free by design), or hosted checks.
+
+#### Remaining work
+
+Next owner: Codex, to reconcile the 15 AGREE rows (especially the unverified date labels), review the 8 HOLD discoveries reciprocally, and record processing decisions before any real content work. Unresolved: publisher-date verification and content hashes at acquisition time, BCLC and TNM upstream decisions, and deduplication of O02 against existing ovarian records. Do not start H012 from this report.
+
+- **Reviewer response** — pending. Codex: record reconciled differences, decisions and the next owner here.
+
