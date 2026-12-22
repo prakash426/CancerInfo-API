@@ -1,8 +1,28 @@
 # WHO record-level rights: P0 launch checkpoint
 
+## December 21 staging verification
+
+PR #37 merged into `launch_blockers` at `05bb067ec44605c358e5d6d5f576784df25e0825`. Render reported this revision live on cancerinfo-api-staging at 03:13 UTC on December 22 (December 21 Central). Health and readiness returned HTTP 200 and database connected. The staging service uses production-mode startup settings. Neon staging was checked separately on its non-default branch at schema `0006_shared_rate_limits`.
+
+| Read-only check | Observed result |
+|---|---|
+| 60 original WHO IDs | Five absent, 13 inactive, 38 active and withheld, four active with matching approved status and individual receipt entries |
+| 32 original documents | Four eligible and 28 under review. Six active withheld facts share eligible documents, including #23 alongside approved #22 |
+| Eight quality findings | #16 and #51–54 absent. #21 and #24 quality holds, #1/#17/#19/#28/#34/#42/#45/#57 IARC holds, #23/#58 upstream holds |
+| 13 NCI replacement IDs | All active with eligible documents |
+| Direct staging GET /v1/facts across all 73 IDs in two batches per case | Default and synthetic invalid key each returned HTTP 200, COMMERCIAL, exactly the 13 NCI IDs and no WHO IDs. Default warnings empty. Invalid key produced NONCOMMERCIAL_ACCESS_DENIED |
+
+**Pending for L034** — Repeat the private RapidAPI [released-phase checks](L009_STAGING_RUNBOOK.md#released-phase-verification) on this deployment. The prior PR #36 gateway pass is historical. Keep the [IARC/GCO release gate](IARC_GCO_LAUNCH_GATE.md) open for wider route and publication checks.
+
+No reimport or restoration is needed for this deployment. Before a future import remove the five excluded entries from the private package, recompute inventory counts, check one cancer slug per ID across URLs and validate offline. Keep all 12 affected surviving facts withheld. Never replay historical approvals.
+
+## Historical December 20 evidence
+
+The following is the pre-release record. The four document restorations have already occurred. Do not repeat the historical transaction or checklist.
+
 **As of December 20, 2026 (US Central time).** Staging-only remediation; PR #36 targets `launch_blockers`. The production database, `main`, and hosted production deployment have not been changed. The PR is not merged. The document hold is deliberately retained until the new application is verified on staging.
 
-## Current audit reconciliation
+### December 20 audit reconciliation
 
 | Latest disposition | Original audit count | Active WHO originals | API delivery now | Required next action |
 |---|---:|---:|---|---|
@@ -38,7 +58,7 @@ The default/commercial path cannot return WHO facts, even if someone incorrectly
 
 These are actual staged fact inputs tested against the new branch locally. They are not a hosted Render/RapidAPI test; the PR has not been merged or deployed. No live key was generated, collected, or exposed.
 
-## Release checklist (blocking; only after owner review)
+### Historical pre-restoration checklist (already superseded)
 
 - [ ] Verify green PR checks, including PostgreSQL, and owner merge into `launch_blockers`. Do not merge to `main` or deploy production.
 - [ ] Deploy the accepted integration commit to Render staging; verify health/readiness, exact commit and expected schema. Confirm the existing WHO document hold is still intact.

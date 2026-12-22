@@ -2,7 +2,7 @@
 
 ## Candidate coverage, December 10, 2026
 
-The earlier corrected candidate contained 260 published records across six cancer types, with 320 in the historical approved-noncommercial manifest. Those historical counts do not describe the December 20 staging rights reconciliation. The cancer directory includes entries with no published records. Approved RapidAPI subscribers presenting their assigned CancerInfo key through the gateway can access only individually cleared WHO facts whose source documents are also eligible. Staging currently withholds all audited WHO records; see the [WHO record rights checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
+The earlier corrected candidate contained 260 published records across six cancer types, with 320 in the historical approved-noncommercial manifest. Those historical counts do not describe the December 20 staging rights reconciliation. The cancer directory includes entries with no published records. Approved RapidAPI subscribers presenting their assigned CancerInfo key through the gateway can access only individually cleared WHO facts whose source documents are also eligible. Staging has four individually approved noncommercial WHO facts; see the [WHO record rights checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
 
 ## Basic subscription
 
@@ -44,3 +44,10 @@ The Basic plan has a $0 monthly API subscription, with 1,000 requests per month 
 - [RapidAPI: Connecting to an API](https://docs.rapidapi.com/docs/connecting-to-an-api), Bandwidth Platform Fee section: bandwidth above the included subscription allowance is charged to the consumer.
 
 This policy supersedes earlier unrestricted-access and permanent charge-free promises in project collateral. Prices and limits can change; the published plan governs each subscription.
+
+## December 13 staging access checkpoint
+
+The private listing successfully exercised commercial access with both test subscribers without a CancerInfo key and WHO access only with the approved account/key/gateway combination in tested scenarios. At that checkpoint, gateway response headers showed 500,000-request limits during testing; this is not confirmation of current public pricing or quota enforcement. Reconcile the live plan settings before publication. The optional CancerInfo header is `X-API-Key`, distinct from the marketplace `X-RapidAPI-Key`. PR #34 adds generic denial metadata; see the December 21 staging results and confirm the marketplace schema separately. See [checkpoint](L009_CHECKPOINT_2026-12-13.md).
+
+## IARC/GCO permission decision (December 16 addendum)
+IARC declined the proposed API reuse on November 2, 2026, and allowed direct links. The intended release policy excludes IARC/GCO-derived material from both publication scopes; direct linking only. Enforcement is pending verification under the [blocking launch gate](IARC_GCO_LAUNCH_GATE.md).

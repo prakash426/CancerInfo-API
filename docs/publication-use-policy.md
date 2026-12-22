@@ -78,7 +78,7 @@ Permission chronology (historical licence records and owner decisions unchanged)
 
 Commercial and default API responses exclude WHO; keep commercial approval
 false. Noncommercial delivery requires the approved subscriber and their assigned key, plus the
-existing document-level restrictions **and exact individual WHO structured-fact clearance** in the record gate. As of December 20, the prior 60-record manifest is historical: staging has 32 held documents and four exact noncommercial review receipts awaiting reviewed deployment. See the [P0 checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). No new WHO or third-party permission or API key is granted
+existing document-level restrictions **and exact individual WHO structured-fact clearance** in the record gate. The prior 60-record manifest is historical. Four exact noncommercial approvals and 28 held documents were confirmed on staging on December 21. See the [P0 checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). No new WHO or third-party permission or API key is granted
 by this change. Do not treat research/staging records as cleared public
 data. No further WHO contact is planned at this stage; remaining questions
 stay documented with the existing restrictive behavior retained.
@@ -121,3 +121,6 @@ mandatory notices on category, search and history responses. The original
 paraphrases stay internal; WHO remains permission-pending. Apply migration
 0005 first, deploy the new notice-aware code, then activate the reviewed plan.
 This prevents the preceding release from publishing history without notices.
+
+## IARC / GCO (December 16 addendum)
+The November 2, 2026 written denial covers the proposed structured reuse of IARC material and GCO statistics; direct linking was allowed. The operational release decision is link-only, with no IARC/GCO-derived material authorized for either publication scope. WHO permission does not extend to this source. Verify actual enforcement before launch under the [IARC/GCO blocking gate](IARC_GCO_LAUNCH_GATE.md); this policy entry alone does not establish database or runtime compliance.

@@ -1,5 +1,7 @@
 # Testing and Validation Guide
 
+For current deployment evidence see [December 21 staging verification](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md#december-21-staging-verification). Earlier counts and checkpoint results are historical.
+
 How to verify CancerInfo API locally, in a container and in CI.
 
 ## Automated test suite
@@ -28,7 +30,7 @@ python scripts/export_coverage_matrix.py /path/to/frozen.sqlite > coverage-matri
 
 Each row gives the publication scope, cancer slug, category, record jurisdiction, sorted set of citing source IDs and record count. A record with multiple citations counts once. A zero means the publication gate returned no records for that cancer and category. Sum within one scope at a time. Each scope applies its own document permissions.
 
-The corrected statistics candidate has 25 cancers × 37 categories per scope, including empty combinations. COMMERCIAL totals 260 records across six cancers. NONCOMMERCIAL totals 320 across 21 cancers. The export contains counts only. An editorial reviewer still needs to assess the information in populated categories.
+The historical pre-audit statistics candidate had 25 cancers × 37 categories per scope, including empty combinations. COMMERCIAL totaled 260 records across six cancers. NONCOMMERCIAL totaled 320 across 21 cancers. The export contains counts only. An editorial reviewer still needs to assess the information in populated categories.
 
 ### Prepare the statistics candidate
 
@@ -141,3 +143,7 @@ python scripts/bootstrap.py
 - When `ENVIRONMENT=production` or `CHECK_MIGRATIONS_ON_STARTUP=true`, the API validates that the connected database schema is at Alembic head revision before serving traffic. If unmigrated or unreachable, startup fails with a clean, actionable error.
 - Production environment requires PostgreSQL (`postgresql+psycopg2://`); SQLite and missing connection URLs are rejected at configuration load time.
 - In-flight admin seed endpoint `POST /v1/admin/seed` returns HTTP 403 Forbidden in production, directing operators to use the controlled CLI bootstrap script.
+
+## December 13 L009 checkpoint
+
+See [checkpoint](L009_CHECKPOINT_2026-12-13.md) for verified staging outcomes, PR #34 and CI #89. See [staging acceptance runbook](L009_STAGING_RUNBOOK.md) for repeatable positive, negative and commercial controls. Credential rotation and post-merge staging validation remain open; the working checklist is not release approval.
