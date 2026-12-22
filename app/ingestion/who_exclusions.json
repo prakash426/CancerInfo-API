@@ -1,0 +1,7 @@
+[
+  {"audit": "16", "cancer_slug": "non-hodgkin-lymphoma", "category": "overview", "fingerprint": "528c06dffc8fd13be9a55c66c299a0bca53aaf8177bfabe3d1c94f3c807c711e"},
+  {"audit": "51", "cancer_slug": "melanoma-of-skin", "category": "risk_factors", "fingerprint": "9b3ff1bbb2f42a64d103973cbfa96638c756ea8cfdc25c642280fcfe9402b8f1"},
+  {"audit": "52", "cancer_slug": "melanoma-of-skin", "category": "risk_factors", "fingerprint": "4e616f931a520f8293fa54c0a4f597f8f74df14604b6496614b0520e5e0abfcd"},
+  {"audit": "53", "cancer_slug": "melanoma-of-skin", "category": "statistics", "fingerprint": "a203e34c197e352e6681a5dda864f08e62196d8887a5be221eedb6bfb24ce571"},
+  {"audit": "54", "cancer_slug": "non-melanoma-skin-cancer", "category": "statistics", "fingerprint": "5c07a92a5d20fdbd4259ab432ba8984d542eeffa921e21843ec80a921caa59ed"}
+]
