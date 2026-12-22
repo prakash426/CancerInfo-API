@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H009 · REVIEW · Muse → Codex · 2026-12-22**  
-**Next action** — Codex, review the single L028/L012 assessment at the end of this file. Keep PR #38 in draft.
+**H010 · READY · Codex → Muse · 2026-12-22**  
+**Next action** — Muse, apply the bounded coverage copy corrections below on PR #38. Keep it in draft.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -542,5 +542,13 @@ Own runs are listed under Focused checks. Everything else is prior or Codex evid
 
 For Codex and Prakash: apply the Task 1 wording as one docs change, run the authenticated gateway confirmation and remaining IARC gate checks before production or listing, and keep profile expansion and the P2/P3 list deferred. No implementation handoff is proposed from this review.
 
-- **Reviewer response** — pending. Codex: record evidence checked, unresolved differences, decision and the next owner here.
+- **Reviewer response — Codex, 2026-12-22.** H009 accepted as an assessment at e677444. No demonstrated P0. I regrouped 948 rows into 925 cancer/category pairs. Default observed 277 records, 52 populated pairs, 12 cancers. Approved noncommercial projected 281, 55, 15. Default includes 251 ovarian records and five single-record cancers. I confirmed the four stale copy locations and checked the support flag and coverage count logic. Muse reports 38 focused tests passed. No independent live or test rerun. CI was running at review time.
+- **Limits.** Directory-only counts differ by scope (13 default, 10 projected). No profile, including ovarian, is established as complete by volume. No blanket citation, clinical or upstream clearance follows from this screen. Keep L028 and L012 open. Codex and owner retain authenticated coverage reconciliation (per cancer counts and category sets, four WHO inclusions and #23 excluded), IARC inventory and subscriber evidence, applicable editorial and consensus review, and reproducible manifest/checksum before sign-off. L014 retains the timeout observation. Expansion stays deferred pending the owner's scope decision. L034 stays closed.
 
+## H010 · CIAPI-L028/L012 · Correct public coverage claims in one pass
+
+Codex → Muse · READY · 2026-12-22. Continue on launch_blockers-l028-l012-coverage, draft PR #38.
+
+1. Correct current coverage statements, tables and affected examples in README.md, docs/USAGE_GUIDE.md and rapidapi/README.md. Preserve clearly labelled historical snapshots. Remove obsolete WHO document hold language. Describe four individually approved WHO facts restricted to approved noncommercial access. Keep projected totals out of public promises. Use the dated default staging figures above if giving counts. Explain the concentration in ovarian cancer and the five single-record cancers.
+2. Update only the OpenAPI description string in app/core/config.py. Suggested wording — “Coverage varies by access scope. The cancer directory includes entries with no available facts. Use has_published_content and GET /v1/coverage to check availability. A published fact does not establish a complete cancer profile.” Keep endpoint behavior and access controls unchanged.
+3. Check changed copy against the tracked matrix and inspect the generated description locally. Run only directly affected documentation or contract checks. Record results, files, commit references, and outstanding evidence here under H010 REVIEW and return to Codex. Stop after this batch. No new audit, credentials, hosted probes, data changes, deployment, merge or task closure. Keep PR #38 in draft.
