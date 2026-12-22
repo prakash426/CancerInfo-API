@@ -176,7 +176,7 @@ Every published record traces back to one of these organizations. Each source's 
 | Eurostat | 🇪🇺 | Reuse permitted with exceptions; EU editorial content CC BY 4.0 |
 | World Health Organization (WHO) | 🌐 | CC BY-NC-SA 3.0 IGO, **noncommercial only** |
 
-The live registry, with full reuse policies, is at [`/v1/sources`](https://cancerinfo-api.onrender.com/v1/sources). WHO content is served only to approved noncommercial access and never on the default commercial path. Details: [content rights and attribution](docs/CONTENT_RIGHTS_AND_ATTRIBUTION.md).
+The live registry, with full reuse policies, is at [`/v1/sources`](https://cancerinfo-api.onrender.com/v1/sources). WHO content is eligible only for approved noncommercial access, with an individually cleared fact and eligible source document, and never on the default commercial path. Staging currently retains a document hold pending reviewed deployment and access verification. Details: [content rights and attribution](docs/CONTENT_RIGHTS_AND_ATTRIBUTION.md) and the [WHO record rights checkpoint](docs/WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md).
 
 ### Coverage
 

@@ -1,5 +1,7 @@
 # L009 issue and resolution log
 
+For current deployment evidence see [December 21 staging verification](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md#december-21-staging-verification). Earlier counts and checkpoint results are historical.
+
 | Issue | Resolution / evidence | Status |
 |---|---|---|
 | Initial staging PostgreSQL connection failure | Certificate-bundle check revised; connection succeeded. Exact original error and certificate change not retained. | Resolved per project history |

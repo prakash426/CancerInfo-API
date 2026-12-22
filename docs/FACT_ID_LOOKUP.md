@@ -1,5 +1,7 @@
 # Fact ID lookup
 
+For current deployment evidence see [December 21 staging verification](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md#december-21-staging-verification). Earlier counts and checkpoint results are historical.
+
 `GET /v1/facts?ids=<comma separated IDs>` resolves up to 50 content record and consensus item IDs for saved citation revalidation. It returns `{"data": [...], "meta": {...}}`. Each item uses the same `SearchResultItem` schema and serializer as `/v1/search`, including cancer, record, consensus and source fields. The request order is retained; repeated IDs appear once. Lookup results have an empty `matched_terms` list because no text query was run.
 
 Unknown, inactive and withdrawn IDs are omitted. The response remains HTTP 200, including when no IDs resolve. Missing, empty or malformed ID lists and lists over 50 return the existing HTTP 422 `VALIDATION_ERROR` envelope. The route uses the same request headers, rate limit, publication use key and rights gates as the other public endpoints. No database migration or new configuration setting is required.

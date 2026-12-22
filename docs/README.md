@@ -34,3 +34,5 @@
 - [Staging acceptance runbook](L009_STAGING_RUNBOOK.md)
 
 - [IARC/GCO exclusion — mandatory launch gate](IARC_GCO_LAUNCH_GATE.md)
+
+- [December 21 staging verification](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md#december-21-staging-verification)

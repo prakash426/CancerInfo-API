@@ -2,6 +2,29 @@
 from datetime import datetime
 
 from app.models import SourceDocument
+from app.models import WhoFactProvenance
+from app.core.who_record_rights import WHO_APPROVED, review_snapshot
+
+
+def approve_test_who_fact(db, doc, record, link):
+    """Synthetic exact record approval; never use this helper on actual data."""
+    provenance = WhoFactProvenance(
+        content_record_id=record.id, rights_review_status=WHO_APPROVED,
+        heading_path="Synthetic test heading", source_locator="Synthetic locator",
+    )
+    db.add(provenance)
+    db.flush()
+    receipt = review_snapshot(record, link, doc, provenance)
+    receipt.update(
+        reviewer="Synthetic test fixture",
+        reviewed_at="2026-12-20T00:00:00+00:00",
+        rights_evidence_url="https://example.invalid/test-only-rights",
+        permission_reference="Synthetic testing only",
+        decision_notes="Synthetic reviewed structured fact",
+    )
+    doc.publication_record_reviews = {record.id: receipt}
+    db.flush()
+    return provenance
 
 
 def approve_test_document(doc):

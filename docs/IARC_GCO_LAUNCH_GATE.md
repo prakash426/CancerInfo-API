@@ -17,4 +17,4 @@ Operational decision: LINK_ONLY for this scope; no commercial or noncommercial d
 - [ ] Review public portal, README, OpenAPI examples, RapidAPI catalog and published coverage claims for IARC-derived material or unsupported claims. Reconcile source rights register and consumer terms; preserve original evidence privately.
 - [ ] Record audited candidate and deployed SHA, database snapshot identity, test cases, redacted outputs, timestamps, outstanding exceptions and owner approval. No unresolved exposure or ambiguous provenance may pass the gate.
 
-No audit or staging validation is claimed by this entry. Do not merge to main, deploy production, publish the listing or close launch acceptance until this gate is passed. Notion and Drive updates remain deferred.
+The [December 21 staging verification](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md#december-21-staging-verification) confirms 24 IARC holds and two direct-origin controls. Wider checks remain open. Do not merge to main, deploy production, publish the listing or close launch acceptance until this gate is passed. 

@@ -1,5 +1,7 @@
 # Administrator verification and Render release gates
 
+For current deployment evidence see [December 21 staging verification](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md#december-21-staging-verification). Earlier counts and checkpoint results are historical.
+
 ## Credential check
 
 GET /v1/admin/verify accepts the existing X-Admin-Key or Authorization: Bearer header. Valid credentials return HTTP 200 with data.authenticated=true in the standard envelope; missing or invalid credentials return 401. The endpoint does not depend on a corpus session, run ingestion, seed data, or return credentials, client addresses, or environment values. Responses use private, no-store caching. Normal request accounting still applies, so production verification can update ephemeral rate counters and can return 429 or 503. It is not a database readiness probe.
