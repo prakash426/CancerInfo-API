@@ -224,6 +224,15 @@ def test_ovarian_preservation_and_legacy_list_untouched():
         "prostate-cancer", "pancreatic-cancer"]
 
 
+def test_section_nav_layout_class_is_not_navigation():
+    html = ('<main class="contentzone has-section-nav"><h1>T</h1>'
+            "<h2>Symptoms</h2><p>Real section text.</p>"
+            '<div class="related-links"><p>Related text</p></div></main>')
+    (record,) = parse_candidate_sections(
+        "https://www.cancer.gov/types/liver/x", "liver-cancer", html)
+    assert record["text"] == "Real section text."
+
+
 def test_missing_review_inputs_stay_held_without_side_effects():
     package = review_package("https://www.cancer.gov/types/liver/x",
                              "liver-cancer", DETAIL)

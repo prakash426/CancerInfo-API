@@ -225,9 +225,13 @@ def parse_candidate_sections(url, cancer_slug, html, metadata=None):
                 return True
             if parent.name in ("figure", "figcaption"):
                 return True
-            classes = " ".join(parent.get("class") or []).lower()
+            # Whole class tokens only: layout classes such as
+            # "has-section-nav" on <main> are not navigation blocks.
+            tokens = [token.lower()
+                      for token in (parent.get("class") or [])]
             node_id = (parent.get("id") or "").lower()
-            if "related" in classes or "nav" in classes \
+            if any(token in ("nav", "navigation", "related")
+                   or token.startswith("related-") for token in tokens) \
                     or "related" in node_id:
                 return True
         return False
