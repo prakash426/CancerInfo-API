@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H013 · BLOCKED (production target incident) · Codex → Prakash · 2026-12-23**  
-**Next action** — Prakash: authorize a narrowly scoped read-only production verification of the manifest IDs and related rows; no cleanup, ingestion, activation, deployment, merge, or H014 until explicitly decided. PR #40 stays draft.
+**H013 · BLOCKED (production cleanup approval pending) · Codex → Prakash · 2026-12-23**  
+**Next action** — Prakash: decide whether to authorize the exact 16-record production batch cleanup documented below. Read-only audit complete. No deletion, staging retry, activation, deployment, merge or H014 without the applicable approval. PR #40 stays draft.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -912,3 +912,46 @@ The successful H013 transaction's host as recorded by Muse **exactly matches the
 **Proposed recovery, owner approval required:** (1) Prakash authorizes *read-only* queries on specifically identified production branch `br-autumn-bonus-anuwttlj`, `neondb`, restricted to the 16 immutable manifest IDs, six associated documents, exact content hashes, citations, versions, active/publication flags and other references/dependencies; establish actual affected rows and whether they remain nonpublic. Report precise findings and smallest safe rollback; don't infer that every reported row still exists. (2) Seek explicit owner approval for a manifest-scoped guarded production cleanup only after readback, verifying exact identities, inactive status, no unrelated references, and rollback plan; never delete other data, reset branch or restore a full database. (3) Independently reconfigure Muse's private staging connection against the verified staging endpoint metadata, enforce an exact host-to-project-and-branch preflight before any mutation, and seek explicit approval of the held staging retry; preferably Codex executes with explicit project/branch parameters and Muse reviews evidence. Do not store credentials in Git or paste in chat. Maintain all previous rights holds. No publishing, H014 or broader ingestion until incident disposition and corrected H013 reviewed.
 
 No additional editorial or source review is needed. Next owner: Prakash for permission for step 1 only.
+
+
+### H013 · Codex authorized production read-only audit · 2026-12-22 (America/Chicago) / 2026-12-23 UTC
+
+Prakash explicitly authorized the narrowly scoped **read-only** audit after the confirmed production target incident. Rechecked the control-plane endpoint mapping before SQL: project `dawn-poetry-29889457`; production branch `br-autumn-bonus-anuwttlj`; compute `ep-sparkling-brook-an0dl58y`; database `neondb`. All production SQL calls used these exact explicit project, branch, compute and database parameters. Two SELECTs only: exact 16 manifest IDs joined to source links, documents and versions including scoped dependency counts; FK catalog query restricted to dependencies of the four affected tables. No edits, deletes, activation, receipt changes, migration, deployment or staging retry. No production content text copied into this log.
+
+**Independent observations:** 16/16 manifest record IDs returned untruncated, matching cancer/category, normalized actual content hash, stored version hash, citation URL, document URL and exact snapshot hash. 2 ovarian + 14 liver. 16 unique citation IDs, 16 unique version IDs, six unique document IDs. All 16 records are inactive, version number 1 and exact version text matches current record. Each document is REVIEW_REQUIRED, redistribution/commercial/noncommercial/derived-summary approval false, approved type list empty, review receipts null; NCI credit and adaptation citation present. No WHO provenance rows for these IDs, no consensus source links to these documents, no citations by non-batch records to these six document IDs. Actual FK catalog confirms exactly the relevant dependencies: content_sources, content_versions, who_fact_provenance -> content_records; content_sources and consensus_fact_sources -> source_documents. No declared incoming FKs to content_sources or content_versions. All observed dependent rows are included in the proposed cleanup set. These states fail the existing PublicEvidence.records and document gates in both scopes; no active/publication-eligible pilot row observed. No live hosted gateway probe or historical-access-log audit was authorized/performed, so do not claim proof about every deployed endpoint or past exposure. No unrelated records were inspected beyond dependency counts.
+
+**Exact production cleanup set (metadata only, not an authorization):**
+
+| Candidate | Record ID | Citation ID | Version ID | Document ID |
+|---|---|---|---|---|
+| H012-16 | `2637b5e3-8460-4c44-b3b7-97a77ea0e2ae` | `efc6144c-df00-4974-bc85-4f036cf05458` | `2c61449d-a6af-4c8b-b26b-680e166ed766` | `1002e902-51f9-4475-acfd-b339825190a1` |
+| H012-02 | `38e268be-ba64-48fa-aa3e-445e5a11bfc1` | `c725ae97-8d01-4e10-85e1-7f987a86e6c4` | `4132a060-4a97-4bc2-905f-a5be87997897` | `223674cf-3691-4b29-81a0-9bda177fa643` |
+| H012-05 | `4187aff2-6244-44ea-ad94-186aacf6bd23` | `0b6dd71c-a8a0-4a91-9071-cf9860840861` | `e56f40cd-76e5-4a13-be6d-4f70a6c65db7` | `ad93182a-9c62-408a-bcbb-9cc3d3921559` |
+| H012-20 | `4392e5c3-3e83-4841-a046-e006f93268a7` | `43467b0e-7818-49c6-a071-5da7fa658fcd` | `14bd5863-538b-45bd-9a9a-128913a725c4` | `1002e902-51f9-4475-acfd-b339825190a1` |
+| H012-21 | `519d8390-77ec-4d3b-ac5f-ee79b7c3ac30` | `4d2cf295-a57b-4389-8740-e29bf64cc913` | `71f85434-7860-4c0d-a863-0417815e8dbf` | `1002e902-51f9-4475-acfd-b339825190a1` |
+| H012-07 | `60b86091-1abf-4eda-a4d9-6786dc176092` | `e60ceac6-fac0-40f1-93d8-14129d9f91ea` | `d59a2517-4e33-4650-b3c3-c0ec960290f1` | `3c547c67-c2c0-4b23-a2e0-6627cca39461` |
+| H012-06 | `61070fa6-e9b1-4978-b142-aec97bf46121` | `cf28b394-d15c-48b3-bed3-87a5c772b5b4` | `a82baae1-f494-44b2-9138-a34278d2ac83` | `ad93182a-9c62-408a-bcbb-9cc3d3921559` |
+| H012-13 | `7036007e-a409-4b9e-8e2a-ff307c1a6caf` | `6e4adbdb-9e4a-42a5-8c29-ed3a7f297d86` | `a7da8be0-b512-4a9d-8532-44e4fe346266` | `4b8db006-a239-4126-95ae-4729c6b0a1c8` |
+| H012-17 | `78f5a648-5c64-4b62-b647-f22264336c05` | `153325ec-165c-41fd-8954-fdde5e0fed17` | `b0c5cf18-5841-496f-bee1-a3881cf7ba3e` | `1002e902-51f9-4475-acfd-b339825190a1` |
+| H012-19 | `8a6e0982-7399-443d-bc00-3a867e529f1d` | `d9c9de33-f2bd-4d83-9bc8-a10f56996bab` | `dda14f77-9ec8-4487-bd5a-c2e752fd50ac` | `1002e902-51f9-4475-acfd-b339825190a1` |
+| H012-08 | `a1cbd253-3db0-43a9-9279-8aada43b706a` | `2cee7a15-d41e-4234-ab7c-8ecae1b5a33f` | `126bb20f-e4c9-4730-8eda-ad92a5557b74` | `e36adb00-a89d-429a-8ea5-37b413a133e3` |
+| H012-18 | `a7bb3b66-b28c-4180-bb78-e00da5315d0d` | `59794f27-d873-4c47-a5dd-1cf1a60dbf80` | `1c22d045-aecd-491e-a69a-0e748afbd7b9` | `1002e902-51f9-4475-acfd-b339825190a1` |
+| H012-01 | `addb3521-0e76-4247-a55f-090b5a066e3b` | `3dc2d747-f2fa-49a3-831b-5e48390112c6` | `8ffb5502-d90e-45a1-926a-ac31b88c929e` | `223674cf-3691-4b29-81a0-9bda177fa643` |
+| H012-15 | `d6e30106-c4f4-4307-b1c5-b116e22fea6e` | `3668ffb7-e8e6-4545-b522-5c24fbaf95c9` | `aa529aaa-22ed-411f-9c32-381ee8e78483` | `1002e902-51f9-4475-acfd-b339825190a1` |
+| H012-14 | `d8f267b9-bdef-4d32-869b-0a2369d79304` | `06310e35-b6b7-4ce9-8523-e04767c286e3` | `cf5e16ae-73e7-45b9-ac9f-6463041731b1` | `1002e902-51f9-4475-acfd-b339825190a1` |
+| H012-04 | `e80acc9d-69f3-4dd9-b494-92b3dd66b2a9` | `24e3740b-cb2c-4ba3-a823-b8348885d772` | `21e7b684-7520-4791-aa46-b2d44c80cde8` | `ad93182a-9c62-408a-bcbb-9cc3d3921559` |
+
+| Document ID | Original title | Batch citations | Exact snapshot SHA-256 |
+|---|---|---:|---|
+| `1002e902-51f9-4475-acfd-b339825190a1` | Liver Cancer Treatment | 8 | `a6d2c06d006c3922287f88c9db3f950ce593e22d807e6a9d30cb4cae86ec2615` |
+| `223674cf-3691-4b29-81a0-9bda177fa643` | Living with Ovarian Cancer | 2 | `57334a83b75f0168fda795de2cfe0a3a4753aea302ceae0792b24dd0f9c0321d` |
+| `ad93182a-9c62-408a-bcbb-9cc3d3921559` | What Is Liver Cancer? | 3 | `140366c5bf44a152be48ad6c6685411c3f6d3bdac9185fce8bb63b739eb4727e` |
+| `3c547c67-c2c0-4b23-a2e0-6627cca39461` | Liver Cancer Causes, Risk Factors, and Prevention | 1 | `b4ed66eb469cb0e81ef169571de3711191b60b65c9d69fca5ea6f5426d955c67` |
+| `4b8db006-a239-4126-95ae-4729c6b0a1c8` | Liver Cancer Diagnosis | 1 | `0dab56fff5f54bf3420772596011963a80ced70589573f423e8f88dd10ad4e95` |
+| `e36adb00-a89d-429a-8ea5-37b413a133e3` | Liver Cancer Screening | 1 | `f26203a5592c776cbcb36ec8ddd8282b1e97d2e4c9129d22defd5e0df45b5d48` |
+
+**Recommendation:** targeted rollback of the erroneous pilot insertions, not a full database restore or branch reset. If Prakash separately approves the cleanup, first preserve the exact pre-delete row images privately (no secrets or raw data in Git). In one guarded transaction pinned to the exact production project/branch/compute/db above, lock/revalidate the precise allowlisted IDs and expected counts, all content and snapshot hashes against H012/H013 manifests, inactive/held state, matching one-to-one record/citation/version relationships, and absence of additional dependent records or shared document use. Abort and rollback on any mismatch or new dependency. Delete only the 16 allowlisted citations and 16 versions, then 16 content records, then six now-unreferenced held documents; assert exact affected count for each table, no cascade outside these IDs, all target IDs absent before commit, unchanged unrelated data, and verify postcommit via one targeted readback. No updates to existing records, rights decisions, WHO/IARC holdings, source registry, schema or other data. Preserve old manifest as incident evidence rather than reusing its IDs for staging.
+
+**Staging retry correction (not started):** enforce actual Neon endpoint mapping, not name-stem guesses. Staging compute `ep-wandering-hat-anxlftlh` on `br-spring-mode-ann0fr3z` is the only allowed target. Additional concrete mapping observations from production readback: all 16 ContentRecord.country_code values are null; H012 metadata specifies US jurisdiction, so preserve source jurisdiction using existing model/compatibility semantics and document any category policy rather than dropping context inadvertently. Version change_reason is plain text with candidate ID, short snapshot hash and section locators, not the structured JSON snapshot consumed by PublicEvidence.version_source; it would remain hidden even after normal document eligibility. Correct this in the actual staging import using the existing version-provenance format and preserve all input hashes and locators, not a schema redesign. No source/editorial re-review. Do not start a staging write during this production incident.
+
+**Decision pending:** explicit owner approval to delete the exact 16 + 16 + 16 + 6 rows in the confirmed production target only. Previous approval was read-only. Neither rollback nor retry has been executed. H013 remains BLOCKED, PR #40 remains draft, no H014.
