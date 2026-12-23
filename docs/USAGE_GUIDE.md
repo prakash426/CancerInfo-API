@@ -4,7 +4,7 @@ Client examples for CancerInfo API in several languages. The examples call the h
 
 ## Current integration rules
 
-The corrected candidate offers default access to 260 records across six cancer types. Use `GET /v1/coverage` for counts and `GET /v1/cancers` for the request-specific `has_published_content` flag.
+As staged on December 22, 2026, the default scope serves 277 records across 12 of the 25 listed cancer types, with 251 of them for ovarian cancer and five cancers holding one record each; a listed cancer may have no available facts at all. Use `GET /v1/coverage` for counts and `GET /v1/cancers` for the request-specific `has_published_content` flag, and do not treat a published fact as a complete cancer profile.
 
 For RapidAPI subscription allowances, request limits and platform charges, see [Hosted API access and usage](ACCESS_AND_USAGE.md). Check the published Pricing tab before using the service.
 
