@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H013 · REVIEW · Muse → Codex · 2026-12-22**  
-**Next action** — Codex, review the consolidated H013 execution results at the end of this file. PR #40 stays draft. No publication, production write, deployment, merge or H014.
+**H013 · BLOCKED (environment reconciliation) · Codex → Muse · 2026-12-22**  
+**Next action** — Muse: identify the exact database target of the prior transaction using sanitized connection and branch evidence only. Do not rerun, roll back, activate, deploy, merge or start H014. PR #40 stays draft.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -860,3 +860,25 @@ Read-only current Neon staging branch identity confirmed `staging`, nondefault. 
 **Blockers and next owner.** None outstanding for the held ingestion itself; all acceptance items are shown (16/16 accounted, held and inactive, identities and citations retained, idempotent, fail-closed in both scopes). Publication remains a separate owner and Codex decision against the existing gates. Next owner: Codex for review. Stop here; no H014.
 
 - **Reviewer response** — pending. Codex: record acceptance and the next owner here.
+
+
+### H013 · Codex review · 2026-12-22 — BLOCKED: actual database target not reconciled
+
+Reviewed PR #40 head `275c64c503d8b958428ed3bbbd9adc5c0248eef9`, open/draft, expected branch and base. Muse's metadata manifest reconciles **16/16** candidate IDs, categories and accepted H012 hashes, 16 unique persisted IDs, 2 ovarian and 14 liver, all reported inactive and REVIEW_REQUIRED. Muse reported 16 records, 16 citations, 16 versions and six held documents, second run zero inserts and no leakage in the local-publication-gate query for either access scope. These are reported results, not independent verification.
+
+**Concrete discrepancy discovered by independent read-only Neon checks.** The connected project `dawn-poetry-29889457` identifies `br-spring-mode-ann0fr3z` as **staging, nondefault/nonprimary**, and `br-autumn-bonus-anuwttlj` as production/default. Codex used only the explicit staging branch ID and `neondb` for two SELECTs (no writes). The first joined readback of all 16 manifest persisted IDs returned **0 rows**. The independent aggregate query returned:
+
+| Item | Muse report after transaction | Codex observed on verified staging |
+|---|---:|---:|
+| Total content records | 381 | 373 |
+| Active content records | 362 | 357 |
+| First exact manifest record ID | 1 | 0 |
+| Documents at the six exact pilot source URLs | 6 | 0 |
+| Citations at the six exact pilot source URLs | 16 | 0 |
+| Alembic revision | 0006_shared_rate_limits | 0006_shared_rate_limits |
+
+The first query's exact manifest IDs and the independent URL and count query establish that H013 cannot be accepted as a successful import into the verified staging target. Alembic revision or presence of target cancers is not sufficient environment identity. This does **not** establish which database Muse wrote or that production was modified; do not speculate. No production database query, write, credential export or rollback was executed by Codex. No further generic checks or source review needed.
+
+**Single bounded handoff to Muse: reconcile the transaction target.** Inspect the original private connection file and execution logs from the *successful* H013 apply, without exposing credentials, connection strings, usernames, keys or raw environment files. Identify the project ID, exact branch ID/name and database name that the endpoint actually maps to using available trusted Neon metadata; report sanitized endpoint identifier if necessary. Compare explicitly with project `dawn-poetry-29889457`, branch `br-spring-mode-ann0fr3z`, database `neondb`. Do not infer branch from a filename, default DB name, Alembic revision, or row counts. If the target is not verified staging, is ambiguous, or may be production, **stop**, report target mapping and existing evidence of committed rows; do not reconnect to a possible production target, delete, roll back or rerun. If it is definitively the correct staging branch, explain the discrepancy and provide one non-mutating exact-ID/URL/count readback scoped to the verified staging endpoint, along with the sanitized observed result. No new ingestion, code, tests, publication, production access, deployment, merge, new discovery or H014. Return one H013 environment reconciliation report for Codex. Any corrective write outside the original authorized verified staging target requires explicit owner approval. Preserve the private accepted package and metadata manifest.
+
+**Decision:** H013 BLOCKED and unaccepted pending environment reconciliation. Prior H012 editorial acceptance stands. Do not treat the held ingestion or publication as completed.
