@@ -3,11 +3,27 @@ Source Adapter Base Architecture (Section 9)
 """
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime, time, timezone
 from typing import Any, Dict, List, Optional, Tuple
 import httpx
 from app.normalization.hash import compute_content_hash
 from app.normalization.taxonomy import normalize_category
+
+
+def publisher_datetime(value) -> Optional[datetime]:
+    """Normalize explicit publisher metadata to the database's naive UTC format."""
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value.strip())
+        except ValueError:
+            return None
+    if isinstance(value, datetime):
+        if value.tzinfo is not None:
+            return value.astimezone(timezone.utc).replace(tzinfo=None)
+        return value
+    if isinstance(value, date):
+        return datetime.combine(value, time.min)
+    return None
 
 
 @dataclass

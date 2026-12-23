@@ -6,7 +6,7 @@ This document defines the stable response behavior of the public API. It does no
 
 Exact cancer ID and slug take precedence. Canonical names and space/hyphen variations resolve deterministically. Only aliases with `review_status=APPROVED` may resolve. Multiple reviewed aliases identifying different cancers return HTTP 409 with `AMBIGUOUS_CANCER`; use a canonical ID or slug. Unknown or unreviewed-only identifiers return 404 `CANCER_NOT_FOUND`.
 
-Public category parameters accept canonical categories, their space/hyphen forms, and explicit entries in `CATEGORY_ALIASES`. Unknown categories return 404 `CATEGORY_NOT_FOUND`. Document-heading heuristics remain confined to ingestion. A valid category without content returns 200 with empty collections and zero record totals.
+Public category parameters accept canonical categories, their space/hyphen forms, and explicit entries in `CATEGORY_ALIASES`. Unknown categories return 404 `CATEGORY_NOT_FOUND`. Document-heading heuristics remain confined to ingestion. A valid category without content returns 200 with an empty `records` array and zero record totals. The optional consensus fields can be null.
 
 ## Country and filtering
 
@@ -23,6 +23,10 @@ Search adds optional `page` (default 1, minimum 1) while retaining `limit` (defa
 Category `page` and `limit` paginate `records`. Legacy `items` remain a separate unpaginated consensus collection, with `consensus_summary.total_items` recording its size. Category pagination totals count records; `meta.result_count` counts returned records plus returned consensus items. Duplicate citations cannot duplicate record totals. Cancer-list order uses canonical name then ID.
 
 Current search ranking materializes matching results before slicing. Large-corpus optimization and load testing are tracked separately; these tests do not establish load performance.
+
+## Version history
+
+Version source notices use the recorded URL, title, attribution, publisher update date, and copy date when available. Older records can have null historical fields. Current publication rights still gate every response. Current reuse conditions and any differing `required_attribution` apply when reusing historical content.
 
 ## Errors and compatibility changes
 
@@ -42,9 +46,9 @@ Ordinary application responses carry request ID, response time, rate limits, dis
 
 The current runtime OpenAPI contains 18 paths: 15 public and 3 administrative. Framework documentation, root and probe aliases are separate routes excluded from that inventory. The newer fact ID lookup retains the `SearchResultItem` shape for saved citations, returns `data` and `meta` without pagination, omits unknown or withdrawn IDs with HTTP 200, and accepts up to 50 comma separated IDs. See [fact ID lookup](FACT_ID_LOOKUP.md).
 
-- Administrative: `POST /v1/admin/verify`
-- Administrative: `POST /v1/admin/ingest`
-- Administrative: `POST /v1/admin/seed`
+- Administrative: `GET /v1/admin/verify`
+- Administrative: `POST /v1/admin/ingest` (disabled in production until the corrected ingestion implementation is separately accepted)
+- Administrative: `POST /v1/admin/seed` (disabled in production)
 - Public: `GET /v1/cancers`
 - Public: `GET /v1/cancers/{cancer}`
 - Public: `GET /v1/cancers/{cancer}/sections`
@@ -60,3 +64,11 @@ The current runtime OpenAPI contains 18 paths: 15 public and 3 administrative. F
 - Public: `GET /v1/facts`
 - Public: `GET /v1/sources`
 - Public: `GET /v1/sources/{id}`
+
+### Citation dates
+
+New adapter records preserve an unknown or malformed publisher update as `null`. A fetch records retrieval time. Verification requires separate evidence. Older records can contain operational timestamps from previous importers. A timestamp alone does not establish clinical review or freshness.
+
+## Publication feedback (PR #34)
+
+Standard successful content envelopes include `meta.publication_use` (`COMMERCIAL` or `NONCOMMERCIAL`) and `meta.warnings`. An explicitly supplied `X-API-Key` that fails the approved gateway/subscriber/key binding gives one generic `NONCOMMERCIAL_ACCESS_DENIED` warning while preserving HTTP status and commercial-only filtering. Absent keys and valid approvals give an empty warning array. See [publication policy](publication-use-policy.md). The public export matched the runtime schema in CI #89; post-merge live staging verification remains pending. See [L009 checkpoint](L009_CHECKPOINT_2026-12-13.md).

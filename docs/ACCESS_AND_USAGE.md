@@ -1,5 +1,9 @@
 # Hosted API access and usage
 
+## Candidate coverage, December 10, 2026
+
+The earlier corrected candidate contained 260 published records across six cancer types, with 320 in the historical approved-noncommercial manifest. Those historical counts do not describe the December 20 staging rights reconciliation. The cancer directory includes entries with no published records. Approved RapidAPI subscribers presenting their assigned CancerInfo key through the gateway can access only individually cleared WHO facts whose source documents are also eligible. Staging has four individually approved noncommercial WHO facts; see the [WHO record rights checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). Use `/v1/coverage` for current counts; the published corpus governs, not marketing copy.
+
 ## Basic subscription
 
 Owner-confirmed configuration and screenshots, October 2, 2026:
@@ -20,6 +24,12 @@ These are the owner-reported plan settings, not proof of gateway enforcement or 
 
 The repository's MIT license covers software. It does not establish hosted service pricing or grant blanket permission to reuse third-party source content. Preserve citations and follow the applicable source restrictions and approved service terms. Document-level rights decisions are described in [Content rights and attribution](CONTENT_RIGHTS_AND_ATTRIBUTION.md).
 
+## Service access versus downstream rights
+
+API access, including any paid subscription tier, is access to the hosted service only. It does not grant downstream redistribution, sublicensing or extraction rights beyond what each response citation states in `publication_status`, `reuse_conditions`, `commercial_redistribution_allowed`, `noncommercial_redistribution_allowed`, `approved_publication_content_types`, `attribution_text` and `rights_evidence_url`. The server cannot technically determine how a developer will use, store or republish data after delivery; downstream compliance is a contractual obligation on the consumer, not a technically enforced guarantee.
+
+WHO-gated content (permission 202610792, approved subscribers with their assigned keys only): paid API access does not by itself invalidate the permission, and WHO-derived outputs may be incorporated into third-party applications within the existing licence, but no independent WHO sublicensing rights are granted. Standalone WHO redistribution and unrestricted extraction remain prohibited. Commercial and default responses exclude WHO entirely.
+
 ## Support
 
 Use the RapidAPI inbox for API support. The owner has chosen to check messages once daily. No guaranteed response time or continuous support coverage is promised. The contact email was confirmed by the owner; published routing has not been independently rechecked.
@@ -34,3 +44,10 @@ The Basic plan has a $0 monthly API subscription, with 1,000 requests per month 
 - [RapidAPI: Connecting to an API](https://docs.rapidapi.com/docs/connecting-to-an-api), Bandwidth Platform Fee section: bandwidth above the included subscription allowance is charged to the consumer.
 
 This policy supersedes earlier unrestricted-access and permanent charge-free promises in project collateral. Prices and limits can change; the published plan governs each subscription.
+
+## December 13 staging access checkpoint
+
+The private listing successfully exercised commercial access with both test subscribers without a CancerInfo key and WHO access only with the approved account/key/gateway combination in tested scenarios. At that checkpoint, gateway response headers showed 500,000-request limits during testing; this is not confirmation of current public pricing or quota enforcement. Reconcile the live plan settings before publication. The optional CancerInfo header is `X-API-Key`, distinct from the marketplace `X-RapidAPI-Key`. PR #34 adds generic denial metadata; see the December 21 staging results and confirm the marketplace schema separately. See [checkpoint](L009_CHECKPOINT_2026-12-13.md).
+
+## IARC/GCO permission decision (December 16 addendum)
+IARC declined the proposed API reuse on November 2, 2026, and allowed direct links. The intended release policy excludes IARC/GCO-derived material from both publication scopes; direct linking only. Enforcement is pending verification under the [blocking launch gate](IARC_GCO_LAUNCH_GATE.md).

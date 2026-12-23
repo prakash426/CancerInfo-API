@@ -1,5 +1,7 @@
 # Testing and Validation Guide
 
+For current deployment evidence see [December 21 staging verification](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md#december-21-staging-verification). Earlier counts and checkpoint results are historical.
+
 How to verify CancerInfo API locally, in a container and in CI.
 
 ## Automated test suite
@@ -16,7 +18,31 @@ Covered areas include cancer and category resolution, search ranking and paginat
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every pull request to `main`. It rejects tracked local data and credentials, installs the hash-locked dependencies, runs the full suite on SQLite, re-runs the database-sensitive tests against PostgreSQL 15, applies migrations with an `alembic check` drift test, exercises the bootstrap CLI (including repeat refusal) and validates the Docker image.
+`.github/workflows/ci.yml` runs on pull requests to `launch_blockers`, `main` and `master`. It rejects tracked local data and credentials, installs the hash-locked dependencies, runs the full suite on SQLite, re-runs the database-sensitive tests against PostgreSQL 15, applies migrations with an `alembic check` drift test, exercises the bootstrap CLI (including repeat refusal) and validates the Docker image.
+
+## Reproduce the frozen release coverage matrix
+
+Run the export against a frozen SQLite copy. It opens the file read-only and counts both publication scopes in one database snapshot.
+
+```bash
+python scripts/export_coverage_matrix.py /path/to/frozen.sqlite > coverage-matrix.csv
+```
+
+Each row gives the publication scope, cancer slug, category, record jurisdiction, sorted set of citing source IDs and record count. A record with multiple citations counts once. A zero means the publication gate returned no records for that cancer and category. Sum within one scope at a time. Each scope applies its own document permissions.
+
+The historical pre-audit statistics candidate had 25 cancers × 37 categories per scope, including empty combinations. COMMERCIAL totaled 260 records across six cancers. NONCOMMERCIAL totaled 320 across 21 cancers. The export contains counts only. An editorial reviewer still needs to assess the information in populated categories.
+
+### Prepare the statistics candidate
+
+The release worksheet matched 49 ovarian statistics to source observations. The candidate adds context to 40 Australian rates, seven Canadian trends and two European counts. Four other Canadian records remain stored and inactive because each could refer to two distinct source vectors. Their historical versions remain available to the operator.
+
+With the frozen SQLite snapshot, the retained L027 observations database and the reviewed private ID map (`matches.json`), run the following command from this checkout. Supply a fresh output filename in a private directory.
+
+```bash
+python scripts/prepare_statistics_candidate.py frozen.db l027-reviewed-candidate.db matches.json candidate.db
+```
+
+The builder checks the three input fingerprints, creates a new SQLite file and appends one audit version per affected record. IDs, citation dates and rights decisions are preserved. Rebuilding records a new creation time and version ID for each audit entry. Use the digest of the specific verified candidate when handing it to staging. Run the coverage export above against the output.
 
 ## HTTP smoke test
 
@@ -96,7 +122,7 @@ alembic current
 # Run migrations to head
 alembic upgrade head
 ```
-- Migrates all 11 current-model tables without altering or dropping legacy tables.
+- Migrates all 13 application-managed tables without altering or dropping legacy tables.
 - Legacy table `cancer_content` (5,628 rows, 22 columns) is strictly preserved and excluded from Alembic autogenerate schema changes via `include_object` filters.
 
 ### Controlled CLI bootstrap
@@ -110,10 +136,14 @@ python scripts/bootstrap.py
 - The bootstrap script validates that the database is at Alembic head revision.
 - Refuses to run against populated current-model databases to prevent data corruption or duplicate rows.
 - Runs entirely within a single atomic database transaction. If any error occurs, the entire operation is rolled back with zero leftover rows.
-- Seeds all 191 baseline records across sources, cancers, aliases, source documents, content records, citations, and consensus facts with full provenance.
+- Seeds 203 development baseline rows across sources, cancers, aliases, source documents, content records, citations, and consensus facts with full provenance.
 
 ### Production startup safety
 - Startup `lifespan` in `app/main.py` is strictly non-mutating: it never calls `Base.metadata.create_all` and never calls `seed_database`.
 - When `ENVIRONMENT=production` or `CHECK_MIGRATIONS_ON_STARTUP=true`, the API validates that the connected database schema is at Alembic head revision before serving traffic. If unmigrated or unreachable, startup fails with a clean, actionable error.
 - Production environment requires PostgreSQL (`postgresql+psycopg2://`); SQLite and missing connection URLs are rejected at configuration load time.
 - In-flight admin seed endpoint `POST /v1/admin/seed` returns HTTP 403 Forbidden in production, directing operators to use the controlled CLI bootstrap script.
+
+## December 13 L009 checkpoint
+
+See [checkpoint](L009_CHECKPOINT_2026-12-13.md) for verified staging outcomes, PR #34 and CI #89. See [staging acceptance runbook](L009_STAGING_RUNBOOK.md) for repeatable positive, negative and commercial controls. Credential rotation and post-merge staging validation remain open; the working checklist is not release approval.

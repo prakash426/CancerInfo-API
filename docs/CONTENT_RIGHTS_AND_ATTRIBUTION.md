@@ -47,7 +47,7 @@ compliance, no quarantine, and a resolved third-party decision of NOT_APPLICABLE
 or GRANTED. GRANTED requires supporting evidence notes. Missing decisions fail.
 
 Anonymous/commercial delivery requires commercial_redistribution_allowed=True.
-Approved noncommercial delivery requires a reviewed developer key, explicit
+Approved noncommercial delivery requires the verified RapidAPI gateway, the approved subscriber identity, that subscriber’s assigned CancerInfo key, explicit
 noncommercial_redistribution_allowed=True, and an exact output type in
 approved_publication_content_types. Free access does not establish approval.
 
@@ -64,7 +64,7 @@ content type and the server-approved request use through the shared evaluator.
 
 ## 4. Source-by-Source Policy & Candidate URL Audit Requirements
 
-The launch candidate inventory comprises **32 unique URLs** across 5 health authorities (20 normal content URLs, 20 consensus URLs, 8 overlapping, 12 consensus-only). Currently, **0 of 32 documents are marked `ELIGIBLE`**; all 32 remain fail-closed awaiting manual verification.
+The September pre-launch audit covered **32 unique URLs** across 5 health authorities (20 normal content URLs, 20 consensus URLs, 8 overlapping, 12 consensus-only). At that point, **0 of 32 documents were marked `ELIGIBLE`**. The frozen release counts by access scope appear in section 12.
 
 ```
 Total Candidate URLs: 32
@@ -129,7 +129,7 @@ Total Candidate URLs: 32
 
 ## 6. Consensus Fact Source Linkage & Attribution Architecture
 
-Consensus facts synthesize corroborated clinical agreement across multiple health authorities (e.g., NCI, NHS, WHO, Cancer Australia).
+Consensus facts synthesize corroborated clinical agreement across multiple health authorities (e.g., NCI, NHS, Cancer Australia). WHO-linked consensus facts are withheld by the record-level gate because the consensus citation does not establish an individually cleared WHO input.
 
 ### Relational Linkage
 Originally, `ConsensusFactSource` stored a freeform `source_name` and `source_url`, without a relational connection to the underlying ingested document.
@@ -303,8 +303,9 @@ When publishing or documenting the CancerInfo API on public portals (such as Rap
 - Documents held under `REVIEW_REQUIRED`, `QUARANTINED`, or `PERMISSION_PENDING` must **never** be advertised as commercially cleared or unrestricted API coverage.
 
 ### 2. Truthful Representation of Current Clearance Status
-- In the current pre-launch stage, exactly **0 of 32 candidate documents are marked `ELIGIBLE`**; all 32 remain quarantined or in review pending manual audit by the repository owner (Prakash).
-- Marketplace listings and documentation must truthfully state this pre-cleared quarantine state and must not make misleading claims of full commercial clearance.
+- (December 20, 2026 correction: the "0 of 32" sentence below was the September pre-launch audit state and is retained as history. The December 1 statistics candidate's 260 commercial/default and 320 approved-noncommercial counts are also historical. The [WHO record rights checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md) supersedes the old staging WHO manifest. Listings must reflect current validated coverage and not historical audit counts.)
+- In the original September pre-launch audit, exactly **0 of 32 candidate documents were marked `ELIGIBLE`**; all 32 remained quarantined or in review pending manual audit by the repository owner (Prakash).
+- Marketplace listings and documentation must truthfully state the current clearance state and must not make misleading claims of full commercial clearance.
 
 ### 3. Downstream Redistribution & Commercial Restrictions Must Not Be Concealed
 - Downstream developers must be informed of redistribution constraints.

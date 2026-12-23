@@ -176,11 +176,24 @@ Every published record traces back to one of these organizations. Each source's 
 | Eurostat | 🇪🇺 | Reuse permitted with exceptions; EU editorial content CC BY 4.0 |
 | World Health Organization (WHO) | 🌐 | CC BY-NC-SA 3.0 IGO, **noncommercial only** |
 
-The live registry, with full reuse policies, is at [`/v1/sources`](https://cancerinfo-api.onrender.com/v1/sources). WHO content is served only to approved noncommercial access and never on the default commercial path. Details: [content rights and attribution](docs/CONTENT_RIGHTS_AND_ATTRIBUTION.md).
+The live registry, with full reuse policies, is at [`/v1/sources`](https://cancerinfo-api.onrender.com/v1/sources). WHO content is eligible only for approved noncommercial access, with an individually cleared fact and eligible source document, and never on the default commercial path. Four WHO facts are individually approved for that restricted access; every other WHO record remains withheld. Details: [content rights and attribution](docs/CONTENT_RIGHTS_AND_ATTRIBUTION.md) and the [WHO record rights checkpoint](docs/WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md).
 
 ### Coverage
 
-The taxonomy holds **25 cancer types** across **37 knowledge categories**. Reviewed content is published progressively, so depth varies by cancer and country. Ask the API what is available rather than assuming:
+As staged on December 22, 2026, the default scope serves **277 published records across 12 of the 25 listed cancer types** (52 cancer-by-category combinations). Coverage is heavily concentrated: ovarian cancer accounts for 251 records across 27 categories, while five cancers (bladder, liver, non-melanoma skin, penile and vaginal) have one record each and no listed cancer should be assumed to have a complete profile. The table shows default-scope records per cancer; a dated staging snapshot, not a promise for any other scope or date.
+
+| Cancer | Default records | Categories with records |
+| --- | ---: | --- |
+| Ovarian | 251 | 27 categories |
+| Breast | 6 | Overview, risk factors, screening, statistics, symptoms, treatment |
+| Colorectal | 4 | Overview, risk factors, screening, symptoms |
+| Lung | 4 | Overview, risk factors, symptoms, types and subtypes |
+| Cervical | 3 | Causes, prevention |
+| Pancreatic | 2 | Overview, symptoms |
+| Prostate | 2 | Overview, symptoms |
+| Bladder, liver, non-melanoma skin, penile, vaginal | 1 each | One category each |
+
+Use `has_published_content` in `GET /v1/cancers` and `supported_cancers` in `GET /v1/coverage` to check availability for the caller's access level.
 
 ```bash
 # Categories, record counts and countries for one cancer

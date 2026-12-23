@@ -13,10 +13,11 @@ import re
 from datetime import datetime
 
 from app.core.constants import PublicationStatus, ThirdPartyPermissionStatus
+from app.core.who_record_rights import WHO_APPROVED, WHO_REVIEW_MODE
+from app.ingestion.history import invalidate_consensus, lock_source, next_version_number
 from app.ingestion.refresh import refresh_document
 from app.ingestion.who_validate import load_package
 from app.models import (Cancer, ContentRecord, ContentSource, ContentVersion,
-                        ConsensusFact, ConsensusFactSource, Source,
                         SourceDocument, WhoFactProvenance)
 from app.sources.base import NormalizedDocument, NormalizedSection
 from app.normalization.hash import compute_content_hash
@@ -57,6 +58,46 @@ def load_decisions(path):
                              % (row.get("decision"),
                                 row.get("canonical_url")))
         decisions[row["canonical_url"]] = row
+    return decisions
+
+
+def load_withdrawal_decisions(path):
+    """Read a decision sheet for withdrawal without collapsing conflicts.
+
+    Unlike load_decisions (whose last-row-wins behaviour for ordinary
+    imports is unchanged), withdrawal refuses a canonical URL carrying
+    two different decisions, in either order, and refuses blank targets.
+    Identical duplicate rows deduplicate to one entry. Errors name the
+    URL and the 1-based sheet row numbers only; no other sheet fields
+    are reported.
+    """
+    with open(path, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    decisions, seen = {}, {}
+    for offset, row in enumerate(rows):
+        line = offset + 2  # header occupies row 1
+        url = (row.get("canonical_url") or "").strip()
+        if not url:
+            raise ValueError(
+                "Refusing WHO withdrawal: blank canonical_url at row "
+                "%d. Supply an explicit target for every row; no "
+                "changes were made." % line)
+        try:
+            row["decision"] = normalize_decision(row.get("decision"))
+        except ValueError:
+            raise ValueError(
+                "Refusing WHO withdrawal: unknown decision at row %d "
+                "for %s. No changes were made." % (line, url))
+        if url in seen:
+            first_line, first_decision = seen[url]
+            if first_decision != row["decision"]:
+                raise ValueError(
+                    "Conflicting decisions for %s at rows %d and %d. "
+                    "Resolve the sheet to one decision per target; no "
+                    "changes were made." % (url, first_line, line))
+            continue  # identical duplicate
+        seen[url] = (line, row["decision"])
+        decisions[url] = row
     return decisions
 
 
@@ -251,14 +292,15 @@ def _withdraw_document(db, doc, reason):
     Other records from those contributors remain untouched. Caller commits.
     """
     retired = 0
+    db.flush()
     records = db.query(ContentRecord).filter(ContentRecord.sources.any(
         ContentSource.source_document_id == doc.id
-    )).all()
+    )).order_by(ContentRecord.id).populate_existing().with_for_update(key_share=True).all()
     for record in records:
         if not record.active:
             continue
         record.active = False
-        record.version_number += 1
+        record.version_number = next_version_number(db, record)
         db.add(ContentVersion(
             content_record_id=record.id, version_number=record.version_number,
             content=record.content, content_hash=compute_content_hash(record.content),
@@ -266,16 +308,161 @@ def _withdraw_document(db, doc, reason):
             change_reason=json.dumps({"document_id": doc.id, "reason": reason}),
         ))
         retired += 1
-    facts = db.query(ConsensusFact).filter(ConsensusFact.corroborating_sources.any(
-        ConsensusFactSource.source_document_id == doc.id
-    )).all()
-    for fact in facts:
-        fact.active = False
+    invalidate_consensus(db, doc.id)
     return retired
 
 
-def run_import(db, pkg, decisions, parser_version="who-handoff-v1"):
+def _reconciled_markers(db, source, incoming_urls):
+    """Independent signs that WHO rows were reconciled after a raw import.
+
+    A raw import only writes the package provenance values and never sets
+    ELIGIBLE, so an exact approval, a withheld_* decision, a structured-fact
+    receipt, or a restored incoming document proves later human decisions
+    that a stale replay would overwrite. No single receipt is the only
+    signal, and no database ID or file position is consulted.
+    """
+    markers = []
+    statuses = {
+        row[0] for row in db.query(WhoFactProvenance.rights_review_status)
+        .join(ContentSource,
+              ContentSource.content_record_id == WhoFactProvenance.content_record_id)
+        .filter(ContentSource.source_id == SOURCE_ID,
+                WhoFactProvenance.rights_review_status.isnot(None))
+        .distinct()
+    }
+    reconciled = sorted(s for s in statuses
+                          if s == WHO_APPROVED or s == "replaced_inactive"
+                          or s.startswith("withheld_"))
+    if reconciled:
+        markers.append("reconciled provenance statuses (%s)"
+                       % ", ".join(reconciled))
+    receipt_docs = 0
+    for doc in db.query(SourceDocument).filter(
+            SourceDocument.source_id == source.id,
+            SourceDocument.publication_record_reviews.isnot(None)):
+        reviews = doc.publication_record_reviews
+        if isinstance(reviews, dict) and any(
+                isinstance(review, dict)
+                and review.get("mode") == WHO_REVIEW_MODE
+                for review in reviews.values()):
+            receipt_docs += 1
+    if receipt_docs:
+        markers.append("%d document(s) carrying %s receipts"
+                       % (receipt_docs, WHO_REVIEW_MODE))
+    if incoming_urls:
+        eligible = db.query(SourceDocument).filter(
+            SourceDocument.source_id == source.id,
+            SourceDocument.original_url.in_(incoming_urls),
+            SourceDocument.publication_status == PublicationStatus.ELIGIBLE.value,
+        ).count()
+        if eligible:
+            markers.append("%d incoming document(s) already ELIGIBLE" % eligible)
+    return markers
+
+
+def _assert_replay_safe(db, source, incoming_urls):
+    markers = _reconciled_markers(db, source, incoming_urls)
+    if not markers:
+        return
+    raise ValueError(
+        "Refusing WHO reimport: this dataset already carries %s. A raw "
+        "package replay would resurrect deleted records, reactivate "
+        "inactive records and reset approvals, withheld decisions and "
+        "document status without an error. No changes were made. Import "
+        "into an empty store instead. For an explicit rejection, use "
+        "the scoped withdrawal operation (run_who_withdrawal, CLI: "
+        "--withdraw-only), which retires only the rejected documents "
+        "without replaying the package."
+        % "; ".join(markers))
+
+
+def run_who_withdrawal(db, decisions, reason="Explicitly rejected by approver"):
+    """Retire only explicitly rejected WHO documents, under the source lock.
+
+    Every supplied entry must be an explicit REJECT; approvals, metadata
+    decisions and missing decisions are ambiguous here and refuse the
+    whole request before any mutation. Omitted URLs are never treated
+    as withdrawals. The caller owns the transaction: commit to apply,
+    roll back for a dry run. Returns withdrawn/skipped work accurately.
+    """
+    source = lock_source(db, SOURCE_ID)
+    targets, ambiguous = [], []
+    for url in sorted(decisions, key=str):
+        sheet = decisions[url]
+        # Keys must be exact: padded keys are refused, never normalised
+        # into a different lookup.
+        if not isinstance(url, str) or not url.strip() or url != url.strip():
+            ambiguous.append("<blank or padded target>")
+            continue
+        # A present canonical_url must be a nonblank string naming this
+        # key; null, blank, whitespace and non-string values refuse.
+        # Only a genuinely absent field falls back to the key alone.
+        if isinstance(sheet, dict) and "canonical_url" in sheet:
+            supplied = sheet["canonical_url"]
+            if not isinstance(supplied, str) or not supplied.strip() \
+                    or supplied.strip() != url:
+                ambiguous.append("%s (invalid row URL)" % url)
+                continue
+        try:
+            decision = normalize_decision(
+                sheet.get("decision") if isinstance(sheet, dict) else None)
+        except ValueError:
+            decision = ""
+        if decision == REJECT:
+            targets.append(url)
+        else:
+            ambiguous.append(url)
+    if ambiguous:
+        raise ValueError(
+            "Refusing WHO withdrawal: %s are not unambiguous explicit "
+            "REJECT decisions. Supply only documents to withdraw, keyed "
+            "by the URL their row names; no changes were made."
+            % ", ".join(ambiguous))
+    if not targets:
+        raise ValueError(
+            "Refusing WHO withdrawal: no explicit REJECT targets were "
+            "supplied. No changes were made.")
+    manifest = {"withdrawn": [], "documents": 0, "retired": 0, "skipped": []}
+    for url in targets:
+        docs = db.query(SourceDocument).filter_by(
+            source_id=source.id, original_url=url,
+        ).order_by(SourceDocument.id).all()
+        if not docs:
+            manifest["skipped"].append("%s (no document)" % url)
+            continue
+        manifest["withdrawn"].append(url)
+        for doc in docs:
+            doc.publication_status = PublicationStatus.QUARANTINED.value
+            doc.processing_status = "REJECTED"
+            doc.derived_summary_allowed = False
+            doc.quarantine_reason = reason
+            manifest["documents"] += 1
+            manifest["retired"] += _withdraw_document(db, doc, reason)
+    db.flush()
+    return manifest
+
+
+def run_import(db, pkg, decisions, parser_version="who-handoff-v1",
+               exclusions=None):
     """Execute the load inside the caller transaction. Returns a manifest."""
+    from app.ingestion.who_exclusions import find_excluded_facts, subject_errors
+    inconsistent = subject_errors(pkg)
+    if inconsistent:
+        raise ValueError(
+            "Refusing WHO import: %s No changes were made."
+            % " ".join(inconsistent))
+    excluded = find_excluded_facts(pkg, exclusions)
+    if excluded:
+        # Refuse before any mutation: filtering would renumber sibling
+        # identities or retire good records sharing the document.
+        raise ValueError(
+            "Refusing WHO import: package contains %d excluded deleted "
+            "fact(s) (%s). Remove them from the package; deletions are "
+            "permanent and no changes were made."
+            % (len(excluded), ", ".join(
+                "audit %s %s" % (entry.get("audit", "?"),
+                                 entry["fingerprint"][:12])
+                for entry in excluded)))
     documents, provenance, metadata_pairs, skipped, warnings = \
         build_documents(pkg, decisions)
     cancers = {}
@@ -283,7 +470,11 @@ def run_import(db, pkg, decisions, parser_version="who-handoff-v1"):
         cancers[row["cancer_id"]] = (row["cancer_slug"], row["cancer_name"])
     page_by_pair = {(r["cancer_id"], r["canonical_url"]): r
                     for r in pkg["pages"]}
-    source = db.query(Source).filter(Source.id == SOURCE_ID).one()
+    source = lock_source(db, SOURCE_ID)
+    incoming_urls = ({doc.original_url for doc in documents}
+                     | {url for _cid, url in metadata_pairs}
+                     | {url for _cid, url, _reason in skipped})
+    _assert_replay_safe(db, source, incoming_urls)
 
     manifest = {"documents": 0, "created": 0, "updated": 0, "retired": 0,
                 "provenance_rows": 0, "metadata_docs": 0,

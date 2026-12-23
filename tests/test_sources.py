@@ -46,7 +46,8 @@ def test_coverage_endpoint(client):
     assert data["total_content_records"] >= 10
     assert "US" in data["countries_represented"]
     assert "GB" in data["countries_represented"]
-    assert "GLOBAL" in data["countries_represented"]
+    # The fixture's global WHO records are not fact-level approved.
+    assert "GLOBAL" not in data["countries_represented"]
     assert "symptoms" in data["categories_available"]
 
 

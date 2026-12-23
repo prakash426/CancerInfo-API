@@ -120,6 +120,9 @@ def serialize_search_result(r, source=None, country=None) -> SearchResultItem:
 
             corrob_sources.append(
                 CorroboratingSourceOut(
+                    source_updated_at=s_doc.source_updated_at.isoformat() + "Z" if s_doc and s_doc.source_updated_at else None,
+                    retrieved_at=s_doc.retrieved_at.isoformat() + "Z" if s_doc and s_doc.retrieved_at else None,
+                    last_verified_at=cs.last_verified_at.isoformat() + "Z" if cs.last_verified_at else None,
                     source_id=cs.source.id,
                     organization=cs.source.organization_name,
                     authority_type=cs.source.authority_type,
@@ -174,8 +177,8 @@ def serialize_search_result(r, source=None, country=None) -> SearchResultItem:
                     url=cs.source_url,
                     trust_tier=cs.source.trust_tier,
                     source_updated_at=cs.source_updated_at.isoformat() + "Z" if cs.source_updated_at else None,
-                    retrieved_at=cs.retrieved_at.isoformat() + "Z",
-                    last_verified_at=cs.last_verified_at.isoformat() + "Z",
+                    retrieved_at=cs.retrieved_at.isoformat() + "Z" if cs.retrieved_at else None,
+                    last_verified_at=cs.last_verified_at.isoformat() + "Z" if cs.last_verified_at else None,
                     license_status=s_doc.publication_status if s_doc else cs.source.license_status,
                     attribution_text=(s_doc.attribution_text if s_doc and s_doc.attribution_text else None) or cs.attribution_text or cs.source.attribution_text,
                     quote_snippet=cs.quote_snippet,

@@ -134,7 +134,7 @@ class SourceDocument(Base):
     published_at = Column(DateTime, nullable=True)
     source_updated_at = Column(DateTime, nullable=True)
     retrieved_at = Column(DateTime, default=datetime.utcnow)
-    last_verified_at = Column(DateTime, default=datetime.utcnow)
+    last_verified_at = Column(DateTime, nullable=True)
     content_hash = Column(String(64), nullable=False, index=True)  # SHA-256
     http_etag = Column(String(128), nullable=True)
     http_last_modified = Column(String(128), nullable=True)
@@ -240,7 +240,7 @@ class ContentSource(Base):
     source_url = Column(String(1024), nullable=False)
     source_updated_at = Column(DateTime, nullable=True)
     retrieved_at = Column(DateTime, default=datetime.utcnow)
-    last_verified_at = Column(DateTime, default=datetime.utcnow)
+    last_verified_at = Column(DateTime, nullable=True)
     quote_snippet = Column(Text, nullable=True)
     attribution_text = Column(String(512), nullable=True)
 
@@ -384,7 +384,7 @@ class ConsensusFactSource(Base):
     country_code = Column(String(10), nullable=True, index=True)  # "US", "GB", "AU", "GLOBAL"
     display_order = Column(Integer, default=0)
     source_document_id = Column(String(36), ForeignKey("source_documents.id"), nullable=True, index=True)
-    last_verified_at = Column(DateTime, default=datetime.utcnow)
+    last_verified_at = Column(DateTime, nullable=True)
 
     # Relationships
     fact = relationship("ConsensusFact", back_populates="corroborating_sources")

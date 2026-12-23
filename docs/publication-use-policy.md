@@ -29,32 +29,59 @@ true, and list the permitted ContentType values. Existing commercial and
 full-text flags must remain truthful. No free-text inference or automatic
 conversion of existing ELIGIBLE labels is performed.
 
-The server accepts X-API-Key only when its SHA-256 digest is in the secret
-NONCOMMERCIAL_API_KEY_SHA256 JSON list. Issue a random key of at least 32
-characters only after reviewing the developer, application, monetization,
-downstream display/storage/redistribution and accepted use conditions. Keep
-an approval register outside Git. Clients cannot select their own use scope.
-Remove the digest and reload configuration to revoke an application's key.
-The setting defaults to an empty list. The admin key confers no publication
-approval. Anonymous, invalid and commercial callers retain the commercial
-permission requirement. No route grants an exception for WHO.
+For restricted access, the subscriber calls through RapidAPI with their assigned
+`X-API-Key`. CancerInfo checks the RapidAPI proxy secret and uses the gateway's
+`X-RapidAPI-User` username to look up that subscriber's key digest. An exact
+pair grants the reviewed noncommercial scope. Missing, ambiguous, mismatched
+or revoked credentials receive the default commercial scope. Direct origin
+calls with the subscriber key alone also receive the default scope.
 
-Responses expose the selected use in X-Publication-Use, include document
-permissions and attribution in category/search provenance, and use private,
-no-store cache control with Vary: X-API-Key. Infrastructure must honor these
-headers and must not cache restricted responses independently of the key.
+Configure the origin through deployment secrets:
+
+- `RAPIDAPI_PROXY_SECRET_SHA256` is the lowercase SHA-256 digest of this listing's
+  RapidAPI proxy secret (hash the exact value with no trailing newline).
+- `NONCOMMERCIAL_SUBSCRIBER_KEYS` is a JSON object mapping exact gateway usernames
+  to the lowercase SHA-256 digest of each subscriber's assigned CancerInfo key.
+  Generate a unique random key of at least 32 characters after reviewing the
+  subscriber, application, monetization and intended use. Keep the approval
+  register outside Git.
+- The former `NONCOMMERCIAL_API_KEY_SHA256` list grants no access. Migrate
+  only grants with a confirmed username. An empty mapping or missing gateway
+  digest keeps restricted access disabled. Remove the binding and reload all
+  instances to revoke access, or replace its digest to rotate the key.
+
+Successful standard content responses include `meta.publication_use` and `meta.warnings` as well as `X-Publication-Use`, document permissions and attribution. If an `X-API-Key` header is supplied but the request cannot authorize noncommercial access, the response retains its commercial scope and includes one generic warning with code `NONCOMMERCIAL_ACCESS_DENIED` and message:
+
+> The supplied CancerInfo API key could not authorize noncommercial access for this request. Verify your assigned key and subscriber account. Only commercially eligible content is available.
+
+No key supplied or successful authorization produces an empty warnings array. The warning does not distinguish invalid, revoked, cross-account, malformed or untrusted-gateway requests. Existing HTTP statuses, error envelopes and cache directives are unchanged.
+They use `Cache-Control: private, no-store` and vary on the subscriber key,
+gateway identity and proxy secret. Preserve these directives through the gateway.
 Developer keys constrain API access; they cannot prevent copying or grant
 rights absent from the underlying permission.
 
 ## WHO remains restricted
 
-Request 202610792 supports selected structured facts, concise paraphrased
-summaries and limited attributed excerpts, subject to its conditions. It does
-not establish commercial downstream rights. Keep commercial approval false.
-Do not approve WHO downstream noncommercial distribution until the scope
-questions about standalone distribution, developer republication, future pages
-and AI processing are resolved in writing. No WHO review or API key is granted
-by this change. Do not treat research/staging records as cleared public data.
+Permission chronology (historical licence records and owner decisions unchanged):
+
+- October 23, 2026: original WHO licence for request 202610792, with its
+  stated limitations. Commercial downstream rights were not established.
+- November 3, 2026: owner-approved noncommercial implementation. 48 WHO
+  document decisions approved for noncommercial structured extraction
+  (60 active WHO records), recorded in the noncommercial manifest. See
+  [WHO noncommercial publication](WHO_NONCOMMERCIAL_PUBLICATION.md).
+- November 24, 2026: WHO clarification. Paid API access does not in itself
+  invalidate the permission, and WHO-derived outputs can be incorporated
+  into third-party applications within the existing licence. No independent
+  WHO sublicensing rights are granted. Standalone WHO redistribution and
+  unrestricted extraction remain prohibited.
+
+Commercial and default API responses exclude WHO; keep commercial approval
+false. Noncommercial delivery requires the approved subscriber and their assigned key, plus the
+existing document-level restrictions **and exact individual WHO structured-fact clearance** in the record gate. The prior 60-record manifest is historical. Four exact noncommercial approvals and 28 held documents were confirmed on staging on December 21. See the [P0 checkpoint](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md). No new WHO or third-party permission or API key is granted
+by this change. Do not treat research/staging records as cleared public
+data. No further WHO contact is planned at this stage; remaining questions
+stay documented with the existing restrictive behavior retained.
 
 ## Release procedure
 
@@ -94,3 +121,6 @@ mandatory notices on category, search and history responses. The original
 paraphrases stay internal; WHO remains permission-pending. Apply migration
 0005 first, deploy the new notice-aware code, then activate the reviewed plan.
 This prevents the preceding release from publishing history without notices.
+
+## IARC / GCO (December 16 addendum)
+The November 2, 2026 written denial covers the proposed structured reuse of IARC material and GCO statistics; direct linking was allowed. The operational release decision is link-only, with no IARC/GCO-derived material authorized for either publication scope. WHO permission does not extend to this source. Verify actual enforcement before launch under the [IARC/GCO blocking gate](IARC_GCO_LAUNCH_GATE.md); this policy entry alone does not establish database or runtime compliance.

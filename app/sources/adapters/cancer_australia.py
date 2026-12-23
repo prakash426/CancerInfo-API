@@ -1,14 +1,13 @@
 """
 Cancer Australia Source Adapter
 """
-from datetime import datetime
 from typing import Any, Dict, List, Optional
 from bs4 import BeautifulSoup
 from app.core.constants import TrustTier
 from app.normalization.cleaner import clean_html_text
 from app.normalization.hash import compute_content_hash
 from app.normalization.taxonomy import normalize_category
-from app.sources.base import BaseSourceAdapter, NormalizedDocument, NormalizedSection
+from app.sources.base import BaseSourceAdapter, NormalizedDocument, NormalizedSection, publisher_datetime
 
 
 class CancerAustraliaAdapter(BaseSourceAdapter):
@@ -109,7 +108,9 @@ class CancerAustraliaAdapter(BaseSourceAdapter):
                 )
             )
 
-        updated_at = meta.get("updated_at") or datetime.utcnow()
+        # Unknown publisher dates stay null; retrieval time must never
+        # stand in for a publisher date.
+        updated_at = publisher_datetime(meta.get("updated_at"))
 
         return NormalizedDocument(
             source_id=self.source_id,
@@ -124,5 +125,5 @@ class CancerAustraliaAdapter(BaseSourceAdapter):
             content_hash=content_hash,
             sections=sections,
             source_updated_at=updated_at,
-            published_at=updated_at,
+            published_at=publisher_datetime(meta.get("published_at")),
         )

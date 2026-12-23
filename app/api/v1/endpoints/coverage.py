@@ -20,7 +20,8 @@ def get_coverage(
     """
     Returns global or cancer-specific coverage transparency information.
     Enables developers to inspect what CancerInfo API actually knows, sources represented,
-    available categories, and last verification dates.
+    available categories, and last verification dates. `supported_cancers` counts listed
+    cancers with at least one published record in this request scope.
     """
     repo = CoverageRepository(db)
     raw = repo.get_coverage(cancer_slug=cancer)
@@ -40,6 +41,7 @@ def get_coverage(
 
     payload = CoverageResponseOut(
         total_cancers=raw["total_cancers"],
+        supported_cancers=raw["supported_cancers"],
         total_sources=raw["total_sources"],
         total_content_records=raw["total_content_records"],
         total_source_documents=raw["total_source_documents"],

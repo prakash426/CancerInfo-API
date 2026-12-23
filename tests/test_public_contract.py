@@ -68,7 +68,8 @@ def contract_data(db_session):
         db.add(fact)
         db.flush()
         # GLOBAL deliberately inserted first to verify country ordering.
-        for source_id, country, suffix in [("who-global", "GLOBAL", "global"),
+        # Synthetic global jurisdiction, NOT an approval of WHO consensus.
+        for source_id, country, suffix in [("nhs-uk", "GLOBAL", "global"),
                                            ("nci-us", "US", "us")]:
             url = f"https://example.invalid/{suffix}/{i}"
             doc = add_public_document(db, source_id, url, country)
@@ -118,6 +119,8 @@ def test_category_country_order_and_duplicate_citations(client, contract_data):
     assert page3["pagination"]["has_next"] is False
     citations = result["data"]["items"][0]["corroborated_by"]
     assert [c["country_code"] for c in citations] == ["US", "GLOBAL"]
+    assert all(c["retrieved_at"] and c["last_verified_at"] is None for c in citations)
+    assert all(c["source_updated_at"] is None for c in citations)
 
 
 def result_key(r):

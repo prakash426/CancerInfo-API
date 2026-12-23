@@ -42,6 +42,14 @@ class CancerCoverageItem(BaseModel):
 
 class CoverageResponseOut(BaseModel):
     total_cancers: int
+    supported_cancers: int = Field(
+        ...,
+        description=(
+            "Listed cancers with at least one published record in this "
+            "request scope. The remaining total_cancers entries are "
+            "taxonomy-only in this scope."
+        ),
+    )
     total_sources: int
     total_content_records: int
     total_source_documents: int

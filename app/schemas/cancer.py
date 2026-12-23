@@ -21,6 +21,17 @@ class CancerSummaryOut(BaseModel):
     aliases: List[str] = Field(default_factory=list)
 
 
+class CancerListItemOut(CancerSummaryOut):
+    has_published_content: bool = Field(
+        ...,
+        description=(
+            "True when this request scope can serve at least one published "
+            "content record for this cancer. False marks a taxonomy-only "
+            "entry without servable content in this scope."
+        ),
+    )
+
+
 class CancerDetailOut(BaseModel):
     id: str
     slug: str

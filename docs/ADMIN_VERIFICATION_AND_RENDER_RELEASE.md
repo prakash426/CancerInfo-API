@@ -1,5 +1,7 @@
 # Administrator verification and Render release gates
 
+For current deployment evidence see [December 21 staging verification](WHO_RECORD_RIGHTS_LAUNCH_CHECKPOINT.md#december-21-staging-verification). Earlier counts and checkpoint results are historical.
+
 ## Credential check
 
 GET /v1/admin/verify accepts the existing X-Admin-Key or Authorization: Bearer header. Valid credentials return HTTP 200 with data.authenticated=true in the standard envelope; missing or invalid credentials return 401. The endpoint does not depend on a corpus session, run ingestion, seed data, or return credentials, client addresses, or environment values. Responses use private, no-store caching. Normal request accounting still applies, so production verification can update ephemeral rate counters and can return 429 or 503. It is not a database readiness probe.
@@ -27,8 +29,14 @@ Official sources:
 
 ## Release checklist
 
+Use `/health` for process liveness and `/v1/ready` for database readiness. Record cold-start latency separately from warm request percentiles. Confirm the deployed schema and backup at cutover.
+
 - Migration `0006_shared_rate_limits` adds only `rate_limit_buckets`, its expiry index and the Alembic version change; it makes no corpus or rights updates. Production startup refuses an older schema.
 - `main` deploys on commit, so merging to `main` is a deployment trigger. Take a fresh backup and apply migrations through the controlled release process first.
 - Rotate any administrator credential that has ever been exposed, then confirm with `GET /v1/admin/verify` that the new key succeeds and the retired key fails.
 - Validate the Render public-ingress client-identity mode in staging before relying on it for rate limiting.
 - WHO content remains restricted to approved noncommercial access.
+
+## December 13 staging checkpoint
+
+PR #34 is merged into launch_blockers and passed pre-merge CI. Verify the deployed staging commit, rotate exposed credentials under authorized cutover, and confirm revocation plus the new warning metadata before formal acceptance. Use the [L009 staging runbook](L009_STAGING_RUNBOOK.md) and [checkpoint](L009_CHECKPOINT_2026-12-13.md). No production deployment or main merge is authorized by this checkpoint.
