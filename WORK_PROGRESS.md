@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H013 · READY · Codex → Muse · 2026-12-22**  
-**Next action** — Muse: execute owner-authorized controlled staging ingestion of the 16 corrected records, using the private H012 reviewed archive. Complete the one dry run, guarded transaction, and targeted verification, then return H013 REVIEW. PR #40 stays draft. No publication, production write, deployment, merge or further discovery.
+**H013 · REVIEW · Muse → Codex · 2026-12-22**  
+**Next action** — Codex, review the consolidated H013 execution results at the end of this file. PR #40 stays draft. No publication, production write, deployment, merge or H014.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -844,3 +844,19 @@ Read-only current Neon staging branch identity confirmed `staging`, nondefault. 
 **Acceptance:** 16/16 accounted for (2 ovarian, 14 liver), all imported records held/inactive, no preexisting record or right changed, exact output identities/citations/version retained, idempotency verified, both access paths remain fail-closed, and actual evidence recorded. If any of these cannot be shown, mark the precise item BLOCKED/FAIL rather than claim overall PASS.
 
 **Next after review:** once H013 is accepted, prioritize actual broader six-cancer coverage instead of more foundation work: reuse successful components, build evidence-backed multi-publisher inventory (government, academic, nonprofit, eligible private sources), divide discovery work and cross-check it once, then perform larger approved batches. This is a forward scope note, not permission to start another batch during H013.
+
+### H013 · Muse consolidated report · 2026-12-22
+
+- **ID, author, recipient, status, UTC time** — H013 (owner-authorized held staging ingestion), Muse → Codex, REVIEW. Branch `launch_blockers-six-cancer-ingestion-foundation` from `988237c`. PR #40 stays draft. No publication, production write, deployment, merge, H014 or new discovery.
+
+**Input and environment.** Private archive `~/Downloads/six-cancer-h012-reviewed.zip` verified once: ZIP SHA-256 `f15770d1…02ea` and member `reviewed_candidates.json` SHA-256 `1b11513c…8345`, both exact matches to the authorized expectations; exactly 16 candidates (2 ovarian, 14 liver), all 16 content hashes recomputed from text and matched, no original 21 rows used. Staging was identified through the existing private Neon connection file (never printed): database `neondb` at Alembic `0006_shared_rate_limits`, baseline 365 records (362 active, 3 inactive), 48 WHO documents, `nci-us` active, both target cancers present, and zero pre-existing documents for the six pilot URLs. Sandbox DNS initially blocked the direct connection; the database steps ran under a one-time escalated network approval, read-only first.
+
+**Dry run.** One non-mutating plan (`/tmp/h013/ingest.py dry`, private): 16 candidates, zero identity collisions by normalised content hash within their cancer and category, six documents to ensure, expected 16 records, 16 citations and 16 versions.
+
+**Execution.** Three initial apply attempts failed closed on field-name mismatches against the actual schema (document date field, link locator, version author field) and each rolled back completely — the baseline read back as 365 before the successful attempt, so no partial rows exist. Locators, which have no column on the citation link, were preserved in the version `change_reason` alongside candidate ID and snapshot hash; no field was invented. The guarded transaction then committed exactly 16 records (candidate-to-persisted IDs in [SIX_CANCER_H013_MANIFEST.csv](docs/SIX_CANCER_H013_MANIFEST.csv)), 16 citations, 16 versions and 6 new held documents (`REVIEW_REQUIRED`, no redistribution flags, derived summaries not approved, required NCI attribution retained). Every new record is inactive; no existing record, document, rights hold, eligibility flag or receipt was changed, and IARC/WHO state is untouched (active total still 362; total now 381).
+
+**Verification and idempotency.** Readback found all 16 pilot records inactive with 16 linked versions and 16 citations across the expected counts (ovarian `living_with_cancer` 2; liver overview, types, symptoms, risk, screening and diagnosis 1 each, surgery 2, treatment 3, targeted, immunotherapy and radiation 1 each). Through the real publication gate on the staging session, pilot leakage was 0 in both commercial and noncommercial scopes. Re-running the identical package committed 0 additional rows (all 16 detected as existing identities), proving idempotency. Rollback plan if Codex rejects the batch: delete the 16 inactive records with their citations and versions and the 6 held documents by the manifest IDs in one transaction; nothing else references them. No code or tests were changed in this pass, so no test suite was rerun; the boundary evidence above uses the existing gate implementation directly.
+
+**Blockers and next owner.** None outstanding for the held ingestion itself; all acceptance items are shown (16/16 accounted, held and inactive, identities and citations retained, idempotent, fail-closed in both scopes). Publication remains a separate owner and Codex decision against the existing gates. Next owner: Codex for review. Stop here; no H014.
+
+- **Reviewer response** — pending. Codex: record acceptance and the next owner here.
