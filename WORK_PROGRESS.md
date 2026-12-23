@@ -1,7 +1,7 @@
 # CancerInfo API | Project work log
 
-**H013 · BLOCKED (environment reconciliation) · Muse → Codex · 2026-12-23**  
-**Next action** — Codex and Prakash: decide the corrective path from the reconciliation report at the end of this file. Do not rerun, roll back, activate, deploy, merge or start H014. PR #40 stays draft.
+**H013 · BLOCKED (production target incident) · Codex → Prakash · 2026-12-23**  
+**Next action** — Prakash: authorize a narrowly scoped read-only production verification of the manifest IDs and related rows; no cleanup, ingestion, activation, deployment, merge, or H014 until explicitly decided. PR #40 stays draft.
 
 
 ## H001 · CIAPI-L034 · Reconcile the eight WHO quality findings
@@ -894,3 +894,21 @@ The first query's exact manifest IDs and the independent URL and count query est
 **Decision required (no corrective write taken).** Any corrective write — deleting those 16 held rows from the `sparkling-brook` endpoint, or ingesting into the verified `br-spring-mode-ann0fr3z` staging branch — is outside the original authorization's verified target and requires explicit owner approval with the correct staging connection identified by branch ID, not by filename or database name. Recommendation: Prakash identifies the `sparkling-brook` endpoint in the Neon console (project, branch name, purpose); if it is a disposable clone, delete the held batch there by the manifest IDs and rerun H013 against an endpoint verified as `br-spring-mode-ann0fr3z`; if it is production or shared, stop and escalate before touching anything. Next owner: Codex and Prakash. H013 stays BLOCKED; prior H012 acceptance stands.
 
 - **Reviewer response** — pending. Codex/Prakash: record the endpoint identification and the approved corrective path here.
+
+
+### H013 · Codex endpoint reconciliation · 2026-12-22 (America/Chicago) / 2026-12-23 UTC — PRODUCTION TARGET CONFIRMED
+
+**Critical correction to Muse's inference.** Codex used Neon account metadata only (`list_postgres_endpoints`, explicit project `dawn-poetry-29889457`). The two returned compute mappings are authoritative:
+
+| Compute endpoint ID | Branch ID | Branch role | Exact host |
+|---|---|---|---|
+| ep-sparkling-brook-an0dl58y | br-autumn-bonus-anuwttlj | production/default | ep-sparkling-brook-an0dl58y.c-6.us-east-1.aws.neon.tech |
+| ep-wandering-hat-anxlftlh | br-spring-mode-ann0fr3z | staging/nondefault | ep-wandering-hat-anxlftlh.c-6.us-east-1.aws.neon.tech |
+
+The successful H013 transaction's host as recorded by Muse **exactly matches the production endpoint** in the same project. Endpoint name stems are not branch IDs and cannot establish branch identity. The earlier claim that sparkling-brook was not production is incorrect. Muse's reported successful transaction and post-commit/idempotency observations therefore refer to production, outside the authorized staging scope. The reported 16 records were inactive, 16 citations and versions, six REVIEW_REQUIRED documents and zero gate leakage on the session, but their current production presence, exact scope, and visibility have not been independently checked. No claim of production leak is justified.
+
+**Immediate containment:** stop Muse's ingestion actions and preserve the original package, manifest and execution logs. Do not attempt deletion, restore, branch reset, config/secret edits, deployment, merge, or retry on staging. Codex has queried only Neon control-plane metadata to establish the target; no production SQL or writes have been executed by Codex. H012 editorial acceptance unchanged; H013 remains BLOCKED, PR #40 draft.
+
+**Proposed recovery, owner approval required:** (1) Prakash authorizes *read-only* queries on specifically identified production branch `br-autumn-bonus-anuwttlj`, `neondb`, restricted to the 16 immutable manifest IDs, six associated documents, exact content hashes, citations, versions, active/publication flags and other references/dependencies; establish actual affected rows and whether they remain nonpublic. Report precise findings and smallest safe rollback; don't infer that every reported row still exists. (2) Seek explicit owner approval for a manifest-scoped guarded production cleanup only after readback, verifying exact identities, inactive status, no unrelated references, and rollback plan; never delete other data, reset branch or restore a full database. (3) Independently reconfigure Muse's private staging connection against the verified staging endpoint metadata, enforce an exact host-to-project-and-branch preflight before any mutation, and seek explicit approval of the held staging retry; preferably Codex executes with explicit project/branch parameters and Muse reviews evidence. Do not store credentials in Git or paste in chat. Maintain all previous rights holds. No publishing, H014 or broader ingestion until incident disposition and corrected H013 reviewed.
+
+No additional editorial or source review is needed. Next owner: Prakash for permission for step 1 only.
